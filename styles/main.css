@@ -23,6 +23,8 @@ html, body {
 }
 #side-panel header { display: flex; justify-content: space-between; align-items: baseline; }
 h1 { font-size: 18px; margin: 0; }
+#home-link { color: inherit; text-decoration: none; margin-right: 6px; opacity: .8; }
+#home-link:hover { opacity: 1; }
 #turn-indicator { font-size: 12px; opacity: .8; }
 
 .card { padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,.05); border-left: 4px solid transparent; }
