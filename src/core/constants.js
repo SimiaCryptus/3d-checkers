@@ -5,9 +5,13 @@ export const DEFAULT_LEVEL_GAP = 1.6; // extra spacing per level at explode = 1
 
 let levelGap = DEFAULT_LEVEL_GAP;
 /** Configure the vertical separation between levels (at explode = 1). */
-export function setLevelGap(v) { levelGap = Math.max(0, +v || 0); return levelGap; }
-export function getLevelGap() { return levelGap; }
-
+export function setLevelGap(v) {
+  levelGap = Math.max(0, +v || 0);
+  return levelGap;
+}
+export function getLevelGap() {
+  return levelGap;
+}
 
 // World layout: file → +X, level → +Y, rank → -Z (Red's home face is at +Z).
 export function levelY(z, explode) {

@@ -16,19 +16,30 @@ export class HighlightLayer {
     // Instance state (not module constants) so themes can recolour highlights live.
     // Markers/lines already on screen keep their tint until the caller re-shows them.
     this.colors = {
-      move: new THREE.Color(0x5cff9a), capture: new THREE.Color(0xffb347),
-      final: new THREE.Color(0xa8ffd0), lastMove: new THREE.Color(0x6fa8ff),
+      move: new THREE.Color(0x5cff9a),
+      capture: new THREE.Color(0xffb347),
+      final: new THREE.Color(0xa8ffd0),
+      lastMove: new THREE.Color(0x6fa8ff),
     };
     this.opacity = 0.9;
 
     const ring = new THREE.TorusGeometry(0.3, 0.045, 10, 32);
     ring.rotateX(Math.PI / 2);
-    this.markers = new THREE.InstancedMesh(ring, new THREE.MeshBasicMaterial({ color: 0xffffff }), MAX_MARKERS);
+    this.markers = new THREE.InstancedMesh(
+      ring,
+      new THREE.MeshBasicMaterial({ color: 0xffffff }),
+      MAX_MARKERS
+    );
     // Solid, slightly larger pads under each ring. These are the click targets for
     // destinations — the lattice voxels themselves are deliberately not pickable
     // because they occlude each other far too much in the compact view.
     const pad = new THREE.CylinderGeometry(0.42, 0.42, 0.05, 32);
-    this.padMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4, depthWrite: false });
+    this.padMaterial = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.4,
+      depthWrite: false,
+    });
     this.pads = new THREE.InstancedMesh(pad, this.padMaterial, MAX_MARKERS);
     this.pads.userData.cells = new Int16Array(MAX_MARKERS);
     for (let i = 0; i < MAX_MARKERS; i++) {
@@ -54,13 +65,17 @@ export class HighlightLayer {
   }
 
   /** Meshes the Picker may raycast against (destination pads). */
-  get pickables() { return [this.pads]; }
-  cellOf(mesh, instanceId) { return mesh.userData.cells[instanceId]; }
+  get pickables() {
+    return [this.pads];
+  }
+  cellOf(mesh, instanceId) {
+    return mesh.userData.cells[instanceId];
+  }
 
   addLine(points, color, opacity) {
     const line = new THREE.Line(
       new THREE.BufferGeometry().setFromPoints(points),
-      new THREE.LineBasicMaterial({ color, transparent: true, opacity }),
+      new THREE.LineBasicMaterial({ color, transparent: true, opacity })
     );
     this.group.add(line);
     return line;
@@ -76,8 +91,10 @@ export class HighlightLayer {
       if (c.to !== next && !seen.has(c.to)) seen.set(c.to, 'final');
       const pts = [];
       for (let i = chainLen; i < c.path.length; i++) {
-        const a = posOf(c.path[i - 1]); a.y += LIFT;
-        const b = posOf(c.path[i]); b.y += LIFT;
+        const a = posOf(c.path[i - 1]);
+        a.y += LIFT;
+        const b = posOf(c.path[i]);
+        b.y += LIFT;
         arcPoints(a, b, pts);
       }
       if (pts.length) this.lines.push(this.addLine(pts, this.colors[kind], this.opacity));
@@ -85,7 +102,8 @@ export class HighlightLayer {
     let n = 0;
     for (const [idx, kind] of seen) {
       if (n >= MAX_MARKERS) break;
-      const p = posOf(idx); p.y -= 0.36;
+      const p = posOf(idx);
+      p.y -= 0.36;
       this._m.makeTranslation(p.x, p.y, p.z);
       this.markers.setMatrixAt(n, this._m);
       this.pads.setMatrixAt(n, this._m);
@@ -111,8 +129,10 @@ export class HighlightLayer {
     if (!move) return;
     const pts = [];
     for (let i = 1; i < move.path.length; i++) {
-      const a = posOf(move.path[i - 1]); a.y += LIFT;
-      const b = posOf(move.path[i]); b.y += LIFT;
+      const a = posOf(move.path[i - 1]);
+      a.y += LIFT;
+      const b = posOf(move.path[i]);
+      b.y += LIFT;
       arcPoints(a, b, pts);
     }
     this.lastLine = this.addLine(pts, this.colors.lastMove, this.opacity * 0.67);
@@ -127,11 +147,18 @@ export class HighlightLayer {
   }
 
   clear() {
-    for (const l of this.lines) { this.group.remove(l); l.geometry.dispose(); l.material.dispose(); }
+    for (const l of this.lines) {
+      this.group.remove(l);
+      l.geometry.dispose();
+      l.material.dispose();
+    }
     this.lines = [];
     this.markers.count = 0;
     this.pads.count = 0;
   }
 
-  clearAll() { this.clear(); this.clearLastMove(); }
+  clearAll() {
+    this.clear();
+    this.clearLastMove();
+  }
 }

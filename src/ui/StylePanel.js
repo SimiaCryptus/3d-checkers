@@ -51,7 +51,8 @@ export function initStylePanel({ store, onApply }) {
     fs.appendChild(row);
     inputs.set(f.key, { input, out, field: f });
     input.addEventListener('input', () => {
-      const v = f.type === 'check' ? input.checked : f.type === 'color' ? input.value : +input.value;
+      const v =
+        f.type === 'check' ? input.checked : f.type === 'color' ? input.value : +input.value;
       if (out) out.value = fmt(v);
       const o = overrides();
       o[f.key] = v;
@@ -84,14 +85,26 @@ export function initStylePanel({ store, onApply }) {
   themeSel.addEventListener('change', () => setTheme(themeSel.value));
   resetBtn.addEventListener('click', () => setTheme(themeName()));
   closeBtn.addEventListener('click', () => api.hide());
-  form.addEventListener('submit', (e) => { e.preventDefault(); api.hide(); });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    api.hide();
+  });
 
   const api = {
-    show() { fill(); el.classList.remove('hidden'); },
-    hide() { el.classList.add('hidden'); },
-    isOpen() { return !el.classList.contains('hidden'); },
+    show() {
+      fill();
+      el.classList.remove('hidden');
+    },
+    hide() {
+      el.classList.add('hidden');
+    },
+    isOpen() {
+      return !el.classList.contains('hidden');
+    },
     /** Step to the next preset in the library (keyboard `T`). */
-    cycle() { setTheme(nextTheme(themeName()), true); },
+    cycle() {
+      setTheme(nextTheme(themeName()), true);
+    },
     current,
     apply,
   };

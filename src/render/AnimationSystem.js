@@ -21,7 +21,10 @@ export class AnimationSystem {
   }
 
   /** Run `fn` once all queued animations are done. */
-  then(fn) { this.queue = this.queue.then(fn).catch(console.error); return this.queue; }
+  then(fn) {
+    this.queue = this.queue.then(fn).catch(console.error);
+    return this.queue;
+  }
 
   async run({ move, prev, state, piece }) {
     this.active++;
@@ -35,15 +38,23 @@ export class AnimationSystem {
     mover.castShadow = true;
     this.scene.add(mover);
 
-    const a = new THREE.Vector3(), b = new THREE.Vector3();
+    const a = new THREE.Vector3(),
+      b = new THREE.Vector3();
     const isCapture = move.captured.length > 0;
     for (let i = 1; i < move.path.length; i++) {
-      this.posOf(move.path[i - 1], a); a.y += PIECE_Y;
-      this.posOf(move.path[i], b); b.y += PIECE_Y;
-      const arc = (isCapture ? 1.2 : 0.45) + Math.abs(CZ[move.path[i]] - CZ[move.path[i - 1]]) * 0.5;
+      this.posOf(move.path[i - 1], a);
+      a.y += PIECE_Y;
+      this.posOf(move.path[i], b);
+      b.y += PIECE_Y;
+      const arc =
+        (isCapture ? 1.2 : 0.45) + Math.abs(CZ[move.path[i]] - CZ[move.path[i - 1]]) * 0.5;
       await tween({
-        duration: (isCapture ? 420 : 320) / speed, ease: Easing.inOutQuad,
-        onUpdate: (k) => { mover.position.lerpVectors(a, b, k); mover.position.y += Math.sin(Math.PI * k) * arc; },
+        duration: (isCapture ? 420 : 320) / speed,
+        ease: Easing.inOutQuad,
+        onUpdate: (k) => {
+          mover.position.lerpVectors(a, b, k);
+          mover.position.y += Math.sin(Math.PI * k) * arc;
+        },
       });
       if (isCapture) {
         display[move.captured[i - 1]] = 0;
@@ -52,7 +63,10 @@ export class AnimationSystem {
       }
     }
     if (move.becomesKing) {
-      await tween({ duration: 320 / speed, onUpdate: (k) => mover.scale.setScalar(1 + Math.sin(Math.PI * k) * 0.45) });
+      await tween({
+        duration: 320 / speed,
+        onUpdate: (k) => mover.scale.setScalar(1 + Math.sin(Math.PI * k) * 0.45),
+      });
       this.bus.emit('pieceKinged', { idx: move.to });
     }
     this.scene.remove(mover);

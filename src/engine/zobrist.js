@@ -3,9 +3,11 @@ import { CELLS, MAX_CELLS } from './geometry.js';
 function xorshift32(seed) {
   let s = seed >>> 0 || 1;
   return () => {
-    s ^= s << 13; s >>>= 0;
+    s ^= s << 13;
+    s >>>= 0;
     s ^= s >>> 17;
-    s ^= s << 5; s >>>= 0;
+    s ^= s << 5;
+    s >>>= 0;
     return s;
   };
 }
@@ -17,7 +19,9 @@ export const PIECE_KEYS = new Uint32Array(5 * MAX_CELLS);
 for (let i = MAX_CELLS; i < PIECE_KEYS.length; i++) PIECE_KEYS[i] = rnd();
 export const SIDE_KEY = rnd();
 
-export function pieceKey(piece, idx) { return PIECE_KEYS[piece * MAX_CELLS + idx]; }
+export function pieceKey(piece, idx) {
+  return PIECE_KEYS[piece * MAX_CELLS + idx];
+}
 
 export function hashBoard(board, turn) {
   let h = 0;

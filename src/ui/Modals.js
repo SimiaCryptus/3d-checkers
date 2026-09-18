@@ -3,8 +3,14 @@ export function showGameOver({ title, text }, { onNew, onClose }) {
   el.querySelector('#gameover-title').textContent = title;
   el.querySelector('#gameover-text').textContent = text;
   el.classList.remove('hidden');
-  el.querySelector('#gameover-new').onclick = () => { el.classList.add('hidden'); onNew?.(); };
-  el.querySelector('#gameover-close').onclick = () => { el.classList.add('hidden'); onClose?.(); };
+  el.querySelector('#gameover-new').onclick = () => {
+    el.classList.add('hidden');
+    onNew?.();
+  };
+  el.querySelector('#gameover-close').onclick = () => {
+    el.classList.add('hidden');
+    onClose?.();
+  };
 }
 
 export function confirmDialog(text) {
@@ -12,7 +18,10 @@ export function confirmDialog(text) {
     const el = document.getElementById('confirm');
     el.querySelector('#confirm-text').textContent = text;
     el.classList.remove('hidden');
-    const done = (v) => { el.classList.add('hidden'); resolve(v); };
+    const done = (v) => {
+      el.classList.add('hidden');
+      resolve(v);
+    };
     el.querySelector('#confirm-ok').onclick = () => done(true);
     el.querySelector('#confirm-cancel').onclick = () => done(false);
   });

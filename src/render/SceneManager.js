@@ -3,7 +3,11 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { updateTweens, tween, Easing } from '../core/tween.js';
 
 export const PRESETS = {
-  red: [0, 10, 18], black: [0, 10, -18], top: [0, 26, 0.01], iso: [14, 13, 14], side: [20, 5, 0],
+  red: [0, 10, 18],
+  black: [0, 10, -18],
+  top: [0, 26, 0.01],
+  iso: [14, 13, 14],
+  side: [20, 5, 0],
 };
 
 export class SceneManager {
@@ -36,7 +40,14 @@ export class SceneManager {
     this.sun.position.set(10, 20, 8);
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.set(2048, 2048);
-    Object.assign(this.sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 60 });
+    Object.assign(this.sun.shadow.camera, {
+      left: -16,
+      right: 16,
+      top: 16,
+      bottom: -16,
+      near: 1,
+      far: 60,
+    });
     this.scene.add(this.sun);
     this.fill = new THREE.DirectionalLight(0x9db4ff, 0.4);
     this.fill.position.set(-8, 6, -12);
@@ -50,10 +61,14 @@ export class SceneManager {
     this.renderer.setAnimationLoop((now) => this.frame(now));
   }
 
-  onFrame(fn) { this.updaters.add(fn); return () => this.updaters.delete(fn); }
+  onFrame(fn) {
+    this.updaters.add(fn);
+    return () => this.updaters.delete(fn);
+  }
 
   resize() {
-    const w = innerWidth, h = innerHeight;
+    const w = innerWidth,
+      h = innerHeight;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
@@ -104,9 +119,14 @@ export class SceneManager {
     const t0 = this.controls.target.clone();
     const s = new THREE.Spherical();
     return tween({
-      duration, ease: Easing.inOutQuad,
+      duration,
+      ease: Easing.inOutQuad,
       onUpdate: (k) => {
-        s.set(s0.radius + (s1.radius - s0.radius) * k, s0.phi + (s1.phi - s0.phi) * k, s0.theta + dTheta * k);
+        s.set(
+          s0.radius + (s1.radius - s0.radius) * k,
+          s0.phi + (s1.phi - s0.phi) * k,
+          s0.theta + dTheta * k
+        );
         this.camera.position.setFromSpherical(s);
         this.controls.target.copy(t0).multiplyScalar(1 - k);
         this.camera.lookAt(this.controls.target);
@@ -115,7 +135,9 @@ export class SceneManager {
   }
 
   /** Scale the camera presets so bigger/smaller boards fill the view similarly. */
-  setBoardScale(k) { this.presetScale = Math.max(0.3, +k || 1); }
+  setBoardScale(k) {
+    this.presetScale = Math.max(0.3, +k || 1);
+  }
 
   setPreset(name) {
     if (PRESETS[name]) return this.moveCameraTo(PRESETS[name].map((v) => v * this.presetScale));

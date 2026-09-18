@@ -22,7 +22,8 @@ export function initMenu({ store, onStart }) {
     const mode = field('mode');
     if (!mode) return;
     if (mode.tagName === 'SELECT') {
-      if (![...mode.options].some((o) => o.value === 'auto')) mode.add(new Option('CPU vs CPU (autoplay)', 'auto'));
+      if (![...mode.options].some((o) => o.value === 'auto'))
+        mode.add(new Option('CPU vs CPU (autoplay)', 'auto'));
       return;
     }
     const radios = [...form.querySelectorAll('input[name=mode]')];
@@ -50,7 +51,10 @@ export function initMenu({ store, onStart }) {
     const opts = diffOptions();
     const host = anchor?.parentElement ?? form;
     let after = anchor;
-    for (const [name, label] of [['redDifficulty', 'Red CPU'], ['blackDifficulty', 'Black CPU']]) {
+    for (const [name, label] of [
+      ['redDifficulty', 'Red CPU'],
+      ['blackDifficulty', 'Black CPU'],
+    ]) {
       const row = document.createElement('label');
       row.className = 'row auto-only hidden';
       row.textContent = `${label} `;
@@ -64,12 +68,12 @@ export function initMenu({ store, onStart }) {
     }
   };
 
-
   // Piece counts depend on the board size and number of levels, so label the setups on the fly.
   const updateSetupLabels = () => {
     const setup = field('setup');
     if (!setup?.options) return;
-    const size = boardSize(), levels = levelCount();
+    const size = boardSize(),
+      levels = levelCount();
     for (const opt of setup.options) {
       const s = SETUPS[opt.value];
       if (!s) continue;
@@ -101,7 +105,9 @@ export function initMenu({ store, onStart }) {
     rowOf(field('humanSide'))?.classList.toggle('hidden', auto);
     rowOf(field('difficulty'))?.classList.toggle('hidden', auto);
   };
-  form.querySelectorAll('input[name=mode], select[name=mode]').forEach((r) => r.addEventListener('change', toggleCpu));
+  form
+    .querySelectorAll('input[name=mode], select[name=mode]')
+    .forEach((r) => r.addEventListener('change', toggleCpu));
   for (const name of ['levels', 'size']) {
     field(name)?.addEventListener('change', updateSetupLabels);
     field(name)?.addEventListener('input', updateSetupLabels);
@@ -112,8 +118,9 @@ export function initMenu({ store, onStart }) {
     const data = {};
     for (const input of fields()) {
       if (input.type === 'checkbox') data[input.name] = input.checked;
-      else if (input.type === 'radio') { if (input.checked) data[input.name] = input.value; }
-      else data[input.name] = input.type === 'number' ? +input.value : input.value;
+      else if (input.type === 'radio') {
+        if (input.checked) data[input.name] = input.value;
+      } else data[input.name] = input.type === 'number' ? +input.value : input.value;
     }
     for (const k of Object.keys(data)) store.set(k, data[k]);
     api.hide();
@@ -121,8 +128,10 @@ export function initMenu({ store, onStart }) {
       mode: data.mode ?? store.get('mode') ?? 'cpu',
       humanSide: +(data.humanSide ?? store.get('humanSide') ?? 0),
       difficulty: data.difficulty ?? store.get('difficulty') ?? 'medium',
-      redDifficulty: data.redDifficulty ?? store.get('redDifficulty') ?? data.difficulty ?? 'medium',
-      blackDifficulty: data.blackDifficulty ?? store.get('blackDifficulty') ?? data.difficulty ?? 'medium',
+      redDifficulty:
+        data.redDifficulty ?? store.get('redDifficulty') ?? data.difficulty ?? 'medium',
+      blackDifficulty:
+        data.blackDifficulty ?? store.get('blackDifficulty') ?? data.difficulty ?? 'medium',
       setup: data.setup ?? store.get('setup') ?? 'standard',
       size: +(data.size ?? store.get('size')) || 8,
       levels: +(data.levels ?? store.get('levels')) || 8,
@@ -132,9 +141,17 @@ export function initMenu({ store, onStart }) {
   });
 
   const api = {
-    show() { prefill(); el.classList.remove('hidden'); cancel.disabled = !api.canCancel; },
-    hide() { el.classList.add('hidden'); },
-    isOpen() { return !el.classList.contains('hidden'); },
+    show() {
+      prefill();
+      el.classList.remove('hidden');
+      cancel.disabled = !api.canCancel;
+    },
+    hide() {
+      el.classList.add('hidden');
+    },
+    isOpen() {
+      return !el.classList.contains('hidden');
+    },
     canCancel: false,
   };
   cancel.addEventListener('click', () => api.hide());

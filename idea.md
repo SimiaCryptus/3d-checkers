@@ -6,7 +6,7 @@ A browser-based **true 3D checkers** game. The board is an **8×8×8 cube of vox
 (512 cells). Exactly as a 2D checkerboard only uses the dark squares, the 3D board only
 uses the dark cells of the 3D checkerboard colouring — the cells where the coordinate
 sum is odd. That is **256 playable cells (50%)**, and pieces move along the 3D analog of
-the 2D diagonal: a step that changes exactly two coordinates by ±1 (a *face diagonal*),
+the 2D diagonal: a step that changes exactly two coordinates by ±1 (a _face diagonal_),
 which is precisely the set of unit moves that keep a piece on its own colour.
 
 Two modes: **head-to-head** (two humans, one screen) and **vs CPU** (selectable
@@ -28,13 +28,14 @@ difficulty, AI in a Web Worker).
 
 - Online multiplayer / networking.
 - Rule variants (flying kings, backward-capturing men, other cube sizes) — see stretch.
-- Mobile-first layout (should *work* on touch, desktop is the primary target).
+- Mobile-first layout (should _work_ on touch, desktop is the primary target).
 
 ---
 
 ## 2. Geometry
 
 ### 2.1 Coordinates
+
 - Three axes, all 0–7 internally, 1–8 / a–h in notation:
   - **file** `x` (a–h): left ↔ right
   - **rank** `y` (1–8): toward the opponent. Red's home face is rank 1, Black's is rank 8.
@@ -43,24 +44,28 @@ difficulty, AI in a Web Worker).
   checkerboard colouring: 256 of 512 cells, 32 playable cells per rank plane, 4 per row.
 
 ### 2.2 Directions
+
 All legal steps change **exactly two** coordinates by ±1 (face diagonals). There are 12:
+
 ```
 (±1, ±1,  0)   file+rank   — the familiar 2D diagonal within a level
 ( 0, ±1, ±1)   rank+level  — the 2D diagonal within a file slice
 (±1,  0, ±1)   file+level  — lateral: no forward/backward component
 ```
+
 Space diagonals `(±1,±1,±1)` and axis steps `(±1,0,0)` are illegal — they would land on
 a non-playable cell. The 256 playable cells form a single connected graph under the 12
 face-diagonal steps, so every cell is reachable.
 
 ### 2.3 Why this is a much bigger game
-|                         | 2D (8×8)  | 3D (8×8×8) |
-|-------------------------|-----------|------------|
-| Playable cells          | 32        | 256        |
-| Pieces per side (start) | 12        | 96         |
-| Man move directions     | 2         | 4          |
-| King move directions    | 4         | 12         |
-| Typical branching       | ~7–10     | ~60–150    |
+
+|                         | 2D (8×8) | 3D (8×8×8) |
+| ----------------------- | -------- | ---------- |
+| Playable cells          | 32       | 256        |
+| Pieces per side (start) | 12       | 96         |
+| Man move directions     | 2        | 4          |
+| King move directions    | 4        | 12         |
+| Typical branching       | ~7–10    | ~60–150    |
 
 Occupancy at start is the same 75% as 2D (192 of 256), but the branching factor is an
 order of magnitude larger and multi-jump chains can weave through levels — hence the
@@ -73,12 +78,12 @@ order of magnitude larger and multi-jump chains can weave through levels — hen
 - 8×8×8 board; only the 256 dark cells are used.
 - **Setup:** each side has **96 men** filling all playable cells in the three rank
   planes closest to them (ranks 1–3 for Red, 6–8 for Black). Ranks 4–5 (64 cells) are
-  empty. Smaller setups selectable in settings: *Light* (2 ranks, 64 each), *Skirmish*
+  empty. Smaller setups selectable in settings: _Light_ (2 ranks, 64 each), _Skirmish_
   (1 rank, 32 each) — useful for learning and for faster games.
 - **Red** moves first. Sides alternate turns.
 - **Men** move one step along a **forward** face diagonal — a step with `Δrank = +1`
   for Red / `−1` for Black. That is 4 directions: `(±1,+1,0)` and `(0,+1,±1)`.
-  Lateral steps `(±1,0,±1)` are *not* forward and are not allowed for men (variant
+  Lateral steps `(±1,0,±1)` are _not_ forward and are not allowed for men (variant
   toggle: "men may step sideways", default OFF — see Open Questions).
 - **Captures** jump along the same directions over an adjacent enemy piece onto the
   empty cell immediately beyond it (the jumped cell is on the opposite colour; the
@@ -87,7 +92,7 @@ order of magnitude larger and multi-jump chains can weave through levels — hen
   the player must continue jumping. Chains may change level and file freely.
 - **Forced capture:** if any capture is available, the player must capture.
   (Toggleable, default ON.) Any capturing piece/line may be chosen; the longest chain
-  is *not* required (English rule).
+  is _not_ required (English rule).
 - **Kinging:** a man reaching the far **face** (rank 8 plane for Red, rank 1 for Black —
   32 playable cells each) becomes a **king**. Kings move and capture one step along
   **all 12** face diagonals (no flying kings). A move ends when a piece is kinged.
@@ -100,22 +105,25 @@ order of magnitude larger and multi-jump chains can weave through levels — hen
 ## 4. Game Modes
 
 ### 4.1 Head-to-Head (local)
+
 - Two players alternate on one device.
 - Camera optionally swings 180° around the vertical axis between turns ("flip board"
   setting) so each player views the cube from their own home face.
 - Per-player names editable in the side panel.
 
 ### 4.2 vs CPU
+
 - Player chooses side (red/black), difficulty, and setup size.
 - CPU thinks asynchronously in a **Web Worker**; thinking indicator on the CPU's card.
 - Difficulties (depths are lower than 2D because of the branching factor):
-  | Level  | Strategy                                                                 | Approx. depth |
-  |--------|--------------------------------------------------------------------------|---------------|
-  | Easy   | Random legal move, prefers captures / longer chains                      | 0–1           |
-  | Medium | Negamax + alpha-beta, material + advancement eval                        | 3             |
+  | Level  | Strategy                                                                      | Approx. depth          |
+  | ------ | ----------------------------------------------------------------------------- | ---------------------- |
+  | Easy   | Random legal move, prefers captures / longer chains                           | 0–1                    |
+  | Medium | Negamax + alpha-beta, material + advancement eval                             | 3                      |
   | Hard   | Negamax + alpha-beta, positional eval, move ordering, TT, iterative deepening | 4–6 (time-limited ~2s) |
 
 ### 4.3 Shared features
+
 - Undo (vs CPU: undoes player + CPU move; H2H: one move, confirm dialog configurable).
 - Move history with 3D notation (§5.1), clickable to preview positions.
 - Resign / offer draw / new game. Optional per-side move timer (off by default).
@@ -141,6 +149,7 @@ Strict layering, communicating through a small event bus / observable state:
 ```
 
 ### 5.1 Rules Engine (`src/engine/`)
+
 Pure functions, no three.js or DOM, fully unit-testable.
 
 - **Cell indexing:** playable cells packed into `0..255`:
@@ -149,7 +158,7 @@ Pure functions, no three.js or DOM, fully unit-testable.
   `isPlayable(x,y,z)`, and **precomputed tables** `STEP[idx][dir]` / `JUMP[idx][dir]`
   (`-1` when off-board) for the 12 directions, plus per-colour forward-direction masks.
 - **Board:** `Uint8Array(256)` (mailbox). Values `0 empty, 1 red man, 2 red king,
-  3 black man, 4 black king` (or signed `Int8Array`). Plus side-to-move, halfmove clock,
+3 black man, 4 black king` (or signed `Int8Array`). Plus side-to-move, halfmove clock,
   Zobrist hash. Optional later: 256-bit bitboards as `BigUint64Array(4)` for the AI.
 - `getLegalMoves(state, player)` → `Move[]`
   `{ from, to, path: [idx...], captured: [idx...], becomesKing }`.
@@ -164,6 +173,7 @@ Pure functions, no three.js or DOM, fully unit-testable.
 - `hashState(state)` — Zobrist keys `256 cells × 4 piece types` + side to move.
 
 ### 5.2 AI (`src/ai/`)
+
 - Runs in `ai.worker.js` (`new Worker(url, { type: 'module' })`), imports the engine.
 - Protocol: `{ type: 'think', state, player, difficulty, timeBudgetMs }` →
   `{ type: 'move', move, stats: { nodes, depth, evalScore } }`, with periodic
@@ -184,6 +194,7 @@ Pure functions, no three.js or DOM, fully unit-testable.
 - Small random jitter on Easy/Medium; optional opening book for Hard.
 
 ### 5.3 Game Controller (`src/game/`)
+
 - Owns the authoritative `GameState` + history stack; mode selection, turn sequencing,
   input validation (including in-progress multi-jump chains), AI requests, undo/redo,
   timers, win/draw detection, `localStorage` save/resume.
@@ -191,6 +202,7 @@ Pure functions, no three.js or DOM, fully unit-testable.
   `pieceKinged`, `pieceCaptured`, `aiThinking`, `aiProgress`, `aiDone`.
 
 ### 5.4 Renderer (`src/render/`)
+
 - `SceneManager`: renderer, camera, lights, resize, render loop, quality presets.
 - `LatticeView`: the 8×8×8 cube. Playable cells drawn as one `InstancedMesh` of
   translucent bevelled cubes (256 instances); non-playable cells invisible or faint
@@ -204,7 +216,7 @@ Pure functions, no three.js or DOM, fully unit-testable.
   - **Slice/Focus:** isolate a level (or rank/file plane); everything else ghosted.
   - **X-ray:** on selection, all cells/pieces not involved in the selected piece's legal
     moves fade to ~15% opacity so paths through the interior are visible.
-  All modes tween smoothly; piece positions are functions of `(cell, explodeFactor)`.
+    All modes tween smoothly; piece positions are functions of `(cell, explodeFactor)`.
 - `HighlightLayer`: selected-piece glow, legal-destination markers, capture-path
   polylines (with level changes drawn as vertical arcs), last-move trail.
 - `AnimationSystem`: tweened moves (arc jumps for captures, longer arcs across levels),
@@ -215,7 +227,9 @@ Pure functions, no three.js or DOM, fully unit-testable.
   min/max distance, presets: red face, black face, top, iso, and per-level focus.
 
 ### 5.5 UI (`src/ui/`)
+
 Plain DOM overlay above the canvas (no framework).
+
 - Main menu: New Game → mode → (side, difficulty) → setup size → options → Start.
 - In-game side panel: player cards (name, pieces left, captured, kings, timer,
   thinking indicator + search depth), move list, buttons (Undo, Resign, Draw, Menu).
@@ -227,6 +241,7 @@ Plain DOM overlay above the canvas (no framework).
 - Toasts for rule hints ("You must capture!", "Continue jumping").
 
 ### 5.6 Shared (`src/core/`)
+
 - `EventBus`, `Store` (settings → `localStorage`), `tween.js`, `math.js`, `constants.js`.
 
 ---
@@ -331,8 +346,12 @@ three.js via import map from a CDN (no bundler):
 
 ```html
 <script type="importmap">
-  { "imports": { "three": "https://unpkg.com/three@0.16x/build/three.module.js",
-                 "three/addons/": "https://unpkg.com/three@0.16x/examples/jsm/" } }
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.16x/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.16x/examples/jsm/"
+    }
+  }
 </script>
 ```
 
@@ -373,8 +392,8 @@ three.js via import map from a CDN (no bundler):
 
 - Should **men be allowed lateral steps** `(±1,0,±1)`? Strict analog says no (all 2D
   man moves advance); allowing them adds mobility but slows games. Default OFF, variant.
-- Is 96 pieces per side too many for casual play? Should *Light* (64) be the default
-  with *Standard* (96) as an option?
+- Is 96 pieces per side too many for casual play? Should _Light_ (64) be the default
+  with _Standard_ (96) as an option?
 - Which explode/level should be the default view, and should X-ray auto-enable on
   selection?
 - Mailbox `Uint8Array(256)` vs 256-bit bitboards (`BigUint64Array(4)`) for the AI —
@@ -383,6 +402,6 @@ three.js via import map from a CDN (no bundler):
   the budget scale with device speed?
 - Draw rule: 40 moves without capture/man-move may be too short for a 192-piece game.
 - Themes: preset library (`core/themes.js` — Midnight, Classic Wood, Glass & Neon, Frosted
-   Glass, Marble, Ivory & Ebony, Emerald Felt, High Contrast) plus per-setting overrides
-   (colours, lattice/highlight opacity, piece finish, king glow, lighting rig, exposure,
-   shadows, fog) edited live in the Appearance panel (`ui/StylePanel.js`) and persisted.
+  Glass, Marble, Ivory & Ebony, Emerald Felt, High Contrast) plus per-setting overrides
+  (colours, lattice/highlight opacity, piece finish, king glow, lighting rig, exposure,
+  shadows, fog) edited live in the Appearance panel (`ui/StylePanel.js`) and persisted.

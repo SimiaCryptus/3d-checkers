@@ -1,7 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CELLS, NDIRS, STEP, JUMP, isPlayable, toIdx, fromIdx, CX, CY, CZ, configureBoard, N, LEVELS } from '../../src/engine/geometry.js';
-import { createState, applyMove, RED, BLACK, RED_MAN, BLACK_MAN, RED_KING, makeMove, unmakeMove } from '../../src/engine/Board.js';
+import {
+  CELLS,
+  NDIRS,
+  STEP,
+  JUMP,
+  isPlayable,
+  toIdx,
+  fromIdx,
+  CX,
+  CY,
+  CZ,
+  configureBoard,
+  N,
+  LEVELS,
+} from '../../src/engine/geometry.js';
+import {
+  createState,
+  applyMove,
+  RED,
+  BLACK,
+  RED_MAN,
+  BLACK_MAN,
+  RED_KING,
+  makeMove,
+  unmakeMove,
+} from '../../src/engine/Board.js';
 import { getLegalMoves, DEFAULT_RULES } from '../../src/engine/moves.js';
 import { createSetup, piecesPerSide } from '../../src/engine/setups.js';
 import { toNotation, parseCell, fromNotation, cellName } from '../../src/engine/notation.js';
@@ -11,13 +35,15 @@ import { think } from '../../src/ai/search.js';
 test('parity colouring gives 256 playable cells with a bijective packed index', () => {
   let count = 0;
   const seen = new Set();
-  for (let x = 0; x < 8; x++) for (let y = 0; y < 8; y++) for (let z = 0; z < 8; z++) {
-    if (!isPlayable(x, y, z)) continue;
-    count++;
-    const idx = toIdx(x, y, z);
-    assert.deepEqual(fromIdx(idx), [x, y, z]);
-    seen.add(idx);
-  }
+  for (let x = 0; x < 8; x++)
+    for (let y = 0; y < 8; y++)
+      for (let z = 0; z < 8; z++) {
+        if (!isPlayable(x, y, z)) continue;
+        count++;
+        const idx = toIdx(x, y, z);
+        assert.deepEqual(fromIdx(idx), [x, y, z]);
+        seen.add(idx);
+      }
   assert.equal(count, CELLS);
   assert.equal(seen.size, CELLS);
 });
@@ -28,7 +54,7 @@ test('STEP/JUMP tables land on playable cells and are symmetric', () => {
       const s = STEP[idx * NDIRS + d];
       if (s >= 0) {
         assert.ok(isPlayable(CX[s], CY[s], CZ[s]));
-        const back = d ^ 3 === d ? d : (d < 4 ? 3 - d : d < 8 ? 11 - d : 19 - d); // opposite direction
+        const back = d ^ (3 === d) ? d : d < 4 ? 3 - d : d < 8 ? 11 - d : 19 - d; // opposite direction
         assert.equal(STEP[s * NDIRS + back], idx);
       }
       const j = JUMP[idx * NDIRS + d];
@@ -49,11 +75,11 @@ test('standard setup: 96 men per side and 112 opening moves for Red', () => {
 
 test('multi-jump chain weaving through two level changes is forced and complete', () => {
   const board = new Uint8Array(CELLS);
-  board[toIdx(2, 0, 3)] = RED_MAN;         // c14
-  board[toIdx(2, 1, 4)] = BLACK_MAN;       // jumped 1
-  board[toIdx(3, 3, 5)] = BLACK_MAN;       // jumped 2
-  board[toIdx(4, 5, 4)] = BLACK_MAN;       // jumped 3
-  board[toIdx(0, 7, 7)] = BLACK_MAN;       // bystander
+  board[toIdx(2, 0, 3)] = RED_MAN; // c14
+  board[toIdx(2, 1, 4)] = BLACK_MAN; // jumped 1
+  board[toIdx(3, 3, 5)] = BLACK_MAN; // jumped 2
+  board[toIdx(4, 5, 4)] = BLACK_MAN; // jumped 3
+  board[toIdx(0, 7, 7)] = BLACK_MAN; // bystander
   const state = createState(board, RED);
   const moves = getLegalMoves(state);
   assert.equal(moves.length, 1);
@@ -70,8 +96,8 @@ test('multi-jump chain weaving through two level changes is forced and complete'
 test('kinging ends the move even when a further capture would be available', () => {
   const board = new Uint8Array(CELLS);
   board[toIdx(2, 5, 2)] = RED_MAN;
-  board[toIdx(3, 6, 2)] = BLACK_MAN;       // jumped → lands on rank 8 (kinging)
-  board[toIdx(5, 6, 2)] = BLACK_MAN;       // would be capturable by the new king
+  board[toIdx(3, 6, 2)] = BLACK_MAN; // jumped → lands on rank 8 (kinging)
+  board[toIdx(5, 6, 2)] = BLACK_MAN; // would be capturable by the new king
   const state = createState(board, RED);
   const moves = getLegalMoves(state);
   assert.equal(moves.length, 1);
@@ -146,19 +172,22 @@ test('board size and level count are configurable (6×6×2, 8×8×1) and tables 
     assert.equal(LEVELS, 2);
     assert.equal(CELLS, 36);
     const seen = new Set();
-    for (let x = 0; x < 6; x++) for (let y = 0; y < 6; y++) for (let z = 0; z < 2; z++) {
-      if (!isPlayable(x, y, z)) continue;
-      const idx = toIdx(x, y, z);
-      assert.deepEqual(fromIdx(idx), [x, y, z]);
-      seen.add(idx);
-    }
+    for (let x = 0; x < 6; x++)
+      for (let y = 0; y < 6; y++)
+        for (let z = 0; z < 2; z++) {
+          if (!isPlayable(x, y, z)) continue;
+          const idx = toIdx(x, y, z);
+          assert.deepEqual(fromIdx(idx), [x, y, z]);
+          seen.add(idx);
+        }
     assert.equal(seen.size, 36);
     assert.ok(!isPlayable(6, 1, 0)); // off the 6-wide board
     assert.ok(!isPlayable(1, 0, 2)); // above the 2 levels
-    for (let idx = 0; idx < CELLS; idx++) for (let d = 0; d < NDIRS; d++) {
-      const s = STEP[idx * NDIRS + d];
-      if (s >= 0) assert.ok(s < CELLS && isPlayable(CX[s], CY[s], CZ[s]));
-    }
+    for (let idx = 0; idx < CELLS; idx++)
+      for (let d = 0; d < NDIRS; d++) {
+        const s = STEP[idx * NDIRS + d];
+        if (s >= 0) assert.ok(s < CELLS && isPlayable(CX[s], CY[s], CZ[s]));
+      }
     // "standard" clamps to 2 ranks on a 6-wide board: 2 ranks × 3 cells × 2 levels.
     const state = createState(createSetup('standard'));
     assert.equal(countPieces(state).red.total, piecesPerSide('standard', 6, 2));

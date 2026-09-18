@@ -4,11 +4,28 @@ export class Store {
     this.key = key;
     this.defaults = defaults;
     let saved = {};
-    try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch { saved = {}; }
+    try {
+      saved = JSON.parse(localStorage.getItem(key) || '{}');
+    } catch {
+      saved = {};
+    }
     this.data = { ...defaults, ...saved };
   }
-  get(k) { return this.data[k]; }
-  set(k, v) { this.data[k] = v; this.save(); }
-  all() { return { ...this.data }; }
-  save() { try { localStorage.setItem(this.key, JSON.stringify(this.data)); } catch { /* ignore */ } }
+  get(k) {
+    return this.data[k];
+  }
+  set(k, v) {
+    this.data[k] = v;
+    this.save();
+  }
+  all() {
+    return { ...this.data };
+  }
+  save() {
+    try {
+      localStorage.setItem(this.key, JSON.stringify(this.data));
+    } catch {
+      /* ignore */
+    }
+  }
 }

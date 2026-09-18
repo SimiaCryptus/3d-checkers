@@ -12,21 +12,30 @@ export const FILES = 'abcdefghijkl';
 export const SIZES = [4, 6, 8, 10, 12];
 
 // Live bindings: importers see the current board size.
-export let N = 8;                          // files (x) and ranks (y)
-export let LEVELS = MAX_LEVELS;            // levels (z)
-export let ROW = N >> 1;                   // playable cells per (rank, level) row
+export let N = 8; // files (x) and ranks (y)
+export let LEVELS = MAX_LEVELS; // levels (z)
+export let ROW = N >> 1; // playable cells per (rank, level) row
 export let CELLS = (N * N * LEVELS) / 2;
 
 // [dx, dy, dz] — every legal step changes exactly two coordinates by ±1.
 export const DIRS = [
-  [ 1,  1,  0], [-1,  1,  0], [ 1, -1,  0], [-1, -1,  0], // file+rank
-  [ 0,  1,  1], [ 0,  1, -1], [ 0, -1,  1], [ 0, -1, -1], // rank+level
-  [ 1,  0,  1], [-1,  0,  1], [ 1,  0, -1], [-1,  0, -1], // file+level (lateral)
+  [1, 1, 0],
+  [-1, 1, 0],
+  [1, -1, 0],
+  [-1, -1, 0], // file+rank
+  [0, 1, 1],
+  [0, 1, -1],
+  [0, -1, 1],
+  [0, -1, -1], // rank+level
+  [1, 0, 1],
+  [-1, 0, 1],
+  [1, 0, -1],
+  [-1, 0, -1], // file+level (lateral)
 ];
-export const RED_FWD   = [0, 1, 4, 5];   // dy = +1
-export const BLACK_FWD = [2, 3, 6, 7];   // dy = -1
-export const LATERAL   = [8, 9, 10, 11]; // dy = 0
-export const ALL_DIRS  = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+export const RED_FWD = [0, 1, 4, 5]; // dy = +1
+export const BLACK_FWD = [2, 3, 6, 7]; // dy = -1
+export const LATERAL = [8, 9, 10, 11]; // dy = 0
+export const ALL_DIRS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
 // Allocated once at maximum size; only the first CELLS entries are meaningful.
 export const CX = new Uint8Array(MAX_CELLS);
@@ -47,12 +56,19 @@ export function toIdx(x, y, z) {
 export function fromIdx(idx) {
   return [CX[idx], CY[idx], CZ[idx]];
 }
-export function step(idx, d) { return STEP[idx * NDIRS + d]; }
-export function jump(idx, d) { return JUMP[idx * NDIRS + d]; }
+export function step(idx, d) {
+  return STEP[idx * NDIRS + d];
+}
+export function jump(idx, d) {
+  return JUMP[idx * NDIRS + d];
+}
 
 const listeners = new Set();
 /** Notified whenever the board size changes (views rebuild lazily anyway). */
-export function onGeometryChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
+export function onGeometryChange(fn) {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
 
 /** Clamp a requested file/rank count to an even value in MIN_N..MAX_N. */
 export function normalizeSize(size) {
@@ -77,8 +93,11 @@ export function configureBoard(size = N, levels = LEVELS) {
   ROW = S >> 1;
   CELLS = (S * S * L) / 2;
 
-  CX.fill(0); CY.fill(0); CZ.fill(0);
-  STEP.fill(-1); JUMP.fill(-1);
+  CX.fill(0);
+  CY.fill(0);
+  CZ.fill(0);
+  STEP.fill(-1);
+  JUMP.fill(-1);
 
   for (let idx = 0; idx < CELLS; idx++) {
     const row = (idx / ROW) | 0;
@@ -90,7 +109,9 @@ export function configureBoard(size = N, levels = LEVELS) {
     CZ[idx] = z;
   }
   for (let idx = 0; idx < CELLS; idx++) {
-    const x = CX[idx], y = CY[idx], z = CZ[idx];
+    const x = CX[idx],
+      y = CY[idx],
+      z = CZ[idx];
     for (let d = 0; d < NDIRS; d++) {
       const [dx, dy, dz] = DIRS[d];
       if (!isPlayable(x + dx, y + dy, z + dz)) continue;

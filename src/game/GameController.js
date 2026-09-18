@@ -13,19 +13,21 @@ export class GameController {
     this.store = store;
     this.state = null;
     this.legal = [];
-    this.history = [];       // [{ prev, move, notation }]
-    this.selection = null;   // { from, chain: [idx...] }
+    this.history = []; // [{ prev, move, notation }]
+    this.selection = null; // { from, chain: [idx...] }
     this.config = null;
     this.status = 'idle';
     this.reason = '';
-    this.locked = false;     // set while the renderer animates
+    this.locked = false; // set while the renderer animates
     this.previewing = false;
     this.worker = null;
     this.reqId = 0;
     this.thinking = false;
     this.thinkStart = 0;
-    this.autoPlay = true;    // 0-player mode: false while autoplay is paused
-    bus.on('animating', (busy) => { this.locked = busy; });
+    this.autoPlay = true; // 0-player mode: false while autoplay is paused
+    bus.on('animating', (busy) => {
+      this.locked = busy;
+    });
   }
 
   get rules() {
@@ -53,7 +55,9 @@ export class GameController {
     this.startTurn();
   }
 
-  get isAuto() { return this.config?.mode === 'auto'; }
+  get isAuto() {
+    return this.config?.mode === 'auto';
+  }
 
   // In autoplay both sides are machine-driven, so no turn may ever match a human
   // side — 2 is deliberately out of the RED/BLACK range.
@@ -76,10 +80,15 @@ export class GameController {
     if (!this.isAuto) return;
     this.autoPlay = !!on;
     this.bus.emit('autoplay', { running: this.autoPlay });
-    if (!this.autoPlay) { this.cancelThinking(); return; }
+    if (!this.autoPlay) {
+      this.cancelThinking();
+      return;
+    }
     if (this.status === 'playing' && !this.thinking) this.requestCpuMove();
   }
-  toggleAutoplay() { this.setAutoplay(!this.autoPlay); }
+  toggleAutoplay() {
+    this.setAutoplay(!this.autoPlay);
+  }
 
   /** Play exactly one machine move while autoplay is paused. */
   stepMove() {
@@ -113,7 +122,9 @@ export class GameController {
   candidates() {
     const sel = this.selection;
     if (!sel) return [];
-    return this.legal.filter((m) => m.from === sel.from && sel.chain.every((c, i) => m.path[i] === c));
+    return this.legal.filter(
+      (m) => m.from === sel.from && sel.chain.every((c, i) => m.path[i] === c)
+    );
   }
 
   select(idx) {
@@ -142,7 +153,11 @@ export class GameController {
         if (finished) return this.commitMove(finished);
         if (through.length === 1) return this.commitMove(through[0]);
         sel.chain.push(idx);
-        this.bus.emit('chainContinued', { from: sel.from, chain: sel.chain.slice(), candidates: this.candidates() });
+        this.bus.emit('chainContinued', {
+          from: sel.from,
+          chain: sel.chain.slice(),
+          candidates: this.candidates(),
+        });
         return;
       }
       const ending = cands.filter((m) => m.to === idx);
@@ -166,7 +181,13 @@ export class GameController {
     this.history.push({ prev, move, notation });
     this.selection = null;
     this.bus.emit('moveMade', {
-      move, prev, state: this.state, piece, notation, player: prev.turn, moveNumber: this.history.length,
+      move,
+      prev,
+      state: this.state,
+      piece,
+      notation,
+      player: prev.turn,
+      moveNumber: this.history.length,
     });
     this.startTurn();
   }
@@ -175,7 +196,10 @@ export class GameController {
     if (!this.history.length || this.previewing) return;
     this.cancelThinking();
     // Taking a move back implies the operator wants to look around: stop autoplay.
-    if (this.isAuto && this.autoPlay) { this.autoPlay = false; this.bus.emit('autoplay', { running: false }); }
+    if (this.isAuto && this.autoPlay) {
+      this.autoPlay = false;
+      this.bus.emit('autoplay', { running: false });
+    }
     let n = 1;
     if (this.config.mode === 'cpu') {
       const last = this.history[this.history.length - 1];
@@ -204,7 +228,10 @@ export class GameController {
     this.bus.emit('gameOver', { status: this.status, reason: this.reason });
   }
 
-  setPreview(on) { this.previewing = on; if (on) this.clearSelection(); }
+  setPreview(on) {
+    this.previewing = on;
+    if (on) this.clearSelection();
+  }
 
   counts() {
     const c = countPieces(this.state);
@@ -227,20 +254,33 @@ export class GameController {
     this.thinking = true;
     this.thinkStart = performance.now();
     this.worker.postMessage({
-      type: 'think', id,
-      state: { board: s.board, turn: s.turn, halfmoveClock: s.halfmoveClock, ply: s.ply, hash: s.hash },
-      difficulty: this.difficultyFor(s.turn), rules: this.rules,
-      size: this.config.size, levels: this.config.levels,
+      type: 'think',
+      id,
+      state: {
+        board: s.board,
+        turn: s.turn,
+        halfmoveClock: s.halfmoveClock,
+        ply: s.ply,
+        hash: s.hash,
+      },
+      difficulty: this.difficultyFor(s.turn),
+      rules: this.rules,
+      size: this.config.size,
+      levels: this.config.levels,
     });
     this.bus.emit('aiThinking', { player: s.turn });
   }
 
   handleWorkerMessage(msg) {
     if (msg.id !== this.reqId) return;
-    if (msg.type === 'progress') { this.bus.emit('aiProgress', msg); return; }
+    if (msg.type === 'progress') {
+      this.bus.emit('aiProgress', msg);
+      return;
+    }
     if (msg.type !== 'move') return;
     // 0-player games get an extra, configurable beat so moves stay watchable.
-    const minThink = MIN_THINK_MS + (this.isAuto ? Math.max(0, +this.store.get('autoDelay') || 0) : 0);
+    const minThink =
+      MIN_THINK_MS + (this.isAuto ? Math.max(0, +this.store.get('autoDelay') || 0) : 0);
     const wait = Math.max(0, minThink - (performance.now() - this.thinkStart));
     setTimeout(() => {
       if (msg.id !== this.reqId) return;

@@ -1,8 +1,13 @@
 import { CELLS } from './geometry.js';
 import { pieceKey, SIDE_KEY, hashBoard } from './zobrist.js';
 
-export const EMPTY = 0, RED_MAN = 1, RED_KING = 2, BLACK_MAN = 3, BLACK_KING = 4;
-export const RED = 0, BLACK = 1;
+export const EMPTY = 0,
+  RED_MAN = 1,
+  RED_KING = 2,
+  BLACK_MAN = 3,
+  BLACK_KING = 4;
+export const RED = 0,
+  BLACK = 1;
 export const PLAYER_NAMES = ['Red', 'Black'];
 
 export const opponent = (p) => 1 - p;
@@ -21,8 +26,12 @@ export function createState(board = new Uint8Array(CELLS), turn = RED) {
 
 export function cloneState(s) {
   return {
-    board: new Uint8Array(s.board), turn: s.turn, halfmoveClock: s.halfmoveClock,
-    ply: s.ply, hash: s.hash, reps: { ...s.reps },
+    board: new Uint8Array(s.board),
+    turn: s.turn,
+    halfmoveClock: s.halfmoveClock,
+    ply: s.ply,
+    hash: s.hash,
+    reps: { ...s.reps },
   };
 }
 
@@ -31,8 +40,11 @@ export function makeMove(state, move) {
   const b = state.board;
   const piece = b[move.from];
   const undo = {
-    move, piece, captured: new Uint8Array(move.captured.length),
-    halfmoveClock: state.halfmoveClock, hash: state.hash,
+    move,
+    piece,
+    captured: new Uint8Array(move.captured.length),
+    halfmoveClock: state.halfmoveClock,
+    hash: state.hash,
   };
   let h = state.hash ^ pieceKey(piece, move.from);
   b[move.from] = EMPTY;

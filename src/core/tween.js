@@ -9,10 +9,21 @@ export const Easing = {
 export function tween({ duration = 300, ease = Easing.inOutQuad, onUpdate, onComplete }) {
   return new Promise((resolve) => {
     const tw = {
-      start: performance.now(), duration, ease, onUpdate,
-      done() { active.delete(tw); onComplete?.(); resolve(); },
+      start: performance.now(),
+      duration,
+      ease,
+      onUpdate,
+      done() {
+        active.delete(tw);
+        onComplete?.();
+        resolve();
+      },
     };
-    if (duration <= 0) { onUpdate?.(1, 1); tw.done(); return; }
+    if (duration <= 0) {
+      onUpdate?.(1, 1);
+      tw.done();
+      return;
+    }
     active.add(tw);
   });
 }
@@ -25,4 +36,6 @@ export function updateTweens(now) {
   }
 }
 
-export function cancelAllTweens() { active.clear(); }
+export function cancelAllTweens() {
+  active.clear();
+}

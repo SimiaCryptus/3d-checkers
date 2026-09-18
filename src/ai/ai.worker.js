@@ -9,10 +9,21 @@ self.onmessage = (e) => {
   configureBoard(msg.size ?? N, msg.levels ?? MAX_LEVELS);
   const s = msg.state;
   const state = {
-    board: new Uint8Array(s.board), turn: s.turn, halfmoveClock: s.halfmoveClock,
-    ply: s.ply, hash: s.hash, reps: {},
+    board: new Uint8Array(s.board),
+    turn: s.turn,
+    halfmoveClock: s.halfmoveClock,
+    ply: s.ply,
+    hash: s.hash,
+    reps: {},
   };
   const cfg = DIFFICULTY[msg.difficulty] ?? DIFFICULTY.medium;
-  const result = think(state, cfg, msg.rules, (p) => self.postMessage({ type: 'progress', id: msg.id, ...p }));
-  self.postMessage({ type: 'move', id: msg.id, move: result?.move ?? null, stats: result?.stats ?? null });
+  const result = think(state, cfg, msg.rules, (p) =>
+    self.postMessage({ type: 'progress', id: msg.id, ...p })
+  );
+  self.postMessage({
+    type: 'move',
+    id: msg.id,
+    move: result?.move ?? null,
+    stats: result?.stats ?? null,
+  });
 };

@@ -4,12 +4,33 @@ import { RED_MAN, RED_KING, BLACK_MAN, BLACK_KING } from '../engine/Board.js';
 import { cellWorld } from '../core/constants.js';
 import { LatticeView } from './LatticeView.js';
 
-const MAN_PROFILE = [[0, 0], [0.36, 0], [0.41, 0.04], [0.41, 0.15], [0.37, 0.2], [0, 0.2]];
-const KING_PROFILE = [
-  [0, 0], [0.36, 0], [0.41, 0.04], [0.41, 0.15], [0.37, 0.2], [0.33, 0.2], [0.33, 0.34],
-  [0.28, 0.37], [0.30, 0.47], [0.22, 0.42], [0.14, 0.48], [0, 0.44],
+const MAN_PROFILE = [
+  [0, 0],
+  [0.36, 0],
+  [0.41, 0.04],
+  [0.41, 0.15],
+  [0.37, 0.2],
+  [0, 0.2],
 ];
-const lathe = (pts) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), 40);
+const KING_PROFILE = [
+  [0, 0],
+  [0.36, 0],
+  [0.41, 0.04],
+  [0.41, 0.15],
+  [0.37, 0.2],
+  [0.33, 0.2],
+  [0.33, 0.34],
+  [0.28, 0.37],
+  [0.3, 0.47],
+  [0.22, 0.42],
+  [0.14, 0.48],
+  [0, 0.44],
+];
+const lathe = (pts) =>
+  new THREE.LatheGeometry(
+    pts.map(([x, y]) => new THREE.Vector2(x, y)),
+    40
+  );
 
 export const PIECE_Y = -0.43; // pieces sit on the bottom face of their cell
 
@@ -17,7 +38,8 @@ export class PieceView {
   constructor(scene) {
     this.manGeo = lathe(MAN_PROFILE);
     this.kingGeo = lathe(KING_PROFILE);
-    const mk = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.42, metalness: 0.2 });
+    const mk = (color) =>
+      new THREE.MeshStandardMaterial({ color, roughness: 0.42, metalness: 0.2 });
     // Kings get their own material so themes can give them an emissive "glow".
     this.mats = { red: mk(0xc93b30), black: mk(0x2b2b32) };
     this.mats.redKing = this.mats.red.clone();
@@ -25,8 +47,12 @@ export class PieceView {
     this.ghost = 0.2; // brightness of pieces outside the focused level / X-ray set
 
     this.meshes = {};
-    const spec = [[RED_MAN, this.manGeo, 'red'], [RED_KING, this.kingGeo, 'redKing'],
-      [BLACK_MAN, this.manGeo, 'black'], [BLACK_KING, this.kingGeo, 'blackKing']];
+    const spec = [
+      [RED_MAN, this.manGeo, 'red'],
+      [RED_KING, this.kingGeo, 'redKing'],
+      [BLACK_MAN, this.manGeo, 'black'],
+      [BLACK_KING, this.kingGeo, 'blackKing'],
+    ];
     for (const [type, geo, mat] of spec) {
       const im = new THREE.InstancedMesh(geo, this.mats[mat], MAX_CELLS);
       im.castShadow = true;
@@ -46,15 +72,27 @@ export class PieceView {
     this._c = new THREE.Color();
   }
 
-  get pickables() { return Object.values(this.meshes); }
-  cellOf(mesh, instanceId) { return mesh.userData.cells[instanceId]; }
-  geometryFor(piece) { return piece === RED_KING || piece === BLACK_KING ? this.kingGeo : this.manGeo; }
-  materialFor(piece) { return this.meshes[piece]?.material ?? this.mats.red; }
+  get pickables() {
+    return Object.values(this.meshes);
+  }
+  cellOf(mesh, instanceId) {
+    return mesh.userData.cells[instanceId];
+  }
+  geometryFor(piece) {
+    return piece === RED_KING || piece === BLACK_KING ? this.kingGeo : this.manGeo;
+  }
+  materialFor(piece) {
+    return this.meshes[piece]?.material ?? this.mats.red;
+  }
 
   /** Apply the piece-related parts of a resolved style (see core/themes.js). */
   setStyle(s) {
-    for (const [key, color] of [['red', s.redColor], ['black', s.blackColor]]) {
-      const man = this.mats[key], king = this.mats[`${key}King`];
+    for (const [key, color] of [
+      ['red', s.redColor],
+      ['black', s.blackColor],
+    ]) {
+      const man = this.mats[key],
+        king = this.mats[`${key}King`];
       for (const m of [man, king]) {
         m.color.set(color);
         m.roughness = s.pieceRoughness;

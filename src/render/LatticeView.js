@@ -8,8 +8,12 @@ export class LatticeView {
     // Colours live on the instance (not as module constants) so a theme can retint
     // the lattice, frame and plates live via setStyle().
     this.colors = {
-      base: new THREE.Color(0x8fb3d9), dest: new THREE.Color(0x5cff9a), capture: new THREE.Color(0xffb347),
-      final: new THREE.Color(0xa8ffd0), hover: new THREE.Color(0xe8f4ff), dim: new THREE.Color(0x15181f),
+      base: new THREE.Color(0x8fb3d9),
+      dest: new THREE.Color(0x5cff9a),
+      capture: new THREE.Color(0xffb347),
+      final: new THREE.Color(0xa8ffd0),
+      hover: new THREE.Color(0xe8f4ff),
+      dim: new THREE.Color(0x15181f),
     };
     this.plateColor = new THREE.Color(0x2b313d);
     this.plateOpacity = 0.35;
@@ -17,7 +21,12 @@ export class LatticeView {
 
     const geo = new THREE.BoxGeometry(0.86, 0.86, 0.86);
     this.material = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff, transparent: true, opacity: 0.26, roughness: 0.2, metalness: 0.05, depthWrite: false,
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.26,
+      roughness: 0.2,
+      metalness: 0.05,
+      depthWrite: false,
     });
     this.mesh = new THREE.InstancedMesh(geo, this.material, MAX_CELLS);
     this.mesh.renderOrder = 1;
@@ -27,7 +36,7 @@ export class LatticeView {
 
     this.frame = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.BoxGeometry(N, 1, N)),
-      new THREE.LineBasicMaterial({ color: 0x8a7a66 }),
+      new THREE.LineBasicMaterial({ color: 0x8a7a66 })
     );
     this.group.add(this.frame);
 
@@ -48,14 +57,22 @@ export class LatticeView {
     this.size = N;
     this.frame.geometry.dispose();
     this.frame.geometry = new THREE.EdgesGeometry(new THREE.BoxGeometry(N, LEVELS, N));
-    for (const p of this.plates) { this.group.remove(p); p.geometry.dispose(); p.material.dispose(); }
+    for (const p of this.plates) {
+      this.group.remove(p);
+      p.geometry.dispose();
+      p.material.dispose();
+    }
     this.plates = [];
     for (let z = 0; z < LEVELS; z++) {
       const plate = new THREE.Mesh(
         new THREE.PlaneGeometry(N + 0.4, N + 0.4),
         new THREE.MeshStandardMaterial({
-          color: this.plateColor.clone(), transparent: true, opacity: 0, roughness: 0.9, depthWrite: false,
-        }),
+          color: this.plateColor.clone(),
+          transparent: true,
+          opacity: 0,
+          roughness: 0.9,
+          depthWrite: false,
+        })
       );
       plate.rotation.x = -Math.PI / 2;
       plate.receiveShadow = true;
@@ -110,7 +127,8 @@ export class LatticeView {
     this.frame.scale.y = span / LEVELS;
     this.plates.forEach((pl, z) => {
       pl.position.y = levelY(z, explode) - 0.5;
-      pl.material.opacity = explode * this.plateOpacity * (focusLevel >= 0 && focusLevel !== z ? 0.25 : 1);
+      pl.material.opacity =
+        explode * this.plateOpacity * (focusLevel >= 0 && focusLevel !== z ? 0.25 : 1);
     });
   }
 }

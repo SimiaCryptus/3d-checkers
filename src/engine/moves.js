@@ -1,4 +1,15 @@
-import { CELLS, N, NDIRS, STEP, JUMP, CY, RED_FWD, BLACK_FWD, LATERAL, ALL_DIRS } from './geometry.js';
+import {
+  CELLS,
+  N,
+  NDIRS,
+  STEP,
+  JUMP,
+  CY,
+  RED_FWD,
+  BLACK_FWD,
+  LATERAL,
+  ALL_DIRS,
+} from './geometry.js';
 import { EMPTY, RED_MAN, BLACK_MAN, colorOf, isKing } from './Board.js';
 
 export const DEFAULT_RULES = { forcedCapture: true, menSideways: false, drawMoves: 40 };
@@ -36,7 +47,13 @@ function capturesFrom(board, from, piece, rules, out) {
       captured.push(over);
       if (promotes(piece, land)) {
         // Kinging ends the move.
-        out.push({ from, to: land, path: path.slice(), captured: captured.slice(), becomesKing: true });
+        out.push({
+          from,
+          to: land,
+          path: path.slice(),
+          captured: captured.slice(),
+          becomesKing: true,
+        });
       } else {
         dfs(land);
       }
@@ -44,7 +61,13 @@ function capturesFrom(board, from, piece, rules, out) {
       captured.pop();
     }
     if (!extended && captured.length) {
-      out.push({ from, to: cur, path: path.slice(), captured: captured.slice(), becomesKing: promotes(piece, cur) });
+      out.push({
+        from,
+        to: cur,
+        path: path.slice(),
+        captured: captured.slice(),
+        becomesKing: promotes(piece, cur),
+      });
     }
   };
   dfs(from);
@@ -84,4 +107,5 @@ export function getLegalMoves(state, player = state.turn, rules = DEFAULT_RULES)
 }
 
 export const movesFrom = (moves, idx) => moves.filter((m) => m.from === idx);
-export const sameMove = (a, b) => a.path.length === b.path.length && a.path.every((c, i) => c === b.path[i]);
+export const sameMove = (a, b) =>
+  a.path.length === b.path.length && a.path.every((c, i) => c === b.path[i]);

@@ -9,7 +9,8 @@ export function countPieces(state) {
     if (!p) continue;
     const side = colorOf(p) === RED ? c.red : c.black;
     side.total++;
-    if (isKing(p)) side.kings++; else side.men++;
+    if (isKing(p)) side.kings++;
+    else side.men++;
   }
   return c;
 }
@@ -22,7 +23,8 @@ export function getGameResult(state, rules = DEFAULT_RULES) {
   const winner = me === RED ? 'black_wins' : 'red_wins';
   if (mine === 0) return { status: winner, reason: 'noPieces' };
   if (getLegalMoves(state, me, rules).length === 0) return { status: winner, reason: 'noMoves' };
-  if (state.halfmoveClock >= (rules.drawMoves ?? 40) * 2) return { status: 'draw', reason: 'quietMoves' };
+  if (state.halfmoveClock >= (rules.drawMoves ?? 40) * 2)
+    return { status: 'draw', reason: 'quietMoves' };
   if ((state.reps?.[state.hash] || 0) >= 3) return { status: 'draw', reason: 'repetition' };
   return { status: 'playing', reason: '' };
 }

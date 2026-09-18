@@ -2,8 +2,11 @@ import { getLegalMoves } from '../engine/moves.js';
 import { makeMove, unmakeMove } from '../engine/Board.js';
 import { evaluate } from './evaluate.js';
 
-const INF = 1e9, WIN = 1e6;
-const EXACT = 0, LOWER = 1, UPPER = 2;
+const INF = 1e9,
+  WIN = 1e6;
+const EXACT = 0,
+  LOWER = 1,
+  UPPER = 2;
 const TIME_UP = Symbol('timeUp');
 const now = () => (globalThis.performance ? performance.now() : Date.now());
 const keyOf = (m) => m.path.join(',');
@@ -16,7 +19,10 @@ function pickEasy(moves) {
 
 function orderMoves(moves, ttKey) {
   for (const m of moves) {
-    m._s = m.captured.length * 1000 + (m.becomesKing ? 500 : 0) + (ttKey && keyOf(m) === ttKey ? 100000 : 0);
+    m._s =
+      m.captured.length * 1000 +
+      (m.becomesKing ? 500 : 0) +
+      (ttKey && keyOf(m) === ttKey ? 100000 : 0);
   }
   moves.sort((a, b) => b._s - a._s);
 }
@@ -41,13 +47,20 @@ function negamax(state, depth, alpha, beta, ply, ctx) {
   }
   orderMoves(moves, tt?.best);
 
-  let best = -INF, bestKey = null;
+  let best = -INF,
+    bestKey = null;
   for (const m of moves) {
     const undo = makeMove(state, m);
     let score;
-    try { score = -negamax(state, depth - 1, -beta, -alpha, ply + 1, ctx); }
-    finally { unmakeMove(state, undo); }
-    if (score > best) { best = score; bestKey = keyOf(m); }
+    try {
+      score = -negamax(state, depth - 1, -beta, -alpha, ply + 1, ctx);
+    } finally {
+      unmakeMove(state, undo);
+    }
+    if (score > best) {
+      best = score;
+      bestKey = keyOf(m);
+    }
     if (best > alpha) alpha = best;
     if (alpha >= beta) break;
   }
@@ -58,14 +71,23 @@ function negamax(state, depth, alpha, beta, ply, ctx) {
 
 function searchRoot(state, moves, depth, ctx, prevBest) {
   orderMoves(moves, prevBest ? keyOf(prevBest) : null);
-  let alpha = -INF, bestMove = moves[0], bestScore = -INF;
+  let alpha = -INF,
+    bestMove = moves[0],
+    bestScore = -INF;
   for (const m of moves) {
     const undo = makeMove(state, m);
     let score;
-    try { score = -negamax(state, depth - 1, -INF, -alpha, 1, ctx); }
-    finally { unmakeMove(state, undo); }
+    try {
+      score = -negamax(state, depth - 1, -INF, -alpha, 1, ctx);
+    } finally {
+      unmakeMove(state, undo);
+    }
     if (ctx.jitter) score += (Math.random() * 2 - 1) * ctx.jitter;
-    if (score > bestScore) { bestScore = score; bestMove = m; if (score > alpha) alpha = score; }
+    if (score > bestScore) {
+      bestScore = score;
+      bestMove = m;
+      if (score > alpha) alpha = score;
+    }
   }
   return { move: bestMove, score: bestScore };
 }
@@ -78,17 +100,26 @@ export function think(state, cfg, rules, onProgress) {
   const moves = getLegalMoves(state, state.turn, rules);
   if (!moves.length) return null;
   if (moves.length === 1) return { move: moves[0], stats: { depth: 0, nodes: 0, score: 0 } };
-  if (cfg.random) return { move: pickEasy(moves), stats: { depth: 0, nodes: moves.length, score: 0 } };
+  if (cfg.random)
+    return { move: pickEasy(moves), stats: { depth: 0, nodes: moves.length, score: 0 } };
 
   const ctx = {
-    rules, tt: new Map(), nodes: 0, maxPly: 48, jitter: cfg.jitter ?? 0,
+    rules,
+    tt: new Map(),
+    nodes: 0,
+    maxPly: 48,
+    jitter: cfg.jitter ?? 0,
     deadline: now() + (cfg.timeMs ?? Infinity),
   };
-  let best = moves[0], bestScore = 0, depthReached = 0;
+  let best = moves[0],
+    bestScore = 0,
+    depthReached = 0;
   for (let depth = 1; depth <= (cfg.maxDepth ?? 3); depth++) {
     try {
       const r = searchRoot(state, moves, depth, ctx, best);
-      best = r.move; bestScore = r.score; depthReached = depth;
+      best = r.move;
+      bestScore = r.score;
+      depthReached = depth;
       onProgress?.({ depth, nodes: ctx.nodes, score: bestScore });
       if (Math.abs(bestScore) > WIN / 2) break;
     } catch (e) {

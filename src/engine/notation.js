@@ -2,10 +2,10 @@ import { CX, CY, CZ, FILES, isPlayable, toIdx } from './geometry.js';
 import { getLegalMoves, DEFAULT_RULES } from './moves.js';
 
 /**
-* Cell name `<file><rank><level>`, e.g. c14 = file c, rank 1, level 4.
-* On boards wider than 9 the rank may take two digits (`c124` = c, rank 12,
-* level 4); this stays unambiguous because the level is always a single digit.
-*/
+ * Cell name `<file><rank><level>`, e.g. c14 = file c, rank 1, level 4.
+ * On boards wider than 9 the rank may take two digits (`c124` = c, rank 12,
+ * level 4); this stays unambiguous because the level is always a single digit.
+ */
 export function cellName(idx) {
   return FILES[CX[idx]] + (CY[idx] + 1) + (CZ[idx] + 1);
 }

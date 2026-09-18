@@ -3,7 +3,7 @@ import { RED_MAN, BLACK_MAN } from './Board.js';
 
 export const SETUPS = {
   standard: { label: 'Standard', ranks: 3 },
-  light:    { label: 'Light',    ranks: 2 },
+  light: { label: 'Light', ranks: 2 },
   skirmish: { label: 'Skirmish', ranks: 1 },
 };
 

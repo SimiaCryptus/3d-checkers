@@ -1,15 +1,18 @@
 # 3D Checkers — Developer Notes
 
 ## Overview
+
 A full 3D checkers implementation rendered with three.js, supporting multi-level
 "cube" boards (1–8 stacked levels), variable board sizes (4×4 to 12×12), CPU
 and head-to-head play, and a rich appearance/style customization system.
 
 ## Navigation
+
 - The side panel header includes a home link (`#home-link`, 🏠) pointing to `/`
   so players can return to the main games index at any time.
 
 ## File Structure
+
 - `index.html` — page markup: HUD, side panel, move list, view controls,
   menu/style/gameover/confirm modals.
 - `styles/main.css` — all visual styling, dark theme by default, glass-panel
@@ -17,6 +20,7 @@ and head-to-head play, and a rich appearance/style customization system.
 - `src/main.js` — entry point wiring up the three.js scene, game logic, and UI.
 
 ## Key UI Regions
+
 - **Side panel** (`#side-panel`): title + home link, turn indicator, player
   cards (name, stats, thinking indicator), move list, and action buttons
   (undo, draw, resign, menu).
@@ -32,6 +36,7 @@ and head-to-head play, and a rich appearance/style customization system.
   - `#confirm` — generic confirmation dialog (e.g., resign/draw).
 
 ## Conventions
+
 - All interactive HUD elements live under `#hud` and re-enable pointer events
   individually (`#hud > *`), since `#hud` itself ignores pointer events to let
   the canvas receive drag/orbit input.
@@ -45,6 +50,7 @@ and head-to-head play, and a rich appearance/style customization system.
   in some browsers.
 
 ## Follow-ups
+
 - If additional top-level pages are added, confirm relative `href="/"` still
   resolves correctly depending on deployment path (may need adjustment if the
   site is hosted under a subdirectory).

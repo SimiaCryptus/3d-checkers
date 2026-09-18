@@ -15,7 +15,7 @@ checkerboard.
 Pieces move the same way they always have, just with one more axis to move
 along. In 2D, a checker slides diagonally — one step that changes both its
 row and column. In 3D, a piece still takes a single diagonal step, but now
-there are three *pairs* of axes it can move across (left-right & forward-back,
+there are three _pairs_ of axes it can move across (left-right & forward-back,
 forward-back & up-down, left-right & up-down), giving four directions for a
 man and twelve for a king instead of two and four. Jumping, multi-jumps,
 forced captures, and kinging on the far face all work exactly like standard
@@ -50,7 +50,9 @@ interesting feature — is making that interior legible:
 You play by clicking pieces and destinations, exactly as you would on a flat
 board; the software takes care of showing you what's legal, including
 mid-chain jumps that carry a piece through several levels in one turn.
+
 ## Make it look the way you like
+
 The **Style…** button (or `T` to cycle) opens an appearance panel with a
 library of preset themes — Midnight, Classic Wood, Glass & Neon, Frosted
 Glass, Marble, Ivory & Ebony, Emerald Felt and a High Contrast mode — and
@@ -59,7 +61,6 @@ colours, lattice transparency, piece colours and finish (matte to metallic),
 king glow, highlight colours, and the full lighting rig (ambient sky/ground,
 key and fill lights, exposure, shadows, depth fog). Changes apply live and
 are remembered between sessions; "Reset to theme" returns to the preset.
-
 
 ## Playing against another person or the computer
 
