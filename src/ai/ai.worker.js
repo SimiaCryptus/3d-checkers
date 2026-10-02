@@ -1,12 +1,12 @@
 import { think } from './search.js';
 import { DIFFICULTY } from './difficulty.js';
-import { configureBoard, N, MAX_LEVELS } from '../engine/geometry.js';
+import { configureBoard, N, LEVELS } from '../engine/geometry.js';
 
 self.onmessage = (e) => {
   const msg = e.data;
   if (msg.type !== 'think') return;
   // Match the main thread's board geometry before generating moves.
-  configureBoard(msg.size ?? N, msg.levels ?? MAX_LEVELS);
+  configureBoard(msg.size ?? N, msg.levels ?? LEVELS);
   const s = msg.state;
   const state = {
     board: new Uint8Array(s.board),

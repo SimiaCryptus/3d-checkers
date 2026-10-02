@@ -1,4 +1,5 @@
 import { THEMES, STYLE_FIELDS, DEFAULT_THEME, resolveStyle, nextTheme } from '../core/themes.js';
+import { readSceneStyle } from '../core/cssTheme.js';
 import { toast } from './Toast.js';
 
 const fmt = (v) => (typeof v === 'number' ? v.toFixed(2).replace(/\.?0+$/, '') : '');
@@ -8,6 +9,7 @@ const fmt = (v) => (typeof v === 'number' ? v.toFixed(2).replace(/\.?0+$/, '') :
  * settings (colours, transparency, lighting). Tweaks are stored in the settings
  * store as `style` overrides on top of the chosen `theme`, so "Reset to theme"
  * can always return to the preset. Every change is applied live.
+  * The preset itself is the JS theme refined by the CSS tokens in styles/themes.css.
  */
 export function initStylePanel({ store, onApply }) {
   const el = document.getElementById('style');
@@ -20,7 +22,8 @@ export function initStylePanel({ store, onApply }) {
 
   const themeName = () => (THEMES[store.get('theme')] ? store.get('theme') : DEFAULT_THEME);
   const overrides = () => ({ ...(store.get('style') || {}) });
-  const current = () => resolveStyle(themeName(), store.get('style'));
+   const current = () =>
+     resolveStyle(themeName(), store.get('style'), readSceneStyle(themeName()));
   const apply = () => onApply(current());
 
   // Build one control per STYLE_FIELDS entry, grouped into fieldsets.
@@ -105,6 +108,8 @@ export function initStylePanel({ store, onApply }) {
     cycle() {
       setTheme(nextTheme(themeName()), true);
     },
+     setTheme,
+     getTheme: themeName,
     current,
     apply,
   };

@@ -5,6 +5,10 @@
 // HighlightLayer) each read the keys they care about in their setStyle(). The
 // user picks a preset and may override individual keys; resolveStyle() merges
 // the two so a preset can always be restored with "Reset to theme".
+//
+// The CSS theme tokens in styles/themes.css (read via core/cssTheme.js) sit
+// between the preset and the user overrides, so the stylesheet designed in
+// styles/theme_design.html controls the 3D scene as well as the HUD.
 
 export const DEFAULT_THEME = 'midnight';
 
@@ -375,13 +379,17 @@ export const THEMES = {
   }),
 };
 
-/** Merge a preset with per-key user overrides (unknown keys are ignored). */
-export function resolveStyle(theme = DEFAULT_THEME, overrides = {}) {
+/**
+  * Merge a preset with an optional CSS token layer and per-key user overrides
+  * (unknown keys are ignored). Precedence: BASE → preset → css → overrides.
+  */
+export function resolveStyle(theme = DEFAULT_THEME, overrides = {}, css = null) {
   const base = THEMES[theme] ?? THEMES[DEFAULT_THEME];
   const out = { ...BASE, ...base };
-  if (overrides) {
-    for (const f of STYLE_FIELDS) if (overrides[f.key] !== undefined) out[f.key] = overrides[f.key];
-  }
+   for (const layer of [css, overrides]) {
+     if (!layer) continue;
+     for (const f of STYLE_FIELDS) if (layer[f.key] !== undefined) out[f.key] = layer[f.key];
+   }
   return out;
 }
 

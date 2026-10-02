@@ -19,6 +19,7 @@ import { toast } from './ui/Toast.js';
 import { showGameOver, confirmDialog } from './ui/Modals.js';
 import { initStylePanel } from './ui/StylePanel.js';
 import { DEFAULT_THEME } from './core/themes.js';
+import { invalidateSceneStyles } from './core/cssTheme.js';
 
 const DEFAULTS = {
   mode: 'cpu',
@@ -33,7 +34,7 @@ const DEFAULTS = {
   xrayAuto: true,
   explode: 1,
   size: 8,
-  levels: 8,
+  levels: 2,
   levelGap: DEFAULT_LEVEL_GAP,
   redName: 'Red',
   blackName: 'Black',
@@ -49,7 +50,7 @@ const DEFAULTS = {
 const bus = new EventBus();
 const store = new Store('checkers3d.settings', DEFAULTS);
 setLevelGap(store.get('levelGap') ?? DEFAULT_LEVEL_GAP);
-configureBoard(+store.get('size') || 8, +store.get('levels') || 8);
+configureBoard(+store.get('size') || 8, +store.get('levels') || 2);
 const game = new GameController(bus, store);
 
 const canvas = document.getElementById('scene');
@@ -100,12 +101,15 @@ function onViewChanged() {
 }
 /** Push a resolved style (theme + user overrides) into every renderer module. */
 function applyStyle(style) {
+   const curTheme = (stylePanel ? stylePanel.getTheme() : store.get('theme')) || DEFAULT_THEME;
+   document.documentElement.setAttribute('data-theme', curTheme);
   scene.setStyle(style);
   lattice.setStyle(style);
   pieces.setStyle(style);
   highlights.setStyle(style);
   view.dirty = true;
   refreshHighlights(); // re-tint any markers / trails already on screen
+   controls?.sync();
 }
 
 function setExplode(target, animate = true) {
@@ -283,14 +287,47 @@ new Picker(canvas, scene.camera, {
 });
 
 // ---- UI ------------------------------------------------------------------------------
-const controls = initViewControls({ view, scene, setExplode, setFocusLevel, setXray, setGap });
 const stylePanel = initStylePanel({ store, onApply: applyStyle });
+const controls = initViewControls({
+   view,
+   scene,
+   setExplode,
+   setFocusLevel,
+   setXray,
+   setGap,
+   setTheme: (t) => stylePanel.setTheme(t),
+   getTheme: () => stylePanel.getTheme(),
+});
 applyStyle(stylePanel.current());
 document.getElementById('btn-style')?.addEventListener('click', () => stylePanel.show());
+// Live link with styles/theme_design.html: the designer can push exported CSS
+// (colour + scene tokens) or switch themes in every open game tab.
+if (typeof BroadcastChannel !== 'undefined') {
+   const themeChannel = new BroadcastChannel('checkers3d-theme');
+   let liveCss = null;
+   themeChannel.onmessage = ({ data }) => {
+     if (data?.type === 'css') {
+       if (!liveCss) {
+         liveCss = document.createElement('style');
+         liveCss.id = 'theme-live';
+         document.head.appendChild(liveCss);
+       }
+       liveCss.textContent = data.css || '';
+       invalidateSceneStyles();
+       stylePanel.apply();
+     } else if (data?.type === 'theme' && data.name) {
+       stylePanel.setTheme(data.name, true);
+     }
+   };
+}
+
 const menu = initMenu({
   store,
   onStart: (config) => {
     menu.canCancel = true;
+     if (config.theme && config.theme !== stylePanel.getTheme()) {
+       stylePanel.setTheme(config.theme);
+     }
     game.newGame(config);
   },
 });

@@ -10,7 +10,7 @@ export function initMenu({ store, onStart }) {
   // Fields are optional in the markup; fall back to stored settings/defaults.
   const field = (name) => form.elements[name] || null;
   const numField = (name, fallback) => +(field(name)?.value ?? store.get(name)) || fallback;
-  const levelCount = () => numField('levels', 8);
+  const levelCount = () => numField('levels', 2);
   const boardSize = () => numField('size', 8);
   /** The row (label) wrapping a control — works for radio groups too. */
   const rowOf = (ctrl) => {
@@ -134,7 +134,7 @@ export function initMenu({ store, onStart }) {
         data.blackDifficulty ?? store.get('blackDifficulty') ?? data.difficulty ?? 'medium',
       setup: data.setup ?? store.get('setup') ?? 'standard',
       size: +(data.size ?? store.get('size')) || 8,
-      levels: +(data.levels ?? store.get('levels')) || 8,
+      levels: +(data.levels ?? store.get('levels')) || 2,
       redName: data.redName || store.get('redName') || 'Red',
       blackName: data.blackName || store.get('blackName') || 'Black',
     });

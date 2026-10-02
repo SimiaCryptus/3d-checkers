@@ -1,5 +1,6 @@
 import { LEVELS } from '../engine/geometry.js';
 import { getLevelGap } from '../core/constants.js';
+import { THEMES } from '../core/themes.js';
 
 /** Attach a listener only when the element actually exists. */
 function on(el, type, fn) {
@@ -31,11 +32,35 @@ function ensureGapSlider() {
   return input;
 }
 
-export function initViewControls({ view, scene, setExplode, setFocusLevel, setXray, setGap }) {
+function ensureThemeSelect() {
+   const existing = document.getElementById('theme-select');
+   if (existing) {
+     if (existing.options.length === 0) {
+       for (const [key, t] of Object.entries(THEMES)) existing.add(new Option(t.label, key));
+     }
+     return existing;
+   }
+   const level = document.getElementById('level');
+   const host = document.getElementById('view-controls') || level?.closest('label')?.parentElement;
+   if (!host) return null;
+   const label = document.createElement('label');
+   label.textContent = 'Theme ';
+   const sel = document.createElement('select');
+   sel.id = 'theme-select';
+   for (const [key, t] of Object.entries(THEMES)) sel.add(new Option(t.label, key));
+   label.appendChild(sel);
+   const anchor = level?.closest('label');
+   if (anchor && anchor.parentElement === host) host.insertBefore(label, anchor.nextSibling);
+   else host.appendChild(label);
+   return sel;
+}
+
+export function initViewControls({ view, scene, setExplode, setFocusLevel, setXray, setGap, setTheme, getTheme }) {
   const slider = document.getElementById('explode');
   const gapEl = ensureGapSlider();
   const modes = document.getElementById('view-modes');
   const level = document.getElementById('level');
+   const themeSel = ensureThemeSelect();
   const presets = document.getElementById('camera-presets');
 
   if (!slider || !gapEl || !modes || !level || !presets) {
@@ -60,6 +85,7 @@ export function initViewControls({ view, scene, setExplode, setFocusLevel, setXr
     else if (mode === 'xray') setXray(!view.xrayOn);
   });
   on(level, 'change', () => setFocusLevel(+level.value));
+   on(themeSel, 'change', () => setTheme?.(themeSel.value));
   on(presets, 'click', (e) => {
     if (e.target.dataset.preset) scene.setPreset(e.target.dataset.preset);
   });
@@ -89,6 +115,7 @@ export function initViewControls({ view, scene, setExplode, setFocusLevel, setXr
       }
     }
     if (level) level.value = String(view.focusLevel < LEVELS ? view.focusLevel : -1);
+     if (themeSel && getTheme) themeSel.value = getTheme();
   }
   sync();
   return { sync };

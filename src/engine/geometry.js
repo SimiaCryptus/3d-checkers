@@ -13,7 +13,7 @@ export const SIZES = [4, 6, 8, 10, 12];
 
 // Live bindings: importers see the current board size.
 export let N = 8; // files (x) and ranks (y)
-export let LEVELS = MAX_LEVELS; // levels (z)
+export let LEVELS = 2; // levels (z)
 export let ROW = N >> 1; // playable cells per (rank, level) row
 export let CELLS = (N * N * LEVELS) / 2;
 
@@ -131,4 +131,4 @@ export function configureLevels(levels) {
   return configureBoard(N, levels).levels;
 }
 
-configureBoard(8, MAX_LEVELS);
+configureBoard(8, 2);
