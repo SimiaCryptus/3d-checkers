@@ -4,8 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>3D Checkers</title>
-     <link rel="stylesheet" href="styles/themes.css" />
+    <link rel="stylesheet" href="styles/tokens.css" />
     <link rel="stylesheet" href="styles/main.css" />
+    <script>
+      // Paint the saved theme before the first frame so there is no flash of the default theme.
+      try {
+        var t = JSON.parse(localStorage.getItem('checkers3d.settings') || '{}').theme;
+        if (t === 'contrast') t = 'highContrast';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
     <script type="importmap">
       {
         "imports": {
@@ -109,10 +117,7 @@
             <option value="7">8</option>
           </select>
         </label>
-       <label
-         >Theme
-         <select id="theme-select"></select>
-       </label>
+        <div class="theme-picker" id="theme-picker"></div>
         <div class="seg" id="camera-presets">
           <button data-preset="red">Red</button>
           <button data-preset="black">Black</button>
@@ -186,19 +191,10 @@
               <option value="8" selected>8 (full cube)</option>
             </select>
           </div>
-         <div class="row">
-           <span>Theme</span>
-           <select name="theme">
-             <option value="midnight">Midnight (default)</option>
-             <option value="classic">Classic Wood</option>
-             <option value="neon">Glass &amp; Neon</option>
-             <option value="glass">Frosted Glass</option>
-             <option value="marble">Marble</option>
-             <option value="ivory">Ivory &amp; Ebony</option>
-             <option value="forest">Emerald Felt</option>
-             <option value="contrast">High Contrast</option>
-           </select>
-         </div>
+          <div class="row">
+            <span>Theme</span>
+            <select name="theme"></select>
+          </div>
           <fieldset>
             <legend>Rules &amp; options</legend>
             <label><input type="checkbox" name="forcedCapture" /> Forced capture</label><br />

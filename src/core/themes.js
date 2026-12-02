@@ -1,16 +1,60 @@
-// Preset themes and the list of user-adjustable style settings.
+// Extensible theme catalog backed by the ThemeCAD-generated manifest
+// (`./theme-manifest.js`) and `styles/tokens.css`.
+//
+// Adding a `theme` block to `theme.themecad.js` and re-running
+// `npm run themes` (`node .themecad/themecad.mjs solve theme.themecad.js --strict --json`)
+// updates every theme picker, swatch chip, and the `T` shortcut automatically.
 //
 // A "style" is a flat object of colours ('#rrggbb' strings), numbers and
 // booleans. The renderer modules (SceneManager, LatticeView, PieceView,
-// HighlightLayer) each read the keys they care about in their setStyle(). The
-// user picks a preset and may override individual keys; resolveStyle() merges
-// the two so a preset can always be restored with "Reset to theme".
-//
-// The CSS theme tokens in styles/themes.css (read via core/cssTheme.js) sit
-// between the preset and the user overrides, so the stylesheet designed in
-// styles/theme_design.html controls the 3D scene as well as the HUD.
+// HighlightLayer) each read the keys they care about in their setStyle().
+// Colours come from `styles/tokens.css` (via `core/cssTheme.js`); non-colour
+// 3D material & lighting scalars live in `SCENE_SCALARS` below.
 
-export const DEFAULT_THEME = 'midnight';
+import {
+  themes as MANIFEST_THEMES,
+  themeIds as MANIFEST_THEME_IDS,
+  defaultTheme,
+  getTheme as getManifestTheme,
+  applyTheme as applyManifestTheme,
+} from './theme-manifest.js';
+
+export const DEFAULT_THEME = defaultTheme;
+export const THEME_LIST = MANIFEST_THEMES;
+export const THEME_IDS = MANIFEST_THEME_IDS;
+
+const DARK_THEMES = MANIFEST_THEMES.filter((t) => t.colorScheme === 'dark');
+const LIGHT_THEMES = MANIFEST_THEMES.filter((t) => t.colorScheme === 'light');
+
+/** Grouped theme entries for pickers and popovers. */
+export const THEME_GROUPS = Object.freeze(
+  [
+    DARK_THEMES.length ? ['Dark themes', DARK_THEMES] : null,
+    LIGHT_THEMES.length ? ['Light themes', LIGHT_THEMES] : null,
+  ].filter(Boolean)
+);
+
+/** Legacy theme id aliases so saved localStorage settings migrate cleanly. */
+const LEGACY_ALIASES = Object.freeze({
+  contrast: 'highContrast',
+});
+
+/** Normalize a theme id (resolving legacy aliases and falling back to DEFAULT_THEME). */
+export function normalizeThemeId(name) {
+  const mapped = LEGACY_ALIASES[name] ?? name;
+  return getManifestTheme(mapped) ? mapped : DEFAULT_THEME;
+}
+
+export function getTheme(name) {
+  return getManifestTheme(normalizeThemeId(name));
+}
+
+/** Apply a theme onto <html> (sets data-theme and color-scheme) via ThemeCAD manifest. */
+export function applyTheme(name, root = globalThis.document?.documentElement) {
+  const id = normalizeThemeId(name);
+  if (root) applyManifestTheme(id, root);
+  return id;
+}
 
 /** Every tweakable setting, grouped the way the Appearance dialog shows them. */
 export const STYLE_FIELDS = [
@@ -137,7 +181,8 @@ export const STYLE_FIELDS = [
   { key: 'shadows', group: 'Lighting', label: 'Shadows', type: 'check' },
 ];
 
-// The original look of the game; every other preset is expressed as a delta on it.
+// Default scalar & fallback colour baseline (midnight); colours are overridden
+// by styles/tokens.css via core/cssTheme.js for every theme in the manifest.
 const BASE = {
   background: '#15181f',
   fog: true,
@@ -169,232 +214,184 @@ const BASE = {
   exposure: 1,
   shadows: true,
 };
-const def = (label, overrides = {}) => ({ ...BASE, ...overrides, label });
 
-export const THEMES = {
-  midnight: def('Midnight (default)'),
-
-  classic: def('Classic Wood', {
-    background: '#1b1510',
-    latticeColor: '#d6a86e',
+/** Optional per-theme 3D material & lighting scalar overrides (non-colour). */
+const SCENE_SCALARS = {
+  classic: {
     latticeOpacity: 0.3,
-    frameColor: '#6b4a2b',
-    plateColor: '#3d2c1c',
     plateOpacity: 0.5,
-    redColor: '#b3332a',
-    blackColor: '#2a2420',
     pieceRoughness: 0.55,
     pieceMetalness: 0.05,
-    kingGlowColor: '#ffcf70',
     kingGlow: 0.3,
-    hoverColor: '#fff1d8',
-    lastMoveColor: '#7fb2ff',
-    skyColor: '#ffe7c6',
-    groundColor: '#3a2a1c',
     ambientIntensity: 0.95,
-    sunColor: '#fff0dc',
     sunIntensity: 1.6,
-    fillColor: '#b8c6e6',
     fillIntensity: 0.35,
     exposure: 1.05,
-  }),
-
-  neon: def('Glass & Neon', {
-    background: '#06080f',
-    latticeColor: '#2fb6ff',
+  },
+  neon: {
     latticeOpacity: 0.16,
-    frameColor: '#ff3fd0',
-    plateColor: '#0c1430',
     plateOpacity: 0.55,
     ghostLevel: 0.12,
-    redColor: '#ff2f6d',
-    blackColor: '#1c2140',
     pieceRoughness: 0.2,
     pieceMetalness: 0.6,
-    kingGlowColor: '#00ffe1',
     kingGlow: 1.3,
-    moveColor: '#00ffb3',
-    captureColor: '#ff8a00',
-    finalColor: '#c8fff0',
-    hoverColor: '#ffffff',
-    lastMoveColor: '#8a7dff',
     highlightOpacity: 1,
-    skyColor: '#3a5bff',
-    groundColor: '#12001f',
     ambientIntensity: 0.8,
-    sunColor: '#c8f0ff',
     sunIntensity: 1.2,
-    fillColor: '#ff40c0',
     fillIntensity: 0.9,
     exposure: 1.15,
     shadows: false,
-  }),
-
-  glass: def('Frosted Glass', {
-    background: '#dfe6ee',
-    fog: false,
-    latticeColor: '#ffffff',
-    latticeOpacity: 0.35,
-    frameColor: '#7c8a99',
-    plateColor: '#c4cfdb',
-    plateOpacity: 0.45,
-    ghostLevel: 0.4,
-    redColor: '#e2503f',
-    blackColor: '#2d3340',
-    pieceRoughness: 0.15,
-    pieceMetalness: 0.1,
-    kingGlowColor: '#ffffff',
-    kingGlow: 0.25,
-    moveColor: '#12b364',
-    captureColor: '#e57c00',
-    finalColor: '#3fd18f',
-    hoverColor: '#ffffff',
-    lastMoveColor: '#2b6fe0',
-    highlightOpacity: 0.85,
-    skyColor: '#ffffff',
-    groundColor: '#9aa7b8',
-    ambientIntensity: 1.2,
-    sunColor: '#fff9f0',
-    sunIntensity: 1.3,
-    fillColor: '#c9d8f0',
-    fillIntensity: 0.5,
-    exposure: 1,
-  }),
-
-  marble: def('Marble', {
-    background: '#2c2b2f',
-    latticeColor: '#efe9df',
-    latticeOpacity: 0.2,
-    frameColor: '#8d8781',
-    plateColor: '#3e3b3f',
-    plateOpacity: 0.4,
-    ghostLevel: 0.25,
-    redColor: '#8f2626',
-    blackColor: '#1f1f22',
-    pieceRoughness: 0.3,
-    pieceMetalness: 0.1,
-    kingGlowColor: '#f2d59b',
-    kingGlow: 0.3,
-    moveColor: '#3ddc84',
-    captureColor: '#ffa62b',
-    finalColor: '#9ff0c4',
-    hoverColor: '#ffffff',
-    lastMoveColor: '#8eb4ff',
-    skyColor: '#fff8f0',
-    groundColor: '#4a4644',
-    ambientIntensity: 1.0,
-    sunColor: '#fff7ea',
-    sunIntensity: 1.5,
-    fillColor: '#d0d8e8',
-    fillIntensity: 0.45,
-    exposure: 1,
-  }),
-
-  ivory: def('Ivory & Ebony', {
-    background: '#2a2621',
-    latticeColor: '#e6dcc3',
-    latticeOpacity: 0.28,
-    frameColor: '#7a6a55',
-    plateColor: '#3a342c',
-    plateOpacity: 0.45,
-    redColor: '#f0e4c9',
-    blackColor: '#171310',
-    pieceRoughness: 0.55,
-    pieceMetalness: 0,
-    kingGlowColor: '#ffe9b0',
-    kingGlow: 0.3,
-    moveColor: '#7fe0a8',
-    captureColor: '#ffb84d',
-    finalColor: '#c8f5dd',
-    hoverColor: '#fff6e6',
-    lastMoveColor: '#8fb0e0',
-    skyColor: '#fff4e0',
-    groundColor: '#4a4036',
-    ambientIntensity: 1.0,
-    sunColor: '#fff5e5',
-    sunIntensity: 1.6,
-    fillColor: '#a8b8d8',
-    fillIntensity: 0.3,
-    exposure: 1.05,
-  }),
-
-  forest: def('Emerald Felt', {
-    background: '#0f1e18',
-    latticeColor: '#7fcaa2',
+  },
+  forest: {
     latticeOpacity: 0.22,
-    frameColor: '#3b5b45',
-    plateColor: '#163021',
     plateOpacity: 0.5,
-    redColor: '#c6463a',
-    blackColor: '#1c2620',
     pieceRoughness: 0.5,
     pieceMetalness: 0.1,
-    kingGlowColor: '#ffe28a',
     kingGlow: 0.4,
-    moveColor: '#b6ff5c',
-    captureColor: '#ff9f43',
-    finalColor: '#e0ffb0',
-    hoverColor: '#f0fff4',
-    lastMoveColor: '#7bd6ff',
-    skyColor: '#d6f0dc',
-    groundColor: '#14261b',
-    ambientIntensity: 0.9,
-    sunColor: '#fff6d8',
     sunIntensity: 1.6,
-    fillColor: '#6fb08a',
-    fillIntensity: 0.4,
-    exposure: 1,
-  }),
-
-  contrast: def('High Contrast', {
-    background: '#000000',
+  },
+  blueprint: {
+    latticeOpacity: 0.22,
+    plateOpacity: 0.42,
+    pieceRoughness: 0.34,
+    pieceMetalness: 0.28,
+    kingGlow: 0.55,
+    ambientIntensity: 0.95,
+    sunIntensity: 1.6,
+    fillIntensity: 0.55,
+    exposure: 1.05,
+  },
+  rosewood: {
+    latticeOpacity: 0.24,
+    plateOpacity: 0.48,
+    pieceRoughness: 0.38,
+    pieceMetalness: 0.22,
+    kingGlow: 0.45,
+    ambientIntensity: 0.95,
+    sunIntensity: 1.65,
+    fillIntensity: 0.45,
+    exposure: 1.04,
+  },
+  marble: {
+    latticeOpacity: 0.2,
+    plateOpacity: 0.4,
+    ghostLevel: 0.25,
+    pieceRoughness: 0.3,
+    pieceMetalness: 0.1,
+    kingGlow: 0.3,
+    ambientIntensity: 1.0,
+    sunIntensity: 1.5,
+    fillIntensity: 0.45,
+  },
+  ivory: {
+    latticeOpacity: 0.28,
+    plateOpacity: 0.45,
+    pieceRoughness: 0.55,
+    pieceMetalness: 0,
+    kingGlow: 0.3,
+    ambientIntensity: 1.0,
+    sunIntensity: 1.6,
+    fillIntensity: 0.3,
+    exposure: 1.05,
+  },
+  highContrast: {
     fog: false,
-    latticeColor: '#ffffff',
     latticeOpacity: 0.5,
-    frameColor: '#ffffff',
-    plateColor: '#202020',
     plateOpacity: 0.7,
     ghostLevel: 0.08,
-    redColor: '#ff1a1a',
-    blackColor: '#f5f5f5',
     pieceRoughness: 0.6,
     pieceMetalness: 0,
-    kingGlowColor: '#ffff00',
     kingGlow: 1.2,
-    moveColor: '#00ff00',
-    captureColor: '#ffff00',
-    finalColor: '#00ffff',
-    hoverColor: '#ffffff',
-    lastMoveColor: '#ff00ff',
     highlightOpacity: 1,
-    skyColor: '#ffffff',
-    groundColor: '#404040',
     ambientIntensity: 1.6,
-    sunColor: '#ffffff',
     sunIntensity: 2.0,
-    fillColor: '#ffffff',
     fillIntensity: 0.8,
     exposure: 1.1,
     shadows: false,
-  }),
+  },
+  glass: {
+    fog: false,
+    latticeOpacity: 0.35,
+    plateOpacity: 0.45,
+    ghostLevel: 0.4,
+    pieceRoughness: 0.15,
+    pieceMetalness: 0.1,
+    kingGlow: 0.25,
+    highlightOpacity: 0.85,
+    ambientIntensity: 1.2,
+    sunIntensity: 1.3,
+    fillIntensity: 0.5,
+  },
+  terracotta: {
+    fog: false,
+    latticeOpacity: 0.32,
+    plateOpacity: 0.48,
+    ghostLevel: 0.35,
+    pieceRoughness: 0.52,
+    pieceMetalness: 0.06,
+    kingGlow: 0.3,
+    highlightOpacity: 0.88,
+    ambientIntensity: 1.15,
+    sunIntensity: 1.45,
+    fillIntensity: 0.45,
+  },
+  matcha: {
+    fog: false,
+    latticeOpacity: 0.32,
+    plateOpacity: 0.46,
+    ghostLevel: 0.36,
+    pieceRoughness: 0.48,
+    pieceMetalness: 0.08,
+    kingGlow: 0.3,
+    highlightOpacity: 0.88,
+    ambientIntensity: 1.15,
+    sunIntensity: 1.4,
+    fillIntensity: 0.48,
+  },
 };
 
+/** Dynamic theme dictionary generated from theme-manifest.js + scalar profiles. */
+export const THEMES = Object.freeze(
+  Object.fromEntries(
+    MANIFEST_THEMES.map((t) => {
+      const lightDefaults =
+        t.colorScheme === 'light'
+          ? { fog: false, ambientIntensity: 1.15, sunIntensity: 1.4, ghostLevel: 0.36 }
+          : null;
+      return [
+        t.id,
+        {
+          ...BASE,
+          ...lightDefaults,
+          ...SCENE_SCALARS[t.id],
+          id: t.id,
+          label: t.label,
+          colorScheme: t.colorScheme,
+          swatches: t.swatches,
+        },
+      ];
+    })
+  )
+);
+
 /**
-  * Merge a preset with an optional CSS token layer and per-key user overrides
-  * (unknown keys are ignored). Precedence: BASE → preset → css → overrides.
-  */
+ * Merge a preset with an optional CSS token layer and per-key user overrides
+ * (unknown keys are ignored). Precedence: BASE → preset → css → overrides.
+ */
 export function resolveStyle(theme = DEFAULT_THEME, overrides = {}, css = null) {
-  const base = THEMES[theme] ?? THEMES[DEFAULT_THEME];
+  const id = normalizeThemeId(theme);
+  const base = THEMES[id] ?? THEMES[DEFAULT_THEME];
   const out = { ...BASE, ...base };
-   for (const layer of [css, overrides]) {
-     if (!layer) continue;
-     for (const f of STYLE_FIELDS) if (layer[f.key] !== undefined) out[f.key] = layer[f.key];
-   }
+  for (const layer of [css, overrides]) {
+    if (!layer) continue;
+    for (const f of STYLE_FIELDS) if (layer[f.key] !== undefined) out[f.key] = layer[f.key];
+  }
   return out;
 }
 
-/** Name of the preset after `name` in the library (wraps around). */
+/** Name of the preset after `name` in the manifest (wraps around). */
 export function nextTheme(name) {
-  const keys = Object.keys(THEMES);
-  return keys[(keys.indexOf(name) + 1) % keys.length];
+  const id = normalizeThemeId(name);
+  const i = MANIFEST_THEME_IDS.indexOf(id);
+  return MANIFEST_THEME_IDS[(i + 1) % MANIFEST_THEME_IDS.length];
 }

@@ -1,15 +1,22 @@
-import { THEMES, STYLE_FIELDS, DEFAULT_THEME, resolveStyle, nextTheme } from '../core/themes.js';
+import {
+  THEMES,
+  THEME_GROUPS,
+  STYLE_FIELDS,
+  normalizeThemeId,
+  resolveStyle,
+  nextTheme,
+} from '../core/themes.js';
 import { readSceneStyle } from '../core/cssTheme.js';
 import { toast } from './Toast.js';
 
 const fmt = (v) => (typeof v === 'number' ? v.toFixed(2).replace(/\.?0+$/, '') : '');
 
 /**
- * "Appearance" dialog: pick a preset theme, then fine-tune individual style
- * settings (colours, transparency, lighting). Tweaks are stored in the settings
- * store as `style` overrides on top of the chosen `theme`, so "Reset to theme"
- * can always return to the preset. Every change is applied live.
-  * The preset itself is the JS theme refined by the CSS tokens in styles/themes.css.
+ * "Appearance" dialog: pick a preset theme (with live swatch chips), then
+ * fine-tune individual style settings (colours, transparency, lighting).
+ * Tweaks are stored in the settings store as `style` overrides on top of the
+ * chosen `theme`, so "Reset to theme" can always return to the preset.
+ * Every change is applied live.
  */
 export function initStylePanel({ store, onApply }) {
   const el = document.getElementById('style');
@@ -18,12 +25,53 @@ export function initStylePanel({ store, onApply }) {
   const resetBtn = document.getElementById('style-reset');
   const closeBtn = document.getElementById('style-close');
   const themeSel = form.elements.theme;
-  for (const [key, t] of Object.entries(THEMES)) themeSel.add(new Option(t.label, key));
 
-  const themeName = () => (THEMES[store.get('theme')] ? store.get('theme') : DEFAULT_THEME);
+  themeSel.innerHTML = '';
+  for (const [groupLabel, list] of THEME_GROUPS) {
+    const og = document.createElement('optgroup');
+    og.label = groupLabel;
+    for (const t of list) og.appendChild(new Option(t.label, t.id));
+    themeSel.appendChild(og);
+  }
+
+  // Swatch grid directly beneath the Theme select row for one-click visual switching.
+  const swatchGrid = document.createElement('div');
+  swatchGrid.className = 'style-theme-grid';
+  const swatchButtons = new Map();
+  for (const [, list] of THEME_GROUPS) {
+    for (const t of list) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'style-theme-card';
+      btn.dataset.themeId = t.id;
+      const chips = document.createElement('span');
+      chips.className = 'theme-chips';
+      chips.setAttribute('aria-hidden', 'true');
+      if (t.swatches) {
+        for (const k of ['canvas', 'surface', 'brand', 'accent']) {
+          if (!t.swatches[k]) continue;
+          const i = document.createElement('i');
+          i.style.background = t.swatches[k];
+          chips.appendChild(i);
+        }
+      }
+      const name = document.createElement('span');
+      name.className = 'style-theme-name';
+      name.textContent = t.label;
+      btn.append(chips, name);
+      btn.addEventListener('click', () => setTheme(t.id));
+      swatchGrid.appendChild(btn);
+      swatchButtons.set(t.id, btn);
+    }
+  }
+  const themeRow = themeSel.closest('.row');
+  if (themeRow && themeRow.parentElement) {
+    themeRow.parentElement.insertBefore(swatchGrid, themeRow.nextSibling);
+  }
+
+  const themeName = () => normalizeThemeId(store.get('theme'));
   const overrides = () => ({ ...(store.get('style') || {}) });
-   const current = () =>
-     resolveStyle(themeName(), store.get('style'), readSceneStyle(themeName()));
+  const current = () => resolveStyle(themeName(), store.get('style'), readSceneStyle(themeName()));
   const apply = () => onApply(current());
 
   // Build one control per STYLE_FIELDS entry, grouped into fieldsets.
@@ -66,8 +114,13 @@ export function initStylePanel({ store, onApply }) {
   }
 
   function fill() {
+    const id = themeName();
     const s = current();
-    themeSel.value = themeName();
+    themeSel.value = id;
+    for (const [tid, btn] of swatchButtons) {
+      btn.classList.toggle('active', tid === id);
+      btn.setAttribute('aria-pressed', String(tid === id));
+    }
     for (const { input, out, field } of inputs.values()) {
       if (field.type === 'check') input.checked = !!s[field.key];
       else input.value = s[field.key];
@@ -77,12 +130,12 @@ export function initStylePanel({ store, onApply }) {
   }
 
   function setTheme(name, announce = false) {
-    if (!THEMES[name]) name = DEFAULT_THEME;
-    store.set('theme', name);
+    const id = normalizeThemeId(name);
+    store.set('theme', id);
     store.set('style', {}); // a fresh preset discards previous tweaks
     fill();
     apply();
-    if (announce) toast(`Theme: ${THEMES[name].label}`);
+    if (announce) toast(`Theme: ${THEMES[id].label}`);
   }
 
   themeSel.addEventListener('change', () => setTheme(themeSel.value));
@@ -104,12 +157,12 @@ export function initStylePanel({ store, onApply }) {
     isOpen() {
       return !el.classList.contains('hidden');
     },
-    /** Step to the next preset in the library (keyboard `T`). */
+    /** Step to the next preset in the manifest (keyboard `T`). */
     cycle() {
       setTheme(nextTheme(themeName()), true);
     },
-     setTheme,
-     getTheme: themeName,
+    setTheme,
+    getTheme: themeName,
     current,
     apply,
   };

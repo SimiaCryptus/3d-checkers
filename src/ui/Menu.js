@@ -1,5 +1,6 @@
 import { SETUPS, piecesPerSide, setupRanks } from '../engine/setups.js';
 import { DIFFICULTY } from '../ai/difficulty.js';
+import { THEME_GROUPS, normalizeThemeId } from '../core/themes.js';
 
 export function initMenu({ store, onStart }) {
   const el = document.getElementById('menu');
@@ -82,12 +83,24 @@ export function initMenu({ store, onStart }) {
       opt.textContent = `${s.label} — ${n} v ${n} (${ranks} rank${ranks > 1 ? 's' : ''})`;
     }
   };
+  const ensureThemeOptions = () => {
+    const sel = field('theme');
+    if (!sel || sel.options.length > 0) return;
+    for (const [groupLabel, list] of THEME_GROUPS) {
+      const og = document.createElement('optgroup');
+      og.label = groupLabel;
+      for (const t of list) og.appendChild(new Option(t.label, t.id));
+      sel.appendChild(og);
+    }
+  };
   const prefill = () => {
     ensureAutoMode();
     ensureAutoFields();
+    ensureThemeOptions();
     for (const input of fields()) {
-      const v = store.get(input.name);
-      if (v === undefined) continue;
+      const raw = store.get(input.name);
+      if (raw === undefined) continue;
+      const v = input.name === 'theme' ? normalizeThemeId(raw) : raw;
       if (input.type === 'checkbox') input.checked = !!v;
       else if (input.type === 'radio') input.checked = String(v) === input.value;
       else input.value = v;
@@ -137,6 +150,7 @@ export function initMenu({ store, onStart }) {
       levels: +(data.levels ?? store.get('levels')) || 2,
       redName: data.redName || store.get('redName') || 'Red',
       blackName: data.blackName || store.get('blackName') || 'Black',
+      theme: normalizeThemeId(data.theme ?? store.get('theme')),
     });
   });
 

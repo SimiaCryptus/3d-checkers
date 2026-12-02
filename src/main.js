@@ -18,7 +18,7 @@ import { initViewControls } from './ui/ViewControls.js';
 import { toast } from './ui/Toast.js';
 import { showGameOver, confirmDialog } from './ui/Modals.js';
 import { initStylePanel } from './ui/StylePanel.js';
-import { DEFAULT_THEME } from './core/themes.js';
+import { DEFAULT_THEME, applyTheme } from './core/themes.js';
 import { invalidateSceneStyles } from './core/cssTheme.js';
 
 const DEFAULTS = {
@@ -101,15 +101,15 @@ function onViewChanged() {
 }
 /** Push a resolved style (theme + user overrides) into every renderer module. */
 function applyStyle(style) {
-   const curTheme = (stylePanel ? stylePanel.getTheme() : store.get('theme')) || DEFAULT_THEME;
-   document.documentElement.setAttribute('data-theme', curTheme);
+  const curTheme = (stylePanel ? stylePanel.getTheme() : store.get('theme')) || DEFAULT_THEME;
+  applyTheme(curTheme);
   scene.setStyle(style);
   lattice.setStyle(style);
   pieces.setStyle(style);
   highlights.setStyle(style);
   view.dirty = true;
   refreshHighlights(); // re-tint any markers / trails already on screen
-   controls?.sync();
+  controls?.sync();
 }
 
 function setExplode(target, animate = true) {

@@ -10,7 +10,7 @@
 // so any theme can be resolved regardless of which one is active on <html>.
 // Precedence (see resolveStyle): BASE → JS preset → CSS tokens → user overrides.
 
-import { STYLE_FIELDS } from './themes.js';
+import { STYLE_FIELDS, normalizeThemeId } from './themes.js';
 
 /** style key → CSS custom property. */
 export const SCENE_TOKENS = {
@@ -108,9 +108,10 @@ export function invalidateSceneStyles() {
  */
 export function readSceneStyle(theme) {
   if (!hasDom()) return {};
-  if (cache.has(theme)) return cache.get(theme);
+  const id = normalizeThemeId(theme);
+  if (cache.has(id)) return cache.get(id);
   const probe = document.createElement('div');
-  probe.setAttribute('data-theme', theme);
+  probe.setAttribute('data-theme', id);
   probe.setAttribute('aria-hidden', 'true');
   probe.hidden = true; // computed custom properties still resolve under display:none
   document.body.appendChild(probe);
@@ -123,7 +124,7 @@ export function readSceneStyle(theme) {
     if (v !== undefined) out[key] = v;
   }
   probe.remove();
-  cache.set(theme, out);
+  cache.set(id, out);
   return out;
 }
 
