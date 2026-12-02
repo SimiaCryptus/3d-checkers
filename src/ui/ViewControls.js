@@ -229,9 +229,9 @@ export function initViewControls({
         b.classList.toggle(
           'active',
           (m === 'compact' && view.explode < 0.05) ||
-            (m === 'exploded' && view.explode >= 0.05) ||
-            (m === 'slice' && view.focusLevel >= 0) ||
-            (m === 'xray' && view.xrayOn)
+          (m === 'exploded' && view.explode >= 0.05) ||
+          (m === 'slice' && view.focusLevel >= 0) ||
+          (m === 'xray' && view.xrayOn)
         );
       }
     }
