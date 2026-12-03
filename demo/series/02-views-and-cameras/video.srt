@@ -1,0 +1,28 @@
+1
+00:00:10,068 --> 00:00:18,788
+Seeing inside a solid three-dimensional cube is the biggest design challenge of 3D Checkers. The view bar gives you four ways to open it up.
+
+2
+00:00:20,432 --> 00:00:28,352
+Click Compact, or press E, to collapse the lattice into a true solid cube so you can appreciate the volumetric geometry.
+
+3
+00:00:43,498 --> 00:00:50,538
+Switch back to Exploded view and adjust the Gap slider to spread the horizontal checkerboards apart for clear sightlines.
+
+4
+00:00:52,307 --> 00:01:00,787
+Need to concentrate on a single plane? Choose a level from the Level picker or tap the bracket keys to isolate one slice and ghost the rest.
+
+5
+00:01:01,683 --> 00:01:09,363
+With X-ray active, selecting any piece fades unrelated pieces and cells so only legal moves and threats stand out.
+
+6
+00:01:11,561 --> 00:01:21,801
+Five instant camera presets — Red, Black, Top, Isometric, and Side — plus F to flip the board let you inspect any angle in one click.
+
+7
+00:01:27,927 --> 00:01:35,607
+Combine exploded spacing, slice focus, and X-ray selection to read even the densest eight-level cube at a glance.
+

@@ -266,7 +266,7 @@ bus.on('gameOver', ({ status, reason }) => {
 // ---- Picking -------------------------------------------------------------------------
 // Only pieces and destination markers are pickable. The lattice voxels are NOT: they
 // occlude each other far too much in the compact view to be useful click targets.
-new Picker(canvas, scene.camera, {
+const picker = new Picker(canvas, scene.camera, {
   pickables: () => [...pieces.pickables, ...highlights.pickables],
   resolve: (obj, id) =>
     highlights.pickables.includes(obj)
@@ -431,5 +431,18 @@ addEventListener('keydown', (e) => {
   }
   e.preventDefault();
 });
+
+window.__checkers3d = {
+  game,
+  scene,
+  view,
+  picker,
+  posOf,
+  pieces,
+  highlights,
+  stylePanel,
+  controls,
+  menu,
+};
 
 menu.show();
