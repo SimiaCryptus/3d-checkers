@@ -1,32 +1,32 @@
 1
-00:00:03,396 --> 00:00:10,996
+00:00:03,422 --> 00:00:11,022
 Welcome to 3D Checkers, where classic English draughts expands into a volumetric lattice of stacked checkerboards.
 
 2
-00:00:11,720 --> 00:00:19,240
+00:00:11,883 --> 00:00:19,403
 Let's start an eight-by-eight, four-level skirmish against the computer on Easy so every level and diagonal path is easy to read.
 
 3
-00:00:22,121 --> 00:00:30,201
+00:00:21,539 --> 00:00:29,619
 Drag anywhere on the canvas to orbit freely. Every cell whose three coordinates add up to an odd number is a playable dark square.
 
 4
-00:00:52,718 --> 00:01:02,318
+00:00:50,655 --> 00:01:00,255
 Click any red piece to illuminate its legal three-dimensional diagonals. Pieces can advance flat across a level or climb diagonally between levels.
 
 5
-00:01:02,902 --> 00:01:11,062
+00:01:00,832 --> 00:01:08,992
 Click a glowing destination marker to arc the piece into place. The computer replies automatically and logs each move in the side panel.
 
 6
-00:01:12,564 --> 00:01:18,164
+00:01:10,466 --> 00:01:16,066
 Let's play one more opening move, then test the interactive move history and undo controls.
 
 7
-00:01:19,323 --> 00:01:27,563
+00:01:17,053 --> 00:01:25,293
 Click any ply in the move list to preview an earlier board state, jump back to the live position, or press Undo to take a turn back.
 
 8
-00:01:33,244 --> 00:01:42,044
+00:01:30,463 --> 00:01:39,263
 That is the core rhythm of 3D Checkers. Next, we explore the exploded, slice, and X-ray views that make a solid cube legible.
 
