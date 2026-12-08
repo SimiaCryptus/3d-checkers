@@ -2,7 +2,7 @@ import { SETUPS, piecesPerSide, setupRanks } from '../engine/setups.js';
 import { DIFFICULTY } from '../ai/difficulty.js';
 import { THEME_GROUPS, normalizeThemeId } from '../core/themes.js';
 
-export function initMenu({ store, onStart }) {
+export function initMenu({ store, getTheme = null, onStart }) {
   const el = document.getElementById('menu');
   const form = document.getElementById('menu-form');
   const cancel = document.getElementById('menu-cancel');
@@ -98,7 +98,7 @@ export function initMenu({ store, onStart }) {
     ensureAutoFields();
     ensureThemeOptions();
     for (const input of fields()) {
-      const raw = store.get(input.name);
+      const raw = input.name === 'theme' && getTheme ? getTheme() : store.get(input.name);
       if (raw === undefined) continue;
       const v = input.name === 'theme' ? normalizeThemeId(raw) : raw;
       if (input.type === 'checkbox') input.checked = !!v;
@@ -135,7 +135,10 @@ export function initMenu({ store, onStart }) {
         if (input.checked) data[input.name] = input.value;
       } else data[input.name] = input.type === 'number' ? +input.value : input.value;
     }
-    for (const k of Object.keys(data)) store.set(k, data[k]);
+    for (const k of Object.keys(data)) {
+      if (k === 'theme' && getTheme) continue;
+      store.set(k, data[k]);
+    }
     api.hide();
     onStart({
       mode: data.mode ?? store.get('mode') ?? 'cpu',
@@ -150,7 +153,7 @@ export function initMenu({ store, onStart }) {
       levels: +(data.levels ?? store.get('levels')) || 2,
       redName: data.redName || store.get('redName') || 'Red',
       blackName: data.blackName || store.get('blackName') || 'Black',
-      theme: normalizeThemeId(data.theme ?? store.get('theme')),
+      theme: normalizeThemeId(data.theme ?? (getTheme ? getTheme() : store.get('theme'))),
     });
   });
 

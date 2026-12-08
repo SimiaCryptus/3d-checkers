@@ -36,7 +36,32 @@ export const THEME_GROUPS = Object.freeze(
 
 /** Legacy theme id aliases so saved localStorage settings migrate cleanly. */
 const LEGACY_ALIASES = Object.freeze({
-  contrast: 'highContrast',
+  midnight: 'mainMenu',
+  dark: 'mainMenu',
+  slate: 'mainMenu',
+  cosmic: 'mainMenu',
+  glass: 'newGame',
+  light: 'newGame',
+  paper: 'newGame',
+  contrast: 'hardcoreMode',
+  highContrast: 'hardcoreMode',
+  neon: 'synthwave',
+  vaporwave: 'synthwave',
+  blueprint: 'hydroZone',
+  aegean: 'hydroZone',
+  nile: 'hydroZone',
+  forest: 'jungleBiome',
+  emeraldCavern: 'jungleBiome',
+  amazonia: 'jungleBiome',
+  terracotta: 'questLog',
+  ochrePaper: 'questLog',
+  matcha: 'powerUp',
+  solarpunk: 'powerUp',
+  saveRoom: 'hydroZone',
+  voidRunner: 'mainMenu',
+  finalBoss: 'synthwave',
+  lavaLevel: 'synthwave',
+  rainbowRoad: 'questLog',
 });
 
 /** Normalize a theme id (resolving legacy aliases and falling back to DEFAULT_THEME). */
@@ -181,7 +206,7 @@ export const STYLE_FIELDS = [
   { key: 'shadows', group: 'Lighting', label: 'Shadows', type: 'check' },
 ];
 
-// Default scalar & fallback colour baseline (midnight); colours are overridden
+// Default scalar & fallback colour baseline (mainMenu); colours are overridden
 // by styles/tokens.css via core/cssTheme.js for every theme in the manifest.
 const BASE = {
   background: '#15181f',
@@ -228,7 +253,7 @@ const SCENE_SCALARS = {
     fillIntensity: 0.35,
     exposure: 1.05,
   },
-  neon: {
+  synthwave: {
     latticeOpacity: 0.16,
     plateOpacity: 0.55,
     ghostLevel: 0.12,
@@ -242,7 +267,7 @@ const SCENE_SCALARS = {
     exposure: 1.15,
     shadows: false,
   },
-  forest: {
+  jungleBiome: {
     latticeOpacity: 0.22,
     plateOpacity: 0.5,
     pieceRoughness: 0.5,
@@ -250,7 +275,7 @@ const SCENE_SCALARS = {
     kingGlow: 0.4,
     sunIntensity: 1.6,
   },
-  blueprint: {
+  hydroZone: {
     latticeOpacity: 0.22,
     plateOpacity: 0.42,
     pieceRoughness: 0.34,
@@ -294,7 +319,7 @@ const SCENE_SCALARS = {
     fillIntensity: 0.3,
     exposure: 1.05,
   },
-  highContrast: {
+  hardcoreMode: {
     fog: false,
     latticeOpacity: 0.5,
     plateOpacity: 0.7,
@@ -309,7 +334,7 @@ const SCENE_SCALARS = {
     exposure: 1.1,
     shadows: false,
   },
-  glass: {
+  newGame: {
     fog: false,
     latticeOpacity: 0.35,
     plateOpacity: 0.45,
@@ -322,7 +347,7 @@ const SCENE_SCALARS = {
     sunIntensity: 1.3,
     fillIntensity: 0.5,
   },
-  terracotta: {
+  questLog: {
     fog: false,
     latticeOpacity: 0.32,
     plateOpacity: 0.48,
@@ -335,7 +360,7 @@ const SCENE_SCALARS = {
     sunIntensity: 1.45,
     fillIntensity: 0.45,
   },
-  matcha: {
+  powerUp: {
     fog: false,
     latticeOpacity: 0.32,
     plateOpacity: 0.46,

@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --panel: color-mix(in oklab, var(--color-surface-1) 86%, transparent);
   --fg: var(--color-text);
   --muted: var(--color-text-muted);
@@ -6,6 +7,17 @@
   --accent: var(--color-brand);
   --harmony: var(--color-accent);
   --red: var(--color-player-red);
+}
+
+[data-theme-scheme='dark'] {
+  color-scheme: dark;
+}
+
+[data-theme-scheme='light'],
+[data-theme='newGame'],
+[data-theme='questLog'],
+[data-theme='powerUp'] {
+  color-scheme: light;
 }
 
 * {

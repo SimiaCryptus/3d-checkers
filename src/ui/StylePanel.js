@@ -18,7 +18,7 @@ const fmt = (v) => (typeof v === 'number' ? v.toFixed(2).replace(/\.?0+$/, '') :
  * chosen `theme`, so "Reset to theme" can always return to the preset.
  * Every change is applied live.
  */
-export function initStylePanel({ store, onApply }) {
+export function initStylePanel({ store, themeSync = null, onApply }) {
   const el = document.getElementById('style');
   const form = document.getElementById('style-form');
   const groupsEl = document.getElementById('style-groups');
@@ -69,7 +69,7 @@ export function initStylePanel({ store, onApply }) {
     themeRow.parentElement.insertBefore(swatchGrid, themeRow.nextSibling);
   }
 
-  const themeName = () => normalizeThemeId(store.get('theme'));
+  const themeName = () => normalizeThemeId(themeSync ? themeSync.getTheme() : store.get('theme'));
   const overrides = () => ({ ...(store.get('style') || {}) });
   const current = () => resolveStyle(themeName(), store.get('style'), readSceneStyle(themeName()));
   const apply = () => onApply(current());
@@ -131,11 +131,15 @@ export function initStylePanel({ store, onApply }) {
 
   function setTheme(name, announce = false) {
     const id = normalizeThemeId(name);
-    store.set('theme', id);
     store.set('style', {}); // a fresh preset discards previous tweaks
-    fill();
-    apply();
-    if (announce) toast(`Theme: ${THEMES[id].label}`);
+    if (themeSync) {
+      themeSync.select(id);
+    } else {
+      store.set('theme', id);
+      fill();
+      apply();
+    }
+    if (announce) toast(`Theme: ${THEMES[themeName()].label}`);
   }
 
   themeSel.addEventListener('change', () => setTheme(themeSel.value));
@@ -163,6 +167,7 @@ export function initStylePanel({ store, onApply }) {
     },
     setTheme,
     getTheme: themeName,
+    fill,
     current,
     apply,
   };

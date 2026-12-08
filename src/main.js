@@ -18,7 +18,8 @@ import { initViewControls } from './ui/ViewControls.js';
 import { toast } from './ui/Toast.js';
 import { showGameOver, confirmDialog } from './ui/Modals.js';
 import { initStylePanel } from './ui/StylePanel.js';
-import { DEFAULT_THEME, applyTheme } from './core/themes.js';
+import { DEFAULT_THEME, THEME_LIST, applyTheme } from './core/themes.js';
+import { createThemeSync } from './core/themeSync.js';
 import { invalidateSceneStyles } from './core/cssTheme.js';
 
 const DEFAULTS = {
@@ -42,8 +43,7 @@ const DEFAULTS = {
   redDifficulty: 'medium',
   blackDifficulty: 'medium',
   autoDelay: 500,
-  // appearance: preset theme name + per-setting overrides (see core/themes.js)
-  theme: DEFAULT_THEME,
+  // appearance: per-setting overrides (preset theme is managed by themeSync)
   style: {},
 };
 
@@ -101,7 +101,7 @@ function onViewChanged() {
 }
 /** Push a resolved style (theme + user overrides) into every renderer module. */
 function applyStyle(style) {
-  const curTheme = (stylePanel ? stylePanel.getTheme() : store.get('theme')) || DEFAULT_THEME;
+  const curTheme = (stylePanel ? stylePanel.getTheme() : themeSync.getTheme()) || DEFAULT_THEME;
   applyTheme(curTheme);
   scene.setStyle(style);
   lattice.setStyle(style);
@@ -287,8 +287,26 @@ const picker = new Picker(canvas, scene.camera, {
 });
 
 // ---- UI ------------------------------------------------------------------------------
-const stylePanel = initStylePanel({ store, onApply: applyStyle });
-const controls = initViewControls({
+let stylePanel = null;
+let controls = null;
+const themeSync = createThemeSync({
+  gameId: '3d-checkers',
+  themes: THEME_LIST,
+  legacyJsonStorage: { key: 'checkers3d.settings', field: 'theme' },
+  onApply: (themeId, { source }) => {
+    applyTheme(themeId);
+    if (stylePanel) {
+      if (source !== 'game' && source !== 'boot') {
+        store.set('style', {});
+      }
+      stylePanel.fill();
+      applyStyle(stylePanel.current());
+    }
+  },
+});
+
+stylePanel = initStylePanel({ store, themeSync, onApply: applyStyle });
+controls = initViewControls({
    view,
    scene,
    setExplode,
@@ -323,6 +341,7 @@ if (typeof BroadcastChannel !== 'undefined') {
 
 const menu = initMenu({
   store,
+  getTheme: () => themeSync.getTheme(),
   onStart: (config) => {
     menu.canCancel = true;
      if (config.theme && config.theme !== stylePanel.getTheme()) {
@@ -441,6 +460,7 @@ window.__checkers3d = {
   pieces,
   highlights,
   stylePanel,
+  themeSync,
   controls,
   menu,
 };

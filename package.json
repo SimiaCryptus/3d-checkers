@@ -6,6 +6,7 @@
   "scripts": {
     "start": "npx http-server -c-1 -p 8080 .",
     "test": "node --test tests/engine/engine.test.js",
-    "themes": "node .themecad/themecad.mjs solve theme.themecad.js --strict --json"
+    "themes": "node .themecad/themecad.mjs solve theme.themecad.js --strict --json",
+    "solve:theme": "node .themecad/themecad.mjs solve theme.themecad.js --strict --json"
   }
 }
