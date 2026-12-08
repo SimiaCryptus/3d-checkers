@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-views-and-cameras",
+  "title": "Episode 2 — Exploded, Slice & X-Ray Views",
+  "projectName": "3D Checkers",
+  "generatedAt": "2026-12-08T14:43:53.606Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 6
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 2: Compact, Exploded, Slice focus, X-ray selection, and camera presets",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Isometric exploded view of an 8×8×4 board with two ranks per side.",
+          "imageRelPath": "screenshots/01-iso-exploded.png",
+          "alt": "Isometric exploded view of an 8×8×4 board with two ranks per side."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Compact view collapses the levels into a solid 3D lattice.",
+          "imageRelPath": "screenshots/02-compact-cube.png",
+          "alt": "Compact view collapses the levels into a solid 3D lattice."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Slice mode isolates Level 2 while ghosting all other levels.",
+          "imageRelPath": "screenshots/03-slice-level-2.png",
+          "alt": "Slice mode isolates Level 2 while ghosting all other levels."
+        },
+        {
+          "kind": "screenshot",
+          "text": "X-ray mode fades irrelevant parts of the cube when a piece is selected.",
+          "imageRelPath": "screenshots/04-xray-selection.png",
+          "alt": "X-ray mode fades irrelevant parts of the cube when a piece is selected."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Top-down camera preset aligns all levels vertically.",
+          "imageRelPath": "screenshots/05-camera-top.png",
+          "alt": "Top-down camera preset aligns all levels vertically."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Side profile preset clearly shows vertical spacing between levels.",
+          "imageRelPath": "screenshots/06-camera-side.png",
+          "alt": "Side profile preset clearly shows vertical spacing between levels."
+        }
+      ],
+      "durationMs": 13945
+    }
+  ]
+}

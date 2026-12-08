@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-cube-basics",
+  "title": "Episode 1 — The 3D Board & First Moves",
+  "projectName": "3D Checkers",
+  "generatedAt": "2026-12-08T14:43:39.578Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 6
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 1: New game setup, 3D diagonal moves, CPU reply, and move history",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "The New Game modal lets you pick opponent mode, difficulty, army setup, board size, and level count.",
+          "imageRelPath": "screenshots/01-new-game-menu.png",
+          "alt": "The New Game modal lets you pick opponent mode, difficulty, army setup, board size, and level count."
+        },
+        {
+          "kind": "screenshot",
+          "text": "An 8×8×4 skirmish board rendered in exploded view with Red ready to move first.",
+          "imageRelPath": "screenshots/02-opening-board.png",
+          "alt": "An 8×8×4 skirmish board rendered in exploded view with Red ready to move first."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Selecting a Red piece highlights its legal 3D diagonal destinations across levels with X-ray focus.",
+          "imageRelPath": "screenshots/03-piece-selected-3d.png",
+          "alt": "Selecting a Red piece highlights its legal 3D diagonal destinations across levels with X-ray focus."
+        },
+        {
+          "kind": "screenshot",
+          "text": "After Red moves and the CPU replies, both plies appear in the side-panel move list.",
+          "imageRelPath": "screenshots/04-after-cpu-reply.png",
+          "alt": "After Red moves and the CPU replies, both plies appear in the side-panel move list."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Clicking any move in the history list previews that exact earlier board state.",
+          "imageRelPath": "screenshots/05-history-preview.png",
+          "alt": "Clicking any move in the history list previews that exact earlier board state."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Undo rewinds both the CPU reply and your last move so you can try a different line.",
+          "imageRelPath": "screenshots/06-after-undo.png",
+          "alt": "Undo rewinds both the CPU reply and your last move so you can try a different line."
+        }
+      ],
+      "durationMs": 18055
+    }
+  ]
+}

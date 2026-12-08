@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-modes-and-autoplay",
+  "title": "Episode 3 — Board Scales, Variants & CPU Autoplay",
+  "projectName": "3D Checkers",
+  "generatedAt": "2026-12-08T14:44:09.254Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 3: Custom board dimensions, rule variants, and CPU vs CPU autoplay controls",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "New Game dialog configured for CPU vs CPU autoplay on a 6×6×3 board with the sideways-step variant.",
+          "imageRelPath": "screenshots/01-autoplay-config.png",
+          "alt": "New Game dialog configured for CPU vs CPU autoplay on a 6×6×3 board with the sideways-step variant."
+        },
+        {
+          "kind": "screenshot",
+          "text": "CPU vs CPU autoplay running live with animated 3D moves and move notation.",
+          "imageRelPath": "screenshots/02-autoplay-live.png",
+          "alt": "CPU vs CPU autoplay running live with animated 3D moves and move notation."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Pausing autoplay reveals the Step button for single-ply inspection.",
+          "imageRelPath": "screenshots/03-autoplay-paused.png",
+          "alt": "Pausing autoplay reveals the Step button for single-ply inspection."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Board after single-stepping the AI and returning to the live position.",
+          "imageRelPath": "screenshots/04-autoplay-stepped.png",
+          "alt": "Board after single-stepping the AI and returning to the live position."
+        }
+      ],
+      "durationMs": 15556
+    }
+  ]
+}

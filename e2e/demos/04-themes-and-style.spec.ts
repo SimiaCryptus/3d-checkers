@@ -102,7 +102,7 @@ test("Episode 4: Theme picker, dark & light presets, and live Appearance studio 
     await demoClick(page, page.locator("#theme-picker .theme-trigger"), paced, 400);
     await demoClick(
       page,
-      page.locator('#theme-picker .theme-option[data-theme-id="neon"]'),
+      page.locator('#theme-picker .theme-option[data-theme-id="synthwave"]'),
       paced,
       700,
     );
@@ -114,7 +114,7 @@ test("Episode 4: Theme picker, dark & light presets, and live Appearance studio 
     await demoClick(page, page.locator("#theme-picker .theme-trigger"), paced, 350);
     await demoClick(
       page,
-      page.locator('#theme-picker .theme-option[data-theme-id="blueprint"]'),
+      page.locator('#theme-picker .theme-option[data-theme-id="hydroZone"]'),
       paced,
       700,
     );
@@ -129,7 +129,7 @@ test("Episode 4: Theme picker, dark & light presets, and live Appearance studio 
     await demoClick(page, page.locator("#theme-picker .theme-trigger"), paced, 350);
     await demoClick(
       page,
-      page.locator('#theme-picker .theme-option[data-theme-id="terracotta"]'),
+      page.locator('#theme-picker .theme-option[data-theme-id="questLog"]'),
       paced,
       750,
     );
