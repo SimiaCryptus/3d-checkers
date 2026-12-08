@@ -3,7 +3,7 @@
   "slug": "03-modes-and-autoplay",
   "title": "Episode 3 — Board Scales, Variants & CPU Autoplay",
   "projectName": "3D Checkers",
-  "generatedAt": "2026-12-08T14:44:09.254Z",
+  "generatedAt": "2026-12-08T15:05:53.665Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -11,7 +11,17 @@
     "sectionsFailed": 0,
     "screenshots": 4
   },
-  "video": null,
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 62.4,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
   "sections": [
     {
       "title": "Episode 3: Custom board dimensions, rule variants, and CPU vs CPU autoplay controls",
@@ -42,7 +52,7 @@
           "alt": "Board after single-stepping the AI and returning to the live position."
         }
       ],
-      "durationMs": 15556
+      "durationMs": 64169
     }
   ]
 }

@@ -1,24 +1,24 @@
 1
-00:00:08,954 --> 00:00:19,034
+00:00:05,904 --> 00:00:15,984
 3D Checkers ships with twelve constraint-solved themes that repaint the entire interface, fog, lattice glass, pieces, and three-point lighting in one click.
 
 2
-00:00:20,376 --> 00:00:29,256
+00:00:16,751 --> 00:00:25,631
 Open the swatch-chip Theme picker in the view bar to switch between dark palettes like Neon and Blueprint, or press T to cycle themes on the fly.
 
 3
-00:00:35,979 --> 00:00:43,739
+00:00:26,088 --> 00:00:33,848
 Light themes such as Frosted Glass, Terracotta, and Matcha transform the cube into a bright daylight studio scene.
 
 4
-00:00:46,604 --> 00:00:55,564
+00:00:34,307 --> 00:00:43,267
 Click Style to open the Appearance dialog, where every colour, cell opacity, piece roughness, metalness, and lighting slider updates live.
 
 5
-00:00:57,065 --> 00:01:04,745
+00:00:43,983 --> 00:00:51,663
 Adjust lattice opacity and piece metalness to craft your own look, and click Reset to theme whenever you want to restore the preset.
 
 6
-00:01:24,845 --> 00:01:32,765
+00:00:54,812 --> 00:01:02,732
 All theme choices and custom studio tweaks save automatically between sessions. Thanks for watching the 3D Checkers demo series.
 
