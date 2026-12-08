@@ -1,26 +1,26 @@
 WEBVTT
 
 1
-00:00:03.345 --> 00:00:13.265
+00:00:03.272 --> 00:00:12.952
 3D Checkers adapts to any session length, from a single-level classic 2D board up to a full eight-by-eight-by-eight cube with ninety-six pieces per side.
 
 2
-00:00:13.767 --> 00:00:24.167
+00:00:13.457 --> 00:00:23.937
 Let's pick CPU versus CPU autoplay on a compact six-by-six, three-level skirmish board and enable the sideways-step variant so action starts right away.
 
 3
-00:00:28.284 --> 00:00:36.364
+00:00:28.036 --> 00:00:35.956
 Both engines now play each other live in a Web Worker, showing search depth and evaluated nodes while pieces arc across the lattice.
 
 4
-00:00:42.997 --> 00:00:50.437
+00:00:43.819 --> 00:00:51.259
 At any moment you can click Pause to freeze autoplay, then use Step to advance the match one engine move at a time.
 
 5
-00:00:50.940 --> 00:00:57.580
+00:00:52.029 --> 00:00:58.669
 Even during an autoplay exhibition, you can orbit the board or click any recorded ply to study tactical jumps.
 
 6
-00:01:07.791 --> 00:01:17.151
+00:01:10.989 --> 00:01:20.349
 Switch between vs CPU, Head-to-head with automatic camera flip, or CPU autoplay whenever you want to play or spectate.
 
