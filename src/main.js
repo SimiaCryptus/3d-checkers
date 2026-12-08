@@ -21,6 +21,7 @@ import { initStylePanel } from './ui/StylePanel.js';
 import { DEFAULT_THEME, THEME_LIST, applyTheme } from './core/themes.js';
 import { createThemeSync } from './core/themeSync.js';
 import { invalidateSceneStyles } from './core/cssTheme.js';
+import { createUrlSettings, parsers } from './urlSettings.js';
 
 const DEFAULTS = {
   mode: 'cpu',
@@ -47,8 +48,117 @@ const DEFAULTS = {
   style: {},
 };
 
+const VALID_SIZES = [4, 6, 8, 10, 12];
+const VALID_DIFFS = ['easy', 'medium', 'hard'];
+const urlSettings = createUrlSettings({
+  schema: {
+    mode: { default: DEFAULTS.mode, parse: parsers.enumOf(['cpu', 'h2h', 'auto'], DEFAULTS.mode) },
+    humanSide: {
+      key: 'side',
+      default: DEFAULTS.humanSide,
+      parse: parsers.int(0, 1, DEFAULTS.humanSide),
+    },
+    difficulty: {
+      key: 'diff',
+      default: DEFAULTS.difficulty,
+      parse: parsers.enumOf(VALID_DIFFS, DEFAULTS.difficulty),
+    },
+    redDifficulty: {
+      key: 'redDiff',
+      default: DEFAULTS.redDifficulty,
+      parse: parsers.enumOf(VALID_DIFFS, DEFAULTS.redDifficulty),
+    },
+    blackDifficulty: {
+      key: 'blackDiff',
+      default: DEFAULTS.blackDifficulty,
+      parse: parsers.enumOf(VALID_DIFFS, DEFAULTS.blackDifficulty),
+    },
+    setup: {
+      default: DEFAULTS.setup,
+      parse: parsers.enumOf(['standard', 'light', 'skirmish'], DEFAULTS.setup),
+    },
+    size: {
+      default: DEFAULTS.size,
+      parse: (raw) => {
+        const n = Number.parseInt(raw, 10);
+        return VALID_SIZES.includes(n) ? n : DEFAULTS.size;
+      },
+    },
+    levels: { default: DEFAULTS.levels, parse: parsers.int(1, 8, DEFAULTS.levels) },
+    forcedCapture: {
+      key: 'forced',
+      default: DEFAULTS.forcedCapture,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : '0'),
+    },
+    menSideways: {
+      key: 'sideways',
+      default: DEFAULTS.menSideways,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : '0'),
+    },
+    drawMoves: {
+      key: 'draw',
+      default: DEFAULTS.drawMoves,
+      parse: parsers.int(10, 200, DEFAULTS.drawMoves),
+    },
+    flipBoard: {
+      key: 'flip',
+      default: DEFAULTS.flipBoard,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : '0'),
+    },
+    xrayAuto: {
+      key: 'xray',
+      default: DEFAULTS.xrayAuto,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : '0'),
+    },
+    explode: {
+      default: DEFAULTS.explode,
+      parse: parsers.float(0, 1, DEFAULTS.explode),
+      serialize: (v) => String(Math.round(v * 100) / 100),
+      equals: (a, b) => Math.abs(a - b) < 0.005,
+    },
+  },
+});
+
 const bus = new EventBus();
 const store = new Store('checkers3d.settings', DEFAULTS);
+if (urlSettings.hasAny()) {
+  const fromUrl = urlSettings.read();
+  for (const [k, v] of Object.entries(fromUrl)) {
+    store.set(k, v);
+  }
+}
+
+function syncUrlFromStore() {
+  const mode = store.get('mode') ?? DEFAULTS.mode;
+  urlSettings.write({
+    mode,
+    humanSide:
+      mode === 'cpu' ? +(store.get('humanSide') ?? DEFAULTS.humanSide) : DEFAULTS.humanSide,
+    difficulty:
+      mode === 'cpu' ? (store.get('difficulty') ?? DEFAULTS.difficulty) : DEFAULTS.difficulty,
+    redDifficulty:
+      mode === 'auto'
+        ? (store.get('redDifficulty') ?? DEFAULTS.redDifficulty)
+        : DEFAULTS.redDifficulty,
+    blackDifficulty:
+      mode === 'auto'
+        ? (store.get('blackDifficulty') ?? DEFAULTS.blackDifficulty)
+        : DEFAULTS.blackDifficulty,
+    setup: store.get('setup') ?? DEFAULTS.setup,
+    size: +store.get('size') || DEFAULTS.size,
+    levels: +store.get('levels') || DEFAULTS.levels,
+    forcedCapture: store.get('forcedCapture') !== false,
+    menSideways: !!store.get('menSideways'),
+    drawMoves: +store.get('drawMoves') || DEFAULTS.drawMoves,
+    flipBoard: !!store.get('flipBoard'),
+    xrayAuto: !!store.get('xrayAuto'),
+    explode: +(store.get('explode') ?? DEFAULTS.explode),
+  });
+}
 setLevelGap(store.get('levelGap') ?? DEFAULT_LEVEL_GAP);
 configureBoard(+store.get('size') || 8, +store.get('levels') || 2);
 const game = new GameController(bus, store);
@@ -114,6 +224,7 @@ function applyStyle(style) {
 
 function setExplode(target, animate = true) {
   store.set('explode', target);
+  syncUrlFromStore();
   if (!animate) {
     view.explode = target;
     onViewChanged();
@@ -140,6 +251,7 @@ function setGap(gap) {
 function setXray(on) {
   view.xrayOn = on;
   store.set('xrayAuto', on);
+  syncUrlFromStore();
   view.xray = on && current ? buildXraySet(current.cands) : null;
   onViewChanged();
 }
@@ -344,9 +456,10 @@ const menu = initMenu({
   getTheme: () => themeSync.getTheme(),
   onStart: (config) => {
     menu.canCancel = true;
-     if (config.theme && config.theme !== stylePanel.getTheme()) {
-       stylePanel.setTheme(config.theme);
-     }
+    syncUrlFromStore();
+    if (config.theme && config.theme !== stylePanel.getTheme()) {
+      stylePanel.setTheme(config.theme);
+    }
     game.newGame(config);
   },
 });
@@ -451,6 +564,15 @@ addEventListener('keydown', (e) => {
   e.preventDefault();
 });
 
+urlSettings.onNavigate((fromUrl) => {
+  for (const [k, v] of Object.entries(fromUrl)) {
+    store.set(k, v);
+  }
+  view.explode = +store.get('explode');
+  view.xrayOn = !!store.get('xrayAuto');
+  onViewChanged();
+});
+
 window.__checkers3d = {
   game,
   scene,
@@ -461,6 +583,7 @@ window.__checkers3d = {
   highlights,
   stylePanel,
   themeSync,
+  urlSettings,
   controls,
   menu,
 };

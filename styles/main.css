@@ -62,10 +62,13 @@ body {
 
 #side-panel {
   position: absolute;
-  top: 12px;
-  left: 12px;
+  top: max(12px, calc(var(--cognotik-bar-height, 0px) + 12px), var(--cognotik-safe-top, 0px));
+  left: calc(12px + env(safe-area-inset-left, 0px));
   width: 290px;
-  max-height: calc(100% - 24px);
+  max-height: calc(
+    100% - max(12px, calc(var(--cognotik-bar-height, 0px) + 12px), var(--cognotik-safe-top, 0px)) -
+      12px
+  );
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -79,28 +82,14 @@ body {
 #side-panel header {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-}
-
-h1 {
-  font-size: 18px;
-  margin: 0;
-}
-
-#home-link {
-  color: inherit;
-  text-decoration: none;
-  margin-right: 6px;
-  opacity: 0.85;
-}
-
-#home-link:hover {
-  opacity: 1;
+  align-items: center;
+  min-height: 20px;
 }
 
 #turn-indicator {
-  font-size: 12px;
-  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
 }
 
 .card {
@@ -208,10 +197,17 @@ button.primary {
   border-color: transparent;
 }
 
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 #view-controls {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -251,8 +247,8 @@ select optgroup {
 
 .hint {
   position: absolute;
-  right: 12px;
-  top: 12px;
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  top: calc(var(--cognotik-bar-height, 0px) + 12px + env(safe-area-inset-top, 0px));
   font-size: 12px;
   color: var(--muted);
 }
@@ -447,7 +443,8 @@ legend {
 
 /* Appearance dialog (themes + style settings) */
 .style-dialog {
-  max-height: calc(100vh - 40px);
+  max-height: calc(100vh - var(--cognotik-bar-height, 0px) - 40px);
+  max-height: calc(100dvh - var(--cognotik-bar-height, 0px) - 40px);
   overflow: auto;
   min-width: 420px;
 }

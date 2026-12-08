@@ -1,106 +1,82 @@
-# 3D Checkers (8×8×8)
+# 3D Checkers
 
-Checkers, but the board is a cube.
+**Classic checkers lifted into three dimensions — jump, chain captures, and
+crown kings across a stack of interconnected boards.**
 
 ## What is this?
 
-Ordinary checkers is played on an 8×8 grid, but pieces only ever sit on the
-32 dark squares — the squares where the row and column add up to an odd
-number. This project takes that same idea and adds a third dimension: an
-8×8×8 cube of 512 tiny cells, where a cell is "in play" if the sum of its
-three coordinates (left/right, forward/back, up/down) is odd. That works out
-to exactly 256 playable cells — the natural 3D sibling of the familiar
-checkerboard.
+3D Checkers takes the familiar rules of English draughts and extends them
+upward through a configurable 3D lattice. Instead of playing on a single flat
+grid, pieces move across stacked horizontal levels — from a classic 1-level
+board all the way up to a full 8×8×8 cube of 256 playable cells. You can choose
+board widths from 4×4 to 12×12, anywhere from 1 to 8 vertical levels, and
+Standard, Light, or Skirmish starting armies depending on whether you want a
+quick tactical duel or a massive multi-level campaign.
 
-Pieces move the same way they always have, just with one more axis to move
-along. In 2D, a checker slides diagonally — one step that changes both its
-row and column. In 3D, a piece still takes a single diagonal step, but now
-there are three _pairs_ of axes it can move across (left-right & forward-back,
-forward-back & up-down, left-right & up-down), giving four directions for a
-man and twelve for a king instead of two and four. Jumping, multi-jumps,
-forced captures, and kinging on the far face all work exactly like standard
-English draughts — the rules haven't changed, only the geometry they live in.
+You play by clicking a piece and choosing one of its highlighted destinations,
+just as you would on a flat board. Men advance diagonally across any
+forward-sloping plane, kings roam freely in up to twelve 3D directions, and
+multi-jump capture chains can snake up, down, and sideways through the interior
+of the lattice in a single turn. Win by capturing all of your opponent's pieces
+or leaving them with no legal move, with move history playback letting you
+click any earlier move to inspect past positions.
 
-The starting armies are much bigger too: with three rows of pieces filling
-each side's end of the cube, each player begins with 96 pieces (smaller
-"Light" and "Skirmish" setups are available for shorter games). The result
-is recognizably checkers, but with dramatically more space to maneuver in,
-far more possible moves at any given turn, and capture chains that can
-snake up, down, and sideways through the interior of the cube.
+## The idea in brief
 
-## Seeing inside a cube
+On a flat checkerboard, a square is playable when its row and column add up to
+an odd number. In 3D Checkers, a cell is playable when the sum of all three
+coordinates (left/right, forward/back, and up/down) is odd. That simple parity
+rule preserves the exact alternating geometry of checkers in three dimensions
+while multiplying the branching factor and tactical possibilities at every
+turn.
 
-The obvious problem with a solid cube of game pieces is that most of it is
-hidden inside the shape. This project's main design challenge — and its most
-interesting feature — is making that interior legible:
+Because a solid cube of pieces is hard to read on a flat screen, the game pairs
+those rules with interactive visualization tools. **Exploded** view separates
+the lattice into a readable stack of boards with an adjustable level gap,
+**Slice** mode isolates a single horizontal plane and dims the rest, and
+**X-ray** view automatically fades out irrelevant cells and pieces whenever you
+select a piece so its legal moves and capture arcs stand out clearly.
 
-- **Exploded view** (the default) gently separates the cube into its eight
-  horizontal levels, turning it into a stack of ordinary-looking checkerboards
-  that you can still see the connections between.
-- **Slice / focus view** lets you isolate a single level and dim everything
-  else, if you want to concentrate on one plane at a time.
-- **X-ray view** highlights, when you select a piece, exactly which cells and
-  other pieces are relevant to its possible moves — fading the irrelevant
-  parts of the cube almost out of sight.
-- A full free-orbiting camera, capture paths drawn as glowing arcs through
-  the lattice, and animated multi-level jumps all help keep the state of a
-  256-cell 3D board readable at a glance, something that would otherwise be
-  close to impossible.
+## Why it's interesting
 
-You play by clicking pieces and destinations, exactly as you would on a flat
-board; the software takes care of showing you what's legal, including
-mid-chain jumps that carry a piece through several levels in one turn.
-
-## Make it look the way you like
-
-The **Style…** button (or `T` to cycle) opens an appearance panel with a
-library of preset themes — Midnight, Classic Wood, Glass & Neon, Frosted
-Glass, Marble, Ivory & Ebony, Emerald Felt and a High Contrast mode — and
-every setting behind them is individually adjustable: background and cell
-colours, lattice transparency, piece colours and finish (matte to metallic),
-king glow, highlight colours, and the full lighting rig (ambient sky/ground,
-key and fill lights, exposure, shadows, depth fog). Changes apply live and
-are remembered between sessions; "Reset to theme" returns to the preset.
-
-## Playing against another person or the computer
-
-Two people can play on the same screen and take turns, optionally with the
-camera swinging around 180° each turn so each player is looking from their
-own side of the cube. Alternatively, you can play against a computer
-opponent with a choice of difficulty, from a "just plays something
-reasonable" Easy mode up to a Hard mode that thinks several moves ahead
-before it responds.
-
-## Why this is interesting
-
-Checkers is a game most people already understand, which makes it a good
-vehicle for something more unusual: what does a familiar game feel like once
-you give it a genuine extra dimension, instead of just a fancier board? The
-branching factor and tactical complexity increase enormously (roughly ten
-times as many possible moves at any point compared to 2D checkers), while
-the underlying rules stay simple enough to hold in your head. It's a small,
-self-contained example of how spatial reasoning changes once you move from
-a plane to a volume — the same reason 3D tic-tac-toe or 3D chess variants
-have long fascinated people, but built on a game that's easier to actually
-play well.
-
-It's also a nice showcase of visualization technique: cubes of data (voxel
-grids, 3D scans, volumetric simulations) are hard to look at directly, and
-the exploded/slice/X-ray view techniques used here for a game board are the
-same broad family of tricks used to make any kind of 3D data set
-comprehensible on a flat screen.
+- **Simple rules, huge spatial depth.** You already know how to play, yet
+  adding a vertical axis gives men four diagonal directions and kings twelve.
+  Capture chains that dive down a level and climb back up create surprises that
+  never happen on a flat board.
+- **Built-in 3D legibility tools.** Free-orbiting camera controls, five quick
+  camera presets (Red, Black, Top, Iso, Side), an explode slider, a level gap
+  control, and glowing capture paths keep even a dense multi-level board easy
+  to read at a glance.
+- **Flexible match formats.** Challenge a background AI opponent at Easy,
+  Medium, or Hard difficulty, play Head-to-head on the same screen with
+  optional automatic 180° camera flips between turns, or watch a 0-player CPU
+  vs CPU autoplay match with pause and single-step controls.
+- **Customizable look and feel.** Switch between built-in dark and light themes
+  from the swatch picker or open the Appearance studio to fine-tune piece
+  finishes, lattice transparency, king glow, highlight colours, depth fog, and
+  lighting live.
 
 ## Who might enjoy this
 
-- Checkers players curious what their game looks like with room to maneuver
-  in three dimensions instead of two.
-- Puzzle and strategy game fans who enjoy abstract games with unusual
-  boards or higher-dimensional twists.
-- Anyone interested in how to visually present complex 3D/volumetric
-  information in an interface, as a compact, playful example.
-- People who just want to try something that looks and feels different from
-  a typical browser board game, with a cube of glowing checker pieces to
-  spin around and inspect.
+- Checkers and draughts players curious to see how a timeless classic
+  transforms when given a genuine third dimension.
+- Strategy and abstract-board-game fans who enjoy spatial reasoning, tactical
+  combos, and optional rule variants such as sideways-stepping men or relaxed
+  forced-capture rules.
+- Anyone who likes interactive 3D visualizations and wants a tactile,
+  browser-native board to spin around, slice open, and explore.
 
-No installation is required beyond a modern web browser — the game runs
-entirely client-side.
+## Playing a game
+
+Click pieces and highlighted cells to move, drag anywhere on the canvas to
+orbit the camera, and scroll to zoom. Keyboard shortcuts keep navigation fast:
+press `E` to toggle exploded view, `X` for X-ray mode, `[` and `]` to step
+through levels, `F` to flip the camera, `1`–`5` for camera presets, `U` to undo,
+`P` and `.` to pause or step during autoplay, `T` to cycle themes, and `Esc` to
+open the New Game menu.
+
+Open **Menu** at any time to configure the game mode, your side, AI difficulty,
+board size, level count, starting setup, quiet-move draw limit, and rule
+variants. Your chosen configuration is reflected directly in the page URL, so
+any custom setup can be bookmarked or shared with a single link. No
+installation is required — everything runs directly in your browser.

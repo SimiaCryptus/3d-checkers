@@ -9,5 +9,5 @@
     "section": "games",
     "icon": "3D",
     "launchLabel": "Open 3D Checkers",
-    "pitch": "A 3D implementation of the classic game of Checkers."
+    "pitch": "Play classic checkers across a multi-level 3D lattice with exploded, slice, and X-ray views, multi-axis capture chains, and a Web Worker AI opponent."
 }
