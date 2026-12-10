@@ -31,14 +31,29 @@ export function initSidePanel({
   onMenu,
   onToggleAuto,
   onStep,
+  onAcceptDraw,
+  onDeclineDraw,
+  onRematch,
+  onCopyInvite,
 }) {
   const cards = [document.getElementById('card-red'), document.getElementById('card-black')];
   const list = document.getElementById('move-list');
   const turnEl = document.getElementById('turn-indicator');
   const liveBtn = document.getElementById('btn-live');
+  const undoBtn = document.getElementById('btn-undo');
   const autoBtn = ensureButton('btn-auto', '⏸ Pause');
   const stepBtn = ensureButton('btn-step', '⏭ Step');
   let previewIndex = -1;
+  let mpState = null;
+
+  // Create compact inline multiplayer banner inside #side-panel
+  const panelEl = document.getElementById('side-panel');
+  const mpBanner = document.createElement('div');
+  mpBanner.id = 'mp-banner';
+  mpBanner.className = 'mp-banner hidden';
+  if (panelEl && turnEl) {
+    turnEl.insertAdjacentElement('afterend', mpBanner);
+  }
 
   for (const card of cards) {
     const input = card.querySelector('input.name');
@@ -55,15 +70,23 @@ export function initSidePanel({
       card.querySelector('.kings').textContent = `kings ${sides[side].kings}`;
       card.querySelector('.captured').textContent = `captured ${sides[side].captured}`;
     });
+    const isMp = game.config?.mode === 'mp';
     cards[RED].querySelector('input.name').value = store.get('redName') || 'Red';
     cards[BLACK].querySelector('input.name').value = store.get('blackName') || 'Black';
+    cards[RED].querySelector('input.name').readOnly = isMp;
+    cards[BLACK].querySelector('input.name').readOnly = isMp;
     const name = game.state.turn === RED ? store.get('redName') : store.get('blackName');
     const auto = game.config?.mode === 'auto';
     const suffix = auto && !game.autoPlay ? ' · paused' : '';
+    const yourTurnTag =
+      isMp && game.status === 'playing' && game.localSide === game.state.turn ? ' (Your turn)' : '';
     turnEl.textContent =
       game.status === 'playing'
-        ? `${name} to move · move ${Math.floor(game.history.length / 2) + 1}${suffix}`
+        ? `${name} to move${yourTurnTag} · move ${Math.floor(game.history.length / 2) + 1}${suffix}`
         : 'Game over';
+    if (undoBtn) {
+      undoBtn.classList.toggle('hidden', isMp);
+    }
     if (autoBtn) {
       autoBtn.classList.toggle('hidden', !auto);
       autoBtn.textContent = game.autoPlay ? '⏸ Pause' : '▶ Play';
@@ -76,7 +99,68 @@ export function initSidePanel({
     // Resigning / agreeing a draw is meaningless with no human at the board.
     for (const id of ['btn-resign', 'btn-draw'])
       document.getElementById(id)?.classList.toggle('hidden', auto);
+    renderMpBanner();
     renderMoves();
+  }
+
+  function renderMpBanner() {
+    if (!mpBanner) return;
+    if (!mpState || game.config?.mode !== 'mp') {
+      mpBanner.classList.add('hidden');
+      mpBanner.innerHTML = '';
+      return;
+    }
+
+    if (mpState.waitingForOpponent) {
+      mpBanner.classList.remove('hidden');
+      const qrSvg =
+        mpState.shareUrl && window.CognotikMultiplayer?.renderQrSvg
+          ? window.CognotikMultiplayer.renderQrSvg(mpState.shareUrl, 136)
+          : '';
+      mpBanner.innerHTML = `
+        <div class="mp-msg">Waiting for opponent to join…</div>
+        ${qrSvg ? `<div class="mp-qr">${qrSvg}</div>` : ''}
+        <div class="mp-actions"><button type="button" id="mp-copy-btn">Copy Invite Link</button></div>
+      `;
+      mpBanner.querySelector('#mp-copy-btn')?.addEventListener('click', () => onCopyInvite?.());
+      return;
+    }
+
+    if (mpState.pendingDrawPly != null && game.status === 'playing') {
+      mpBanner.classList.remove('hidden');
+      mpBanner.innerHTML = `
+        <div class="mp-msg">Opponent offered a draw</div>
+        <div class="mp-actions">
+          <button type="button" id="mp-draw-accept">Accept</button>
+          <button type="button" id="mp-draw-decline">Decline</button>
+        </div>
+      `;
+      mpBanner.querySelector('#mp-draw-accept')?.addEventListener('click', () => onAcceptDraw?.());
+      mpBanner.querySelector('#mp-draw-decline')?.addEventListener('click', () => onDeclineDraw?.());
+      return;
+    }
+
+    if (game.status !== 'playing') {
+      mpBanner.classList.remove('hidden');
+      const voted = mpState.rematchVotedByMe;
+      mpBanner.innerHTML = `
+        <div class="mp-msg">${voted ? 'Waiting for opponent rematch…' : 'Play another round?'}</div>
+        <div class="mp-actions">
+          <button type="button" id="mp-rematch-btn" ${voted ? 'disabled' : ''}>${voted ? 'Rematch Requested' : 'Rematch (Swap Sides)'}</button>
+        </div>
+      `;
+      mpBanner.querySelector('#mp-rematch-btn')?.addEventListener('click', () => onRematch?.());
+      return;
+    }
+
+    if (mpState.opponentOffline) {
+      mpBanner.classList.remove('hidden');
+      mpBanner.innerHTML = `<div class="mp-msg">${mpState.opponentName || 'Opponent'} reconnecting…</div>`;
+      return;
+    }
+
+    mpBanner.classList.add('hidden');
+    mpBanner.innerHTML = '';
   }
 
   function renderMoves() {
@@ -147,5 +231,11 @@ export function initSidePanel({
     if (el) el.textContent = `depth ${depth} · ${(nodes / 1000).toFixed(0)}k nodes`;
   });
   bus.on('aiDone', () => cards.forEach((c) => c.classList.remove('thinking')));
-  return { update };
+  return {
+    update,
+    setMultiplayerState: (next) => {
+      mpState = next;
+      update();
+    },
+  };
 }

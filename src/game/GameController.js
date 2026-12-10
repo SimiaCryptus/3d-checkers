@@ -2,7 +2,7 @@ import { createState, applyMove, RED, opponent, colorOf } from '../engine/Board.
 import { getLegalMoves } from '../engine/moves.js';
 import { getGameResult, countPieces } from '../engine/status.js';
 import { createSetup, piecesPerSide } from '../engine/setups.js';
-import { toNotation } from '../engine/notation.js';
+import { toNotation, fromNotation } from '../engine/notation.js';
 import { configureBoard, LEVELS, N } from '../engine/geometry.js';
 
 const MIN_THINK_MS = 600;
@@ -18,6 +18,7 @@ export class GameController {
     this.config = null;
     this.status = 'idle';
     this.reason = '';
+    this.localSide = -1; // RED (0), BLACK (1), or -1 (spectator/waiting) in mp mode
     this.locked = false; // set while the renderer animates
     this.previewing = false;
     this.worker = null;
@@ -43,6 +44,7 @@ export class GameController {
     // Rebuild the board geometry first — everything below depends on it.
     const { size, levels } = configureBoard(config.size ?? N, config.levels ?? LEVELS);
     this.config = { ...config, size, levels };
+    this.localSide = config.mode === 'mp' ? (config.localSide ?? -1) : -1;
     this.state = createState(createSetup(config.setup));
     this.startCount = piecesPerSide(config.setup, size, levels);
     this.history = [];
@@ -59,14 +61,21 @@ export class GameController {
     return this.config?.mode === 'auto';
   }
 
+  get isMp() {
+    return this.config?.mode === 'mp';
+  }
+
   // In autoplay both sides are machine-driven, so no turn may ever match a human
   // side — 2 is deliberately out of the RED/BLACK range.
   cpuSide() {
     if (this.isAuto) return 2;
+    if (this.isMp) return -1;
     return this.config?.mode === 'cpu' ? opponent(this.config.humanSide) : -1;
   }
   isHumanTurn() {
-    return this.status === 'playing' && !this.isAuto && this.state.turn !== this.cpuSide();
+    if (this.status !== 'playing' || this.isAuto) return false;
+    if (this.isMp) return this.state.turn === this.localSide;
+    return this.state.turn !== this.cpuSide();
   }
 
   /** Difficulty for the side about to move (0-player games may differ per side). */
@@ -108,7 +117,7 @@ export class GameController {
       this.bus.emit('gameOver', { status: this.status, reason: this.reason });
       return;
     }
-    if (this.isHumanTurn()) return;
+    if (this.isHumanTurn() || this.isMp) return;
     if (this.isAuto && !this.autoPlay) return; // paused — wait for play/step
     this.requestCpuMove();
   }
@@ -173,7 +182,7 @@ export class GameController {
     this.select(idx);
   }
 
-  commitMove(move) {
+  commitMove(move, { remote = false, animate = true } = {}) {
     const prev = this.state;
     const piece = prev.board[move.from];
     this.state = applyMove(prev, move);
@@ -188,12 +197,22 @@ export class GameController {
       notation,
       player: prev.turn,
       moveNumber: this.history.length,
+      remote,
+      animate,
     });
     this.startTurn();
   }
 
+  applyRemoteMove(notation, { animate = true } = {}) {
+    if (this.status !== 'playing') return false;
+    const move = fromNotation(notation, this.state, this.rules);
+    if (!move) return false;
+    this.commitMove(move, { remote: true, animate });
+    return true;
+  }
+
   undo() {
-    if (!this.history.length || this.previewing) return;
+    if (this.isMp || !this.history.length || this.previewing) return;
     this.cancelThinking();
     // Taking a move back implies the operator wants to look around: stop autoplay.
     if (this.isAuto && this.autoPlay) {
@@ -212,10 +231,11 @@ export class GameController {
     this.startTurn();
   }
 
-  resign() {
+  resign(side = this.state?.turn) {
     if (this.status !== 'playing') return;
     this.cancelThinking();
-    this.status = this.state.turn === RED ? 'black_wins' : 'red_wins';
+    const forfeiting = side === RED || side === 1 ? side : this.state.turn;
+    this.status = forfeiting === RED ? 'black_wins' : 'red_wins';
     this.reason = 'resign';
     this.bus.emit('gameOver', { status: this.status, reason: this.reason });
   }

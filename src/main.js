@@ -30,6 +30,7 @@ import { DEFAULT_THEME, THEME_LIST, applyTheme } from './core/themes.js';
 import { createThemeSync } from './core/themeSync.js';
 import { invalidateSceneStyles } from './core/cssTheme.js';
 import { createUrlSettings, parsers } from './urlSettings.js';
+import { registerMultiplayer } from './multiplayer.js';
 
 const DEFAULTS = {
   classic: false,
@@ -424,17 +425,24 @@ bus.on('newGame', ({ state, config }) => {
       ? isClassic
         ? 'red'
         : 'iso' // nobody is sitting behind a side in a 0-player game
-      : config.mode === 'cpu' && config.humanSide === BLACK
-        ? 'black'
-        : 'red';
+      : config.mode === 'mp'
+        ? config.localSide === BLACK
+          ? 'black'
+          : 'red'
+        : config.mode === 'cpu' && config.humanSide === BLACK
+          ? 'black'
+          : 'red';
   scene.setClassicCamera(isClassic, facing);
 });
 
 bus.on('moveMade', (ev) => {
   clearCandidates();
   lastMove = ev.move;
-  highlights.setLastMove(ev.move, posOf);
-  anim.play(ev);
+  if (ev.animate === false) return;
+  if (!game.previewing) {
+    highlights.setLastMove(ev.move, posOf);
+    anim.play(ev);
+  }
 });
 
 bus.on('undone', ({ state }) => {
@@ -623,7 +631,8 @@ const menu = initMenu({
   },
 });
 
-initSidePanel({
+let mpCtrl = null;
+const sidePanel = initSidePanel({
   bus,
   game,
   store,
@@ -647,10 +656,17 @@ initSidePanel({
   onToggleAuto: () => game.toggleAutoplay(),
   onStep: () => game.stepMove(),
   onResign: async () => {
-    if (game.status === 'playing' && (await confirmDialog('Resign this game?'))) game.resign();
+    if (game.status !== 'playing') return;
+    if (!(await confirmDialog('Resign this game?'))) return;
+    if (mpCtrl?.isActive()) mpCtrl.resignOnline();
+    else game.resign();
   },
   onDraw: async () => {
     if (game.status !== 'playing') return;
+    if (mpCtrl?.isActive()) {
+      if (await confirmDialog('Offer a draw to your opponent?')) mpCtrl.offerDraw();
+      return;
+    }
     const q =
       game.config.mode === 'cpu'
         ? 'Agree a draw with the CPU?'
@@ -658,6 +674,23 @@ initSidePanel({
     if (await confirmDialog(q)) game.agreeDraw();
   },
   onMenu: () => menu.show(),
+  onAcceptDraw: () => mpCtrl?.respondDraw(true),
+  onDeclineDraw: () => mpCtrl?.respondDraw(false),
+  onRematch: () => mpCtrl?.voteRematch(),
+  onCopyInvite: () => mpCtrl?.copyInviteLink(),
+});
+
+mpCtrl = registerMultiplayer({
+  game,
+  bus,
+  store,
+  scene,
+  pieces,
+  highlights,
+  posOf,
+  menu,
+  toast,
+  onUiUpdate: (mpState) => sidePanel.setMultiplayerState(mpState),
 });
 
 addEventListener('keydown', (e) => {
@@ -686,7 +719,7 @@ addEventListener('keydown', (e) => {
 
   // Allow Ctrl/Cmd+Z for Undo, but never swallow other browser shortcuts (Ctrl+R, Alt+G, etc.).
   if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'z' || e.key === 'Z')) {
-    game.undo();
+    if (!game.isMp) game.undo();
     e.preventDefault();
     return;
   }
@@ -727,7 +760,7 @@ addEventListener('keydown', (e) => {
     case 'U':
     case 'z':
     case 'Z':
-      game.undo();
+      if (!game.isMp) game.undo();
       break;
     case 'p':
     case 'P':
@@ -802,11 +835,17 @@ window.__checkers3d = {
   controls,
   menu,
   helpModal,
+  mp: mpCtrl,
 };
 
 applyClassicUi(!!store.get('classic'));
-const shouldAutostart = bootParams.get('autostart') === '1' || bootParams.has('room');
-if (shouldAutostart) {
+const hasRoomParam = bootParams.has('room') && Boolean(window.CognotikMultiplayer);
+const shouldAutostart = bootParams.get('autostart') === '1';
+if (hasRoomParam) {
+  // Defer game.newGame() until CognotikMultiplayer receives sys:welcome -> applyRoomConfig
+  menu.canCancel = true;
+  menu.hide();
+} else if (shouldAutostart) {
   menu.canCancel = true;
   menu.hide();
   syncUrlFromStore();
