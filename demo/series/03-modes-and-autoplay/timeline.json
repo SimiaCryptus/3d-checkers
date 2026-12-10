@@ -3,8 +3,8 @@
   "slug": "03-modes-and-autoplay",
   "title": "Episode 3 — Board Scales, Variants & CPU Autoplay",
   "projectName": "3D Checkers",
-  "generatedAt": "2026-12-08T15:05:53.663Z",
-  "clockOriginEpochMs": 1796742284246,
+  "generatedAt": "2026-12-10T18:53:00.223Z",
+  "clockOriginEpochMs": 1796928708678,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 62400,
-    "rawVideoDurationMs": 61880
+    "durationMs": 63240,
+    "rawVideoDurationMs": 62720
   },
   "segments": {
     "introSplash": {
-      "startMs": 20,
-      "endMs": 2520,
-      "durationMs": 2500,
+      "startMs": 3,
+      "endMs": 2525,
+      "durationMs": 2522,
       "label": "Board Scales, Variants & Autoplay"
     },
     "gameplay": {
-      "startMs": 2520,
-      "endMs": 58059,
-      "durationMs": 55539,
+      "startMs": 2525,
+      "endMs": 59006,
+      "durationMs": 56481,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 58059,
-      "endMs": 61945,
-      "durationMs": 3886,
+      "startMs": 59006,
+      "endMs": 62902,
+      "durationMs": 3896,
       "label": "Explore 3D Checkers · 8×8×8 Volumetric Draughts"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Custom board dimensions, rule variants, and CPU vs CPU autoplay controls",
         "status": "passed",
         "startMs": 0,
-        "endMs": 61947,
-        "durationMs": 64169
+        "endMs": 62903,
+        "durationMs": 65074
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Board Scales, Variants & Autoplay",
-      "startMs": 20,
-      "endMs": 2520,
+      "startMs": 3,
+      "endMs": 2525,
       "box": {
-        "x": 164.3,
-        "y": 306.3,
-        "width": 1111.5,
-        "height": 405.6,
-        "normX": 0.1141,
-        "normY": 0.3063,
-        "normWidth": 0.7718,
-        "normHeight": 0.4056
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
       },
       "data": {
         "badge": "Episode 3",
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2500
+      "durationMs": 2522
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3262,
-      "endMs": 12942,
+      "startMs": 3412,
+      "endMs": 13092,
       "durationMs": 9680,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13403,
-      "endMs": 23883,
+      "startMs": 13551,
+      "endMs": 24031,
       "durationMs": 10480,
       "data": {
         "cueIndex": 2,
@@ -107,8 +107,8 @@
     {
       "kind": "click",
       "label": "CPU vs CPU (autoplay)",
-      "startMs": 14328,
-      "endMs": 14830,
+      "startMs": 14578,
+      "endMs": 15098,
       "point": {
         "x": 711.2,
         "y": 282.4,
@@ -131,16 +131,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13403
+        "glideStartMs": 13552
       },
       "id": 4,
-      "durationMs": 502
+      "durationMs": 520
     },
     {
       "kind": "select",
       "label": "select",
-      "startMs": 14830,
-      "endMs": 16034,
+      "startMs": 15098,
+      "endMs": 16391,
       "point": {
         "x": 880,
         "y": 324.8,
@@ -165,13 +165,13 @@
         "value": "easy"
       },
       "id": 5,
-      "durationMs": 1204
+      "durationMs": 1293
     },
     {
       "kind": "select",
       "label": "select",
-      "startMs": 16035,
-      "endMs": 17244,
+      "startMs": 16391,
+      "endMs": 17675,
       "point": {
         "x": 880,
         "y": 361.8,
@@ -196,13 +196,13 @@
         "value": "easy"
       },
       "id": 6,
-      "durationMs": 1209
+      "durationMs": 1284
     },
     {
       "kind": "select",
       "label": "select",
-      "startMs": 17244,
-      "endMs": 18439,
+      "startMs": 17675,
+      "endMs": 18970,
       "point": {
         "x": 816.5,
         "y": 398.8,
@@ -227,13 +227,13 @@
         "value": "skirmish"
       },
       "id": 7,
-      "durationMs": 1195
+      "durationMs": 1295
     },
     {
       "kind": "select",
       "label": "select",
-      "startMs": 18439,
-      "endMs": 19616,
+      "startMs": 18970,
+      "endMs": 20260,
       "point": {
         "x": 885,
         "y": 435.8,
@@ -258,13 +258,13 @@
         "value": "6"
       },
       "id": 8,
-      "durationMs": 1177
+      "durationMs": 1290
     },
     {
       "kind": "select",
       "label": "select",
-      "startMs": 19616,
-      "endMs": 20805,
+      "startMs": 20260,
+      "endMs": 21555,
       "point": {
         "x": 863.5,
         "y": 472.8,
@@ -289,13 +289,13 @@
         "value": "3"
       },
       "id": 9,
-      "durationMs": 1189
+      "durationMs": 1295
     },
     {
       "kind": "click",
       "label": "Men may step sideways (variant)",
-      "startMs": 21763,
-      "endMs": 22214,
+      "startMs": 22568,
+      "endMs": 23042,
       "point": {
         "x": 648.7,
         "y": 597.6,
@@ -318,16 +318,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 20805
+        "glideStartMs": 21555
       },
       "id": 10,
-      "durationMs": 451
+      "durationMs": 474
     },
     {
       "kind": "screenshot",
       "label": "autoplay-config",
-      "startMs": 22224,
-      "endMs": 22434,
+      "startMs": 23052,
+      "endMs": 23302,
       "data": {
         "slug": "autoplay-config",
         "narrative": "New Game dialog configured for CPU vs CPU autoplay on a 6×6×3 board with the sideways-step variant.",
@@ -335,13 +335,13 @@
         "index": 1
       },
       "id": 11,
-      "durationMs": 210
+      "durationMs": 250
     },
     {
       "kind": "click",
       "label": "Start",
-      "startMs": 23460,
-      "endMs": 24088,
+      "startMs": 24424,
+      "endMs": 25078,
       "point": {
         "x": 896.3,
         "y": 762.5,
@@ -365,16 +365,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 22434
+        "glideStartMs": 23302
       },
       "id": 12,
-      "durationMs": 628
+      "durationMs": 654
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 24346,
-      "endMs": 32266,
+      "startMs": 25091,
+      "endMs": 33011,
       "durationMs": 7920,
       "data": {
         "cueIndex": 3,
@@ -387,8 +387,8 @@
     {
       "kind": "screenshot",
       "label": "autoplay-live",
-      "startMs": 32731,
-      "endMs": 32939,
+      "startMs": 33528,
+      "endMs": 33864,
       "data": {
         "slug": "autoplay-live",
         "narrative": "CPU vs CPU autoplay running live with animated 3D moves and move notation.",
@@ -396,13 +396,13 @@
         "index": 2
       },
       "id": 14,
-      "durationMs": 208
+      "durationMs": 336
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 32940,
-      "endMs": 40380,
+      "startMs": 33864,
+      "endMs": 41304,
       "durationMs": 7440,
       "data": {
         "cueIndex": 4,
@@ -415,21 +415,21 @@
     {
       "kind": "click",
       "label": "btn-auto",
-      "startMs": 33989,
-      "endMs": 34600,
+      "startMs": 35060,
+      "endMs": 35668,
       "point": {
         "x": 61.1,
-        "y": 327,
+        "y": 296.6,
         "normX": 0.0424,
-        "normY": 0.327
+        "normY": 0.2966
       },
       "box": {
         "x": 25,
-        "y": 310.2,
+        "y": 279.8,
         "width": 72.2,
         "height": 33.6,
         "normX": 0.0174,
-        "normY": 0.3102,
+        "normY": 0.2798,
         "normWidth": 0.0502,
         "normHeight": 0.0336
       },
@@ -440,16 +440,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32940
+        "glideStartMs": 33864
       },
       "id": 16,
-      "durationMs": 611
+      "durationMs": 608
     },
     {
       "kind": "screenshot",
       "label": "autoplay-paused",
-      "startMs": 34618,
-      "endMs": 34827,
+      "startMs": 35692,
+      "endMs": 36001,
       "data": {
         "slug": "autoplay-paused",
         "narrative": "Pausing autoplay reveals the Step button for single-ply inspection.",
@@ -457,26 +457,26 @@
         "index": 3
       },
       "id": 17,
-      "durationMs": 209
+      "durationMs": 309
     },
     {
       "kind": "click",
       "label": "btn-step",
-      "startMs": 35870,
-      "endMs": 36584,
+      "startMs": 37231,
+      "endMs": 38036,
       "point": {
         "x": 128.2,
-        "y": 332.9,
+        "y": 302.5,
         "normX": 0.0891,
-        "normY": 0.3329
+        "normY": 0.3025
       },
       "box": {
         "x": 94.5,
-        "y": 316.1,
+        "y": 285.7,
         "width": 67.5,
         "height": 33.6,
         "normX": 0.0656,
-        "normY": 0.3161,
+        "normY": 0.2857,
         "normWidth": 0.0469,
         "normHeight": 0.0336
       },
@@ -487,16 +487,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 34834
+        "glideStartMs": 36009
       },
       "id": 18,
-      "durationMs": 714
+      "durationMs": 805
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 40838,
-      "endMs": 47478,
+      "startMs": 41764,
+      "endMs": 48404,
       "durationMs": 6640,
       "data": {
         "cueIndex": 5,
@@ -508,54 +508,54 @@
     },
     {
       "kind": "click",
-      "label": "a12-b22",
-      "startMs": 45176,
-      "endMs": 45908,
+      "label": "d13-e23",
+      "startMs": 46293,
+      "endMs": 47026,
       "point": {
         "x": 110,
-        "y": 219.8,
+        "y": 189.4,
         "normX": 0.0764,
-        "normY": 0.2198
+        "normY": 0.1894
       },
       "box": {
         "x": 55,
-        "y": 210.2,
+        "y": 179.8,
         "width": 110,
         "height": 19.2,
         "normX": 0.0382,
-        "normY": 0.2102,
+        "normY": 0.1798,
         "normWidth": 0.0764,
         "normHeight": 0.0192
       },
       "target": {
         "tag": "span",
-        "text": "a12-b22"
+        "text": "d13-e23"
       },
       "data": {
         "button": "left",
-        "glideStartMs": 44144
+        "glideStartMs": 45143
       },
       "id": 20,
-      "durationMs": 732
+      "durationMs": 733
     },
     {
       "kind": "click",
       "label": "btn-live",
-      "startMs": 46966,
-      "endMs": 47553,
+      "startMs": 48142,
+      "endMs": 48726,
       "point": {
         "x": 157,
-        "y": 332.9,
+        "y": 302.5,
         "normX": 0.109,
-        "normY": 0.3329
+        "normY": 0.3025
       },
       "box": {
         "x": 25,
-        "y": 316.1,
+        "y": 285.7,
         "width": 264,
         "height": 33.6,
         "normX": 0.0174,
-        "normY": 0.3161,
+        "normY": 0.2857,
         "normWidth": 0.1833,
         "normHeight": 0.0336
       },
@@ -566,16 +566,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 45908
+        "glideStartMs": 47026
       },
       "id": 21,
-      "durationMs": 587
+      "durationMs": 584
     },
     {
       "kind": "screenshot",
       "label": "autoplay-stepped",
-      "startMs": 47946,
-      "endMs": 48232,
+      "startMs": 48879,
+      "endMs": 49174,
       "data": {
         "slug": "autoplay-stepped",
         "narrative": "Board after single-stepping the AI and returning to the live position.",
@@ -583,13 +583,13 @@
         "index": 4
       },
       "id": 22,
-      "durationMs": 286
+      "durationMs": 295
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 48232,
-      "endMs": 57592,
+      "startMs": 49174,
+      "endMs": 58534,
       "durationMs": 9360,
       "data": {
         "cueIndex": 6,
@@ -602,8 +602,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore 3D Checkers · 8×8×8 Volumetric Draughts",
-      "startMs": 58059,
-      "endMs": 61945,
+      "startMs": 59006,
+      "endMs": 62902,
       "box": {
         "x": 168.4,
         "y": 206.6,
@@ -631,7 +631,7 @@
         }
       },
       "id": 24,
-      "durationMs": 3886
+      "durationMs": 3896
     }
   ]
 }

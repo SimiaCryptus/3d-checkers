@@ -16,7 +16,15 @@ import { initMenu } from './ui/Menu.js';
 import { initSidePanel } from './ui/SidePanel.js';
 import { initViewControls } from './ui/ViewControls.js';
 import { toast } from './ui/Toast.js';
-import { showGameOver, confirmDialog } from './ui/Modals.js';
+import {
+  showGameOver,
+  confirmDialog,
+  isGameOverOpen,
+  closeGameOver,
+  isConfirmOpen,
+  cancelConfirm,
+  initHelpModal,
+} from './ui/Modals.js';
 import { initStylePanel } from './ui/StylePanel.js';
 import { DEFAULT_THEME, THEME_LIST, applyTheme } from './core/themes.js';
 import { createThemeSync } from './core/themeSync.js';
@@ -24,6 +32,8 @@ import { invalidateSceneStyles } from './core/cssTheme.js';
 import { createUrlSettings, parsers } from './urlSettings.js';
 
 const DEFAULTS = {
+  classic: false,
+  saved3dLevels: 2,
   mode: 'cpu',
   humanSide: 0,
   difficulty: 'medium',
@@ -48,10 +58,61 @@ const DEFAULTS = {
   style: {},
 };
 
+const STATS_KEY = 'cognotik:3d-checkers:stats';
+function readStats() {
+  try {
+    return JSON.parse(localStorage.getItem(STATS_KEY) || '{}') || {};
+  } catch {
+    return {};
+  }
+}
+function saveStats(stats) {
+  try {
+    localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+  } catch {
+    /* ignore */
+  }
+}
+function statsBucketKey(classic, difficulty) {
+  return `${classic ? 'classic' : 'signature'}:${difficulty || 'medium'}`;
+}
+function recordCpuResult({ classic, difficulty, outcome, moves }) {
+  const stats = readStats();
+  const key = statsBucketKey(classic, difficulty);
+  const cur = stats[key] || { wins: 0, losses: 0, draws: 0, bestMoves: null };
+  if (outcome === 'win') {
+    cur.wins += 1;
+    if (moves > 0 && (cur.bestMoves === null || moves < cur.bestMoves)) {
+      cur.bestMoves = moves;
+    }
+  } else if (outcome === 'loss') {
+    cur.losses += 1;
+  } else {
+    cur.draws += 1;
+  }
+  stats[key] = cur;
+  saveStats(stats);
+  return cur;
+}
+function formatRecord({ classic, mode, difficulty }) {
+  if (mode !== 'cpu') return '';
+  const stats = readStats();
+  const cur = stats[statsBucketKey(classic, difficulty)];
+  if (!cur) return '';
+  const label = `${classic ? 'Classic 2D' : 'Signature 3D'} (${difficulty || 'medium'})`;
+  const best = cur.bestMoves ? ` · Best win: ${cur.bestMoves} moves` : '';
+  return `${label}: ${cur.wins}W · ${cur.losses}L · ${cur.draws}D${best}`;
+}
+
 const VALID_SIZES = [4, 6, 8, 10, 12];
 const VALID_DIFFS = ['easy', 'medium', 'hard'];
 const urlSettings = createUrlSettings({
   schema: {
+    classic: {
+      default: DEFAULTS.classic,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
+    },
     mode: { default: DEFAULTS.mode, parse: parsers.enumOf(['cpu', 'h2h', 'auto'], DEFAULTS.mode) },
     humanSide: {
       key: 'side',
@@ -125,16 +186,29 @@ const urlSettings = createUrlSettings({
 
 const bus = new EventBus();
 const store = new Store('checkers3d.settings', DEFAULTS);
+const bootParams = new URLSearchParams(window.location.search);
 if (urlSettings.hasAny()) {
   const fromUrl = urlSettings.read();
   for (const [k, v] of Object.entries(fromUrl)) {
     store.set(k, v);
   }
 }
+if (bootParams.get('mode') === 'classic') {
+  store.set('classic', true);
+}
+if (store.get('classic')) {
+  store.set('size', 8);
+  store.set('levels', 1);
+  store.set('forcedCapture', true);
+  store.set('menSideways', false);
+  store.set('xrayAuto', false);
+}
 
 function syncUrlFromStore() {
+  const classic = !!store.get('classic');
   const mode = store.get('mode') ?? DEFAULTS.mode;
   urlSettings.write({
+    classic,
     mode,
     humanSide:
       mode === 'cpu' ? +(store.get('humanSide') ?? DEFAULTS.humanSide) : DEFAULTS.humanSide,
@@ -149,18 +223,21 @@ function syncUrlFromStore() {
         ? (store.get('blackDifficulty') ?? DEFAULTS.blackDifficulty)
         : DEFAULTS.blackDifficulty,
     setup: store.get('setup') ?? DEFAULTS.setup,
-    size: +store.get('size') || DEFAULTS.size,
-    levels: +store.get('levels') || DEFAULTS.levels,
-    forcedCapture: store.get('forcedCapture') !== false,
-    menSideways: !!store.get('menSideways'),
+    size: classic ? DEFAULTS.size : +store.get('size') || DEFAULTS.size,
+    levels: classic ? DEFAULTS.levels : +store.get('levels') || DEFAULTS.levels,
+    forcedCapture: classic ? DEFAULTS.forcedCapture : store.get('forcedCapture') !== false,
+    menSideways: classic ? DEFAULTS.menSideways : !!store.get('menSideways'),
     drawMoves: +store.get('drawMoves') || DEFAULTS.drawMoves,
     flipBoard: !!store.get('flipBoard'),
-    xrayAuto: !!store.get('xrayAuto'),
-    explode: +(store.get('explode') ?? DEFAULTS.explode),
+    xrayAuto: classic ? DEFAULTS.xrayAuto : !!store.get('xrayAuto'),
+    explode: classic ? DEFAULTS.explode : +(store.get('explode') ?? DEFAULTS.explode),
   });
 }
 setLevelGap(store.get('levelGap') ?? DEFAULT_LEVEL_GAP);
-configureBoard(+store.get('size') || 8, +store.get('levels') || 2);
+configureBoard(
+  store.get('classic') ? 8 : +store.get('size') || 8,
+  store.get('classic') ? 1 : +store.get('levels') || 2
+);
 const game = new GameController(bus, store);
 
 const canvas = document.getElementById('scene');
@@ -222,10 +299,27 @@ function applyStyle(style) {
   controls?.sync();
 }
 
+function prefersReducedMotion() {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
+function isClassicActive() {
+  return Boolean(game.config?.classic ?? store.get('classic'));
+}
+
+function applyClassicUi(isClassic) {
+  document.body.classList.toggle('classic-mode', !!isClassic);
+  document.getElementById('classic-badge')?.classList.toggle('hidden', !isClassic);
+}
+
 function setExplode(target, animate = true) {
   store.set('explode', target);
   syncUrlFromStore();
-  if (!animate) {
+  if (!animate || prefersReducedMotion()) {
     view.explode = target;
     onViewChanged();
     return;
@@ -305,9 +399,19 @@ bus.on('chainContinued', ({ candidates, chain }) => {
 bus.on('selectionCleared', clearCandidates);
 
 bus.on('newGame', ({ state, config }) => {
+  const isClassic = Boolean(config.classic);
+  applyClassicUi(isClassic);
   clearCandidates();
   lastMove = null;
   highlights.clearAll();
+  if (isClassic) {
+    view.explode = 0;
+    view.focusLevel = -1;
+    view.xrayOn = false;
+  } else {
+    view.explode = +(store.get('explode') ?? DEFAULTS.explode);
+    view.xrayOn = !!store.get('xrayAuto');
+  }
   if (view.focusLevel >= LEVELS) view.focusLevel = -1;
   view.dirty = true;
   controls.sync();
@@ -317,11 +421,13 @@ bus.on('newGame', ({ state, config }) => {
   scene.setBoardScale(Math.max(N, 5) / 8);
   const facing =
     config.mode === 'auto'
-      ? 'iso' // nobody is sitting behind a side in a 0-player game
+      ? isClassic
+        ? 'red'
+        : 'iso' // nobody is sitting behind a side in a 0-player game
       : config.mode === 'cpu' && config.humanSide === BLACK
         ? 'black'
         : 'red';
-  scene.setPreset(facing);
+  scene.setClassicCamera(isClassic, facing);
 });
 
 bus.on('moveMade', (ev) => {
@@ -345,7 +451,11 @@ let lastFlipTurn = -1;
 bus.on('turnChanged', ({ state, legal, status }) => {
   if (status !== 'playing') return;
   if (game.config.mode === 'h2h' && store.get('flipBoard') && lastFlipTurn !== state.turn) {
-    anim.then(() => scene.setPreset(state.turn === RED ? 'red' : 'black'));
+    const targetSide = state.turn === RED ? 'red' : 'black';
+    anim.then(() => {
+      if (game.config.classic) scene.setClassicCamera(true, targetSide);
+      else scene.setPreset(targetSide);
+    });
   }
   lastFlipTurn = state.turn;
   if (game.isHumanTurn() && legal.length && legal[0].captured.length)
@@ -362,6 +472,24 @@ const STATUS_TEXT = {
   repetition: 'Threefold repetition.',
 };
 bus.on('gameOver', ({ status, reason }) => {
+  let recordText = '';
+  if (game.config?.mode === 'cpu') {
+    const humanWon =
+      (status === 'red_wins' && game.config.humanSide === RED) ||
+      (status === 'black_wins' && game.config.humanSide === BLACK);
+    const outcome = status === 'draw' ? 'draw' : humanWon ? 'win' : 'loss';
+    recordCpuResult({
+      classic: !!game.config.classic,
+      difficulty: game.config.difficulty,
+      outcome,
+      moves: Math.ceil(game.history.length / 2),
+    });
+    recordText = formatRecord({
+      classic: !!game.config.classic,
+      mode: 'cpu',
+      difficulty: game.config.difficulty,
+    });
+  }
   anim.then(() => {
     const names = {
       red_wins: `${store.get('redName')} wins!`,
@@ -369,7 +497,7 @@ bus.on('gameOver', ({ status, reason }) => {
       draw: 'Draw',
     };
     showGameOver(
-      { title: names[status], text: STATUS_TEXT[reason] ?? '' },
+      { title: names[status], text: STATUS_TEXT[reason] ?? '', record: recordText },
       { onNew: () => menu.show(), onClose: () => {} }
     );
   });
@@ -451,9 +579,40 @@ if (typeof BroadcastChannel !== 'undefined') {
    };
 }
 
+const helpModal = initHelpModal();
+document.getElementById('btn-help')?.addEventListener('click', () => helpModal.toggle());
+
+function startConfigFromStore() {
+  const classic = !!store.get('classic');
+  return {
+    classic,
+    mode: store.get('mode') ?? DEFAULTS.mode,
+    humanSide: +(store.get('humanSide') ?? DEFAULTS.humanSide),
+    difficulty: store.get('difficulty') ?? DEFAULTS.difficulty,
+    redDifficulty: store.get('redDifficulty') ?? DEFAULTS.redDifficulty,
+    blackDifficulty: store.get('blackDifficulty') ?? DEFAULTS.blackDifficulty,
+    setup: store.get('setup') ?? DEFAULTS.setup,
+    size: classic ? 8 : +store.get('size') || DEFAULTS.size,
+    levels: classic ? 1 : +store.get('levels') || DEFAULTS.levels,
+    redName: store.get('redName') || DEFAULTS.redName,
+    blackName: store.get('blackName') || DEFAULTS.blackName,
+    theme: themeSync.getTheme(),
+  };
+}
+
 const menu = initMenu({
   store,
   getTheme: () => themeSync.getTheme(),
+  getRecord: formatRecord,
+  onHelp: () => helpModal.show(),
+  onReset: () => {
+    for (const [k, v] of Object.entries(DEFAULTS)) {
+      if (k === 'style') continue;
+      store.set(k, v);
+    }
+    syncUrlFromStore();
+    toast('Settings reset to defaults');
+  },
   onStart: (config) => {
     menu.canCancel = true;
     syncUrlFromStore();
@@ -502,24 +661,72 @@ initSidePanel({
 });
 
 addEventListener('keydown', (e) => {
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  const target = e.target;
+  const inEditable =
+    target instanceof HTMLElement &&
+    (target.tagName === 'INPUT' ||
+      target.tagName === 'SELECT' ||
+      target.tagName === 'TEXTAREA' ||
+      target.isContentEditable);
+
+  if (e.key === 'Escape') {
+    if (inEditable && target instanceof HTMLElement) target.blur();
+    if (helpModal.isOpen()) helpModal.hide();
+    else if (isConfirmOpen()) cancelConfirm();
+    else if (isGameOverOpen()) closeGameOver();
+    else if (stylePanel.isOpen()) stylePanel.hide();
+    else if (game.selection) game.clearSelection();
+    else if (menu.isOpen() && menu.canCancel) menu.hide();
+    else menu.show();
+    e.preventDefault();
+    return;
+  }
+
+  if (inEditable) return;
+
+  // Allow Ctrl/Cmd+Z for Undo, but never swallow other browser shortcuts (Ctrl+R, Alt+G, etc.).
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'z' || e.key === 'Z')) {
+    game.undo();
+    e.preventDefault();
+    return;
+  }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+  if (e.key === '?' || e.key === 'F1') {
+    helpModal.toggle();
+    e.preventDefault();
+    return;
+  }
+
+  // While a modal is open, don't trigger background gameplay shortcuts.
+  if (helpModal.isOpen() || isConfirmOpen() || isGameOverOpen() || stylePanel.isOpen() || menu.isOpen()) {
+    return;
+  }
+
+  const classic = isClassicActive();
   switch (e.key) {
     case 'e':
     case 'E':
+      if (classic) return;
       setExplode(view.explode > 0.5 ? 0 : 1);
       break;
     case 'x':
     case 'X':
+      if (classic) return;
       setXray(!view.xrayOn);
       break;
     case '[':
+      if (classic) return;
       setFocusLevel(view.focusLevel < 0 ? LEVELS - 1 : view.focusLevel - 1);
       break;
     case ']':
+      if (classic) return;
       setFocusLevel(view.focusLevel >= LEVELS - 1 ? -1 : view.focusLevel + 1);
       break;
     case 'u':
     case 'U':
+    case 'z':
+    case 'Z':
       game.undo();
       break;
     case 'p':
@@ -537,25 +744,24 @@ addEventListener('keydown', (e) => {
     case 'T':
       stylePanel.cycle();
       break;
-    case 'Escape':
-      if (stylePanel.isOpen()) stylePanel.hide();
-      else if (game.selection) game.clearSelection();
-      else if (menu.isOpen() && menu.canCancel) menu.hide();
-      else menu.show();
-      break;
     case '1':
+      if (classic) return;
       scene.setPreset('red');
       break;
     case '2':
+      if (classic) return;
       scene.setPreset('black');
       break;
     case '3':
+      if (classic) return;
       scene.setPreset('top');
       break;
     case '4':
+      if (classic) return;
       scene.setPreset('iso');
       break;
     case '5':
+      if (classic) return;
       scene.setPreset('side');
       break;
     default:
@@ -564,12 +770,21 @@ addEventListener('keydown', (e) => {
   e.preventDefault();
 });
 
+// Auto-pause live CPU-vs-CPU autoplay when the browser tab becomes hidden.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && game.isAuto && game.autoPlay) {
+    game.setAutoplay(false);
+  }
+});
+
 urlSettings.onNavigate((fromUrl) => {
   for (const [k, v] of Object.entries(fromUrl)) {
     store.set(k, v);
   }
-  view.explode = +store.get('explode');
-  view.xrayOn = !!store.get('xrayAuto');
+  const classic = !!store.get('classic');
+  applyClassicUi(classic);
+  view.explode = classic ? 0 : +store.get('explode');
+  view.xrayOn = classic ? false : !!store.get('xrayAuto');
   onViewChanged();
 });
 
@@ -586,6 +801,16 @@ window.__checkers3d = {
   urlSettings,
   controls,
   menu,
+  helpModal,
 };
 
-menu.show();
+applyClassicUi(!!store.get('classic'));
+const shouldAutostart = bootParams.get('autostart') === '1' || bootParams.has('room');
+if (shouldAutostart) {
+  menu.canCancel = true;
+  menu.hide();
+  syncUrlFromStore();
+  game.newGame(startConfigFromStore());
+} else {
+  menu.show();
+}

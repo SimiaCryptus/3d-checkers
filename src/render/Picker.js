@@ -23,7 +23,10 @@ export class Picker {
       if (!this.down) return;
       const moved = Math.hypot(e.clientX - this.down[0], e.clientY - this.down[1]);
       this.down = null;
-      if (moved < 6 && e.button === 0) onClick?.(this.pick(e));
+      if (moved < 8 && e.button === 0) onClick?.(this.pick(e));
+    });
+    dom.addEventListener('pointercancel', () => {
+      this.down = null;
     });
     dom.addEventListener('pointermove', (e) => {
       if (!this.down) onHover?.(this.pick(e));

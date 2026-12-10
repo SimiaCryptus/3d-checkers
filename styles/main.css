@@ -44,6 +44,11 @@ body {
   width: 100%;
   height: 100%;
   display: block;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 #hud {
@@ -83,7 +88,21 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   min-height: 20px;
+}
+
+.classic-badge {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: color-mix(in oklab, var(--accent) 20%, transparent);
+  border: 1px solid color-mix(in oklab, var(--accent) 55%, transparent);
+  color: var(--fg);
 }
 
 #turn-indicator {
@@ -142,6 +161,7 @@ body {
 #move-list {
   flex: 1;
   overflow: auto;
+  touch-action: pan-y;
   margin: 0;
   padding: 0 0 0 30px;
   min-height: 90px;
@@ -199,7 +219,10 @@ button.primary {
 
 button:focus-visible,
 select:focus-visible,
-input:focus-visible {
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -310,6 +333,7 @@ select optgroup {
   min-width: 210px;
   max-height: 320px;
   overflow: auto;
+  touch-action: pan-y;
   padding: 6px;
   background: var(--color-surface-2);
   border: 1px solid var(--border);
@@ -362,7 +386,7 @@ select optgroup {
 #toast {
   position: absolute;
   left: 50%;
-  bottom: 28px;
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   background: var(--color-surface-2);
   color: var(--fg);
@@ -374,6 +398,8 @@ select optgroup {
   transition: opacity 0.2s;
   font-size: 13px;
   pointer-events: none !important;
+  max-width: calc(100vw - 32px);
+  text-align: center;
 }
 
 #toast.show {
@@ -386,6 +412,8 @@ select optgroup {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px))
+    max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
   background: rgba(0, 0, 0, 0.45);
 }
 
@@ -395,12 +423,135 @@ select optgroup {
   border-radius: 14px;
   min-width: 340px;
   max-width: 460px;
+  max-height: calc(100vh - var(--cognotik-bar-height, 0px) - 32px);
+  max-height: calc(100dvh - var(--cognotik-bar-height, 0px) - 32px);
+  overflow-y: auto;
+  touch-action: pan-y;
   border: 1px solid var(--border);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
+.dialog h1,
 .dialog h2 {
+  margin: 0 0 8px;
+}
+
+.menu-header h1 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.menu-hook {
   margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.variant-switcher {
+  margin-bottom: 12px;
+}
+
+.variant-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.variant-toggle button {
+  font-weight: 600;
+  padding: 8px 10px;
+}
+
+.variant-desc {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.menu-record {
+  margin: 0 0 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  background: color-mix(in oklab, var(--fg) 5%, transparent);
+  border: 1px solid var(--border);
+}
+
+.menu-actions {
+  align-items: center;
+}
+
+.actions-spacer {
+  flex: 1;
+}
+
+/* Hide 3D-only controls when Classic 2D mode is active */
+body.classic-mode #view-controls .three-d-only,
+#menu-form.classic-mode .three-d-only {
+  display: none !important;
+}
+
+body.classic-mode #view-controls .classic-only {
+  display: flex !important;
+}
+
+/* Help / Shortcuts dialog */
+.help-dialog {
+  max-width: 520px;
+}
+
+.help-intro {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.help-section {
+  margin: 12px 0;
+}
+
+.help-section h3 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.help-section ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+  margin: 0;
+  font-size: 13px;
+  align-items: baseline;
+}
+
+.shortcuts-grid dt {
+  white-space: nowrap;
+}
+
+.shortcuts-grid dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: color-mix(in oklab, var(--fg) 10%, transparent);
+  border: 1px solid var(--border);
+  color: var(--fg);
 }
 
 .dialog .row {
@@ -521,4 +672,103 @@ legend {
   font-size: 11px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+
+/* Touch targets on coarse pointers */
+@media (pointer: coarse) {
+  button,
+  .dialog select,
+  #view-controls select {
+    min-height: 44px;
+  }
+
+  .buttons button,
+  .seg button {
+    min-width: 44px;
+  }
+
+  .hint {
+    display: none;
+  }
+}
+
+/* Mobile portrait & narrow screens (< 640px) */
+@media (max-width: 640px) {
+  .hint {
+    display: none;
+  }
+
+  #side-panel {
+    top: max(8px, calc(var(--cognotik-bar-height, 0px) + 8px), var(--cognotik-safe-top, 0px));
+    left: max(8px, env(safe-area-inset-left, 0px));
+    right: max(8px, env(safe-area-inset-right, 0px));
+    width: auto;
+    max-height: none;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  #side-panel .card {
+    padding: 5px 8px;
+  }
+
+  #move-list {
+    min-height: 0;
+    max-height: 44px;
+  }
+
+  #view-controls {
+    left: max(8px, env(safe-area-inset-left, 0px));
+    right: max(8px, env(safe-area-inset-right, 0px));
+    bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  #view-controls .seg {
+    flex-wrap: wrap;
+  }
+
+  .dialog,
+  .style-dialog {
+    min-width: 0;
+    width: min(94vw, 460px);
+    padding: 16px 18px;
+  }
+
+  .style-theme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phone landscape: compact side-rail HUD */
+@media (max-height: 500px) and (pointer: coarse) {
+  #side-panel {
+    width: 220px;
+    right: auto;
+    max-height: calc(100dvh - var(--cognotik-bar-height, 0px) - 16px);
+    overflow-y: auto;
+    touch-action: pan-y;
+  }
+
+  #move-list {
+    display: none;
+  }
+
+  #view-controls {
+    left: auto;
+    max-width: 220px;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

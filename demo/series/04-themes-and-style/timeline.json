@@ -3,8 +3,8 @@
   "slug": "04-themes-and-style",
   "title": "Episode 4 — Themes & Live Studio Lighting",
   "projectName": "3D Checkers",
-  "generatedAt": "2026-12-08T15:07:09.279Z",
-  "clockOriginEpochMs": 1796742353773,
+  "generatedAt": "2026-12-10T18:54:18.901Z",
+  "clockOriginEpochMs": 1796928780343,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 67440,
-    "rawVideoDurationMs": 66920
+    "durationMs": 68760,
+    "rawVideoDurationMs": 68240
   },
   "segments": {
     "introSplash": {
-      "startMs": 1,
-      "endMs": 2502,
-      "durationMs": 2501,
+      "startMs": 4,
+      "endMs": 2517,
+      "durationMs": 2513,
       "label": "Themes & Live Studio Lighting"
     },
     "gameplay": {
-      "startMs": 2502,
-      "endMs": 63199,
-      "durationMs": 60697,
+      "startMs": 2517,
+      "endMs": 64532,
+      "durationMs": 62015,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 63199,
-      "endMs": 67081,
-      "durationMs": 3882,
+      "startMs": 64532,
+      "endMs": 68429,
+      "durationMs": 3897,
       "label": "Explore 3D Checkers · 8×8×8 Volumetric Draughts"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: Theme picker, dark & light presets, and live Appearance studio controls",
         "status": "passed",
         "startMs": 0,
-        "endMs": 67082,
-        "durationMs": 67149
+        "endMs": 68431,
+        "durationMs": 68504
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Themes & Live Studio Lighting",
-      "startMs": 1,
-      "endMs": 2502,
+      "startMs": 4,
+      "endMs": 2517,
       "box": {
         "x": 165.1,
         "y": 308.5,
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2501
+      "durationMs": 2513
     },
     {
       "kind": "click",
       "label": "Iso",
-      "startMs": 5082,
-      "endMs": 5904,
+      "startMs": 5329,
+      "endMs": 6220,
       "point": {
         "x": 1315.4,
         "y": 918.6,
@@ -103,16 +103,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 3846
+        "glideStartMs": 3966
       },
       "id": 2,
-      "durationMs": 822
+      "durationMs": 891
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 5904,
-      "endMs": 15984,
+      "startMs": 6220,
+      "endMs": 16300,
       "durationMs": 10080,
       "data": {
         "cueIndex": 1,
@@ -125,8 +125,8 @@
     {
       "kind": "screenshot",
       "label": "theme-midnight",
-      "startMs": 16451,
-      "endMs": 16751,
+      "startMs": 16768,
+      "endMs": 17058,
       "data": {
         "slug": "theme-midnight",
         "narrative": "Default Midnight theme with cool slate lattice and emerald move highlights.",
@@ -134,13 +134,13 @@
         "index": 1
       },
       "id": 4,
-      "durationMs": 300
+      "durationMs": 290
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 16751,
-      "endMs": 25631,
+      "startMs": 17058,
+      "endMs": 25938,
       "durationMs": 8880,
       "data": {
         "cueIndex": 2,
@@ -153,8 +153,8 @@
     {
       "kind": "click",
       "label": "New Game",
-      "startMs": 17986,
-      "endMs": 18546,
+      "startMs": 18266,
+      "endMs": 18810,
       "point": {
         "x": 1297.2,
         "y": 880.4,
@@ -178,16 +178,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 16751
+        "glideStartMs": 17058
       },
       "id": 6,
-      "durationMs": 560
+      "durationMs": 544
     },
     {
       "kind": "click",
       "label": "Synthwave",
-      "startMs": 19819,
-      "endMs": 20627,
+      "startMs": 20107,
+      "endMs": 20977,
       "point": {
         "x": 1310,
         "y": 644,
@@ -212,16 +212,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 18546
+        "glideStartMs": 18810
       },
       "id": 7,
-      "durationMs": 808
+      "durationMs": 870
     },
     {
       "kind": "screenshot",
       "label": "theme-neon",
-      "startMs": 20634,
-      "endMs": 20953,
+      "startMs": 20985,
+      "endMs": 21429,
       "data": {
         "slug": "theme-neon",
         "narrative": "Neon theme with high-chroma magenta framing and electric highlights.",
@@ -229,13 +229,13 @@
         "index": 2
       },
       "id": 8,
-      "durationMs": 319
+      "durationMs": 444
     },
     {
       "kind": "click",
       "label": "Synthwave",
-      "startMs": 22012,
-      "endMs": 22483,
+      "startMs": 22578,
+      "endMs": 23079,
       "point": {
         "x": 1297.2,
         "y": 880.4,
@@ -259,16 +259,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 20953
+        "glideStartMs": 21429
       },
       "id": 9,
-      "durationMs": 471
+      "durationMs": 501
     },
     {
       "kind": "click",
       "label": "Hydro Zone",
-      "startMs": 23525,
-      "endMs": 24354,
+      "startMs": 24242,
+      "endMs": 25102,
       "point": {
         "x": 1310,
         "y": 674.8,
@@ -293,16 +293,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 22483
+        "glideStartMs": 23079
       },
       "id": 10,
-      "durationMs": 829
+      "durationMs": 860
     },
     {
       "kind": "screenshot",
       "label": "theme-blueprint",
-      "startMs": 24362,
-      "endMs": 24724,
+      "startMs": 25110,
+      "endMs": 25521,
       "data": {
         "slug": "theme-blueprint",
         "narrative": "Blueprint technical theme with cyan lines on deep architectural blue.",
@@ -310,13 +310,13 @@
         "index": 3
       },
       "id": 11,
-      "durationMs": 362
+      "durationMs": 411
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 26088,
-      "endMs": 33848,
+      "startMs": 26399,
+      "endMs": 34159,
       "durationMs": 7760,
       "data": {
         "cueIndex": 3,
@@ -329,8 +329,8 @@
     {
       "kind": "click",
       "label": "Hydro Zone",
-      "startMs": 27291,
-      "endMs": 27756,
+      "startMs": 27715,
+      "endMs": 28218,
       "point": {
         "x": 1297.2,
         "y": 880.4,
@@ -354,16 +354,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26088
+        "glideStartMs": 26399
       },
       "id": 13,
-      "durationMs": 465
+      "durationMs": 503
     },
     {
       "kind": "click",
       "label": "Quest Log",
-      "startMs": 28952,
-      "endMs": 29809,
+      "startMs": 29539,
+      "endMs": 30462,
       "point": {
         "x": 1310,
         "y": 808.4,
@@ -388,16 +388,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 27756
+        "glideStartMs": 28218
       },
       "id": 14,
-      "durationMs": 857
+      "durationMs": 923
     },
     {
       "kind": "screenshot",
       "label": "theme-terracotta",
-      "startMs": 29818,
-      "endMs": 30125,
+      "startMs": 30471,
+      "endMs": 30746,
       "data": {
         "slug": "theme-terracotta",
         "narrative": "Terracotta light theme with warm clay studio tones.",
@@ -405,24 +405,24 @@
         "index": 4
       },
       "id": 15,
-      "durationMs": 307
+      "durationMs": 275
     },
     {
       "kind": "key",
       "label": "t",
-      "startMs": 30125,
-      "endMs": 30798,
+      "startMs": 30746,
+      "endMs": 31427,
       "data": {
         "key": "t"
       },
       "id": 16,
-      "durationMs": 673
+      "durationMs": 681
     },
     {
       "kind": "screenshot",
       "label": "theme-matcha",
-      "startMs": 30804,
-      "endMs": 31132,
+      "startMs": 31435,
+      "endMs": 31714,
       "data": {
         "slug": "theme-matcha",
         "narrative": "Pressing T cycles directly to the next theme — Matcha.",
@@ -430,13 +430,13 @@
         "index": 5
       },
       "id": 17,
-      "durationMs": 328
+      "durationMs": 279
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 34307,
-      "endMs": 43267,
+      "startMs": 34616,
+      "endMs": 43576,
       "durationMs": 8960,
       "data": {
         "cueIndex": 4,
@@ -449,8 +449,8 @@
     {
       "kind": "click",
       "label": "btn-style",
-      "startMs": 35487,
-      "endMs": 36202,
+      "startMs": 35832,
+      "endMs": 36571,
       "point": {
         "x": 1273.8,
         "y": 960.2,
@@ -474,16 +474,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 34307
+        "glideStartMs": 34616
       },
       "id": 19,
-      "durationMs": 715
+      "durationMs": 739
     },
     {
       "kind": "click",
       "label": "Rosewood",
-      "startMs": 37387,
-      "endMs": 38203,
+      "startMs": 37900,
+      "endMs": 38677,
       "point": {
         "x": 596,
         "y": 239.4,
@@ -507,16 +507,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 36216
+        "glideStartMs": 36587
       },
       "id": 20,
-      "durationMs": 816
+      "durationMs": 777
     },
     {
       "kind": "screenshot",
       "label": "style-dialog-rosewood",
-      "startMs": 43731,
-      "endMs": 43983,
+      "startMs": 44045,
+      "endMs": 44399,
       "data": {
         "slug": "style-dialog-rosewood",
         "narrative": "The Appearance studio dialog with live theme swatch cards and material/lighting controls.",
@@ -524,13 +524,13 @@
         "index": 6
       },
       "id": 21,
-      "durationMs": 252
+      "durationMs": 354
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 43983,
-      "endMs": 51663,
+      "startMs": 44399,
+      "endMs": 52079,
       "durationMs": 7680,
       "data": {
         "cueIndex": 5,
@@ -543,8 +543,8 @@
     {
       "kind": "range",
       "label": "range",
-      "startMs": 43984,
-      "endMs": 45764,
+      "startMs": 44399,
+      "endMs": 46282,
       "point": {
         "x": 765,
         "y": 436.8,
@@ -568,13 +568,13 @@
         "value": 0.55
       },
       "id": 23,
-      "durationMs": 1780
+      "durationMs": 1883
     },
     {
       "kind": "range",
       "label": "range",
-      "startMs": 45764,
-      "endMs": 47503,
+      "startMs": 46282,
+      "endMs": 48125,
       "point": {
         "x": 765,
         "y": 686.5,
@@ -598,13 +598,13 @@
         "value": 0.75
       },
       "id": 24,
-      "durationMs": 1739
+      "durationMs": 1843
     },
     {
       "kind": "click",
       "label": "style-reset",
-      "startMs": 48689,
-      "endMs": 49302,
+      "startMs": 49404,
+      "endMs": 50048,
       "point": {
         "x": 776.9,
         "y": 939.9,
@@ -628,16 +628,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 47503
+        "glideStartMs": 48125
       },
       "id": 25,
-      "durationMs": 613
+      "durationMs": 644
     },
     {
       "kind": "click",
       "label": "style-close",
-      "startMs": 50508,
-      "endMs": 51080,
+      "startMs": 51384,
+      "endMs": 52004,
       "point": {
         "x": 874.4,
         "y": 939.9,
@@ -662,16 +662,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 49302
+        "glideStartMs": 50048
       },
       "id": 26,
-      "durationMs": 572
+      "durationMs": 620
     },
     {
       "kind": "screenshot",
       "label": "rosewood-final",
-      "startMs": 54572,
-      "endMs": 54812,
+      "startMs": 55799,
+      "endMs": 56144,
       "data": {
         "slug": "rosewood-final",
         "narrative": "Rosewood theme restored cleanly after live material experiments.",
@@ -679,13 +679,13 @@
         "index": 7
       },
       "id": 27,
-      "durationMs": 240
+      "durationMs": 345
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 54812,
-      "endMs": 62732,
+      "startMs": 56144,
+      "endMs": 64064,
       "durationMs": 7920,
       "data": {
         "cueIndex": 6,
@@ -698,8 +698,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore 3D Checkers · 8×8×8 Volumetric Draughts",
-      "startMs": 63199,
-      "endMs": 67081,
+      "startMs": 64532,
+      "endMs": 68429,
       "box": {
         "x": 168.4,
         "y": 206.6,
@@ -727,7 +727,7 @@
         }
       },
       "id": 29,
-      "durationMs": 3882
+      "durationMs": 3897
     }
   ]
 }

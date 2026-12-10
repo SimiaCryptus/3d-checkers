@@ -1,16 +1,39 @@
-export function showGameOver({ title, text }, { onNew, onClose }) {
+let activeConfirmDone = null;
+let activeGameOverClose = null;
+
+export function showGameOver({ title, text, record = '' }, { onNew, onClose }) {
   const el = document.getElementById('gameover');
   el.querySelector('#gameover-title').textContent = title;
   el.querySelector('#gameover-text').textContent = text;
+  const recEl = el.querySelector('#gameover-record');
+  if (recEl) {
+    recEl.textContent = record;
+    recEl.classList.toggle('hidden', !record);
+  }
   el.classList.remove('hidden');
-  el.querySelector('#gameover-new').onclick = () => {
+  const close = () => {
     el.classList.add('hidden');
-    onNew?.();
-  };
-  el.querySelector('#gameover-close').onclick = () => {
-    el.classList.add('hidden');
+    activeGameOverClose = null;
     onClose?.();
   };
+  activeGameOverClose = close;
+  const newBtn = el.querySelector('#gameover-new');
+  newBtn.onclick = () => {
+    el.classList.add('hidden');
+    activeGameOverClose = null;
+    onNew?.();
+  };
+  el.querySelector('#gameover-close').onclick = close;
+  newBtn?.focus();
+}
+
+export function isGameOverOpen() {
+  const el = document.getElementById('gameover');
+  return Boolean(el && !el.classList.contains('hidden'));
+}
+
+export function closeGameOver() {
+  activeGameOverClose?.();
 }
 
 export function confirmDialog(text) {
@@ -20,9 +43,56 @@ export function confirmDialog(text) {
     el.classList.remove('hidden');
     const done = (v) => {
       el.classList.add('hidden');
+      activeConfirmDone = null;
       resolve(v);
     };
-    el.querySelector('#confirm-ok').onclick = () => done(true);
+    activeConfirmDone = done;
+    const okBtn = el.querySelector('#confirm-ok');
+    okBtn.onclick = () => done(true);
     el.querySelector('#confirm-cancel').onclick = () => done(false);
+    okBtn?.focus();
   });
+}
+
+export function isConfirmOpen() {
+  const el = document.getElementById('confirm');
+  return Boolean(el && !el.classList.contains('hidden'));
+}
+
+export function cancelConfirm() {
+  activeConfirmDone?.(false);
+}
+
+export function initHelpModal() {
+  const el = document.getElementById('help-modal');
+  const closeBtn = document.getElementById('help-close');
+  let returnFocusTo = null;
+
+  const api = {
+    show() {
+      if (!el) return;
+      returnFocusTo = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      el.classList.remove('hidden');
+      closeBtn?.focus();
+    },
+    hide() {
+      if (!el) return;
+      el.classList.add('hidden');
+      returnFocusTo?.focus?.();
+      returnFocusTo = null;
+    },
+    toggle() {
+      if (api.isOpen()) api.hide();
+      else api.show();
+    },
+    isOpen() {
+      return Boolean(el && !el.classList.contains('hidden'));
+    },
+  };
+
+  closeBtn?.addEventListener('click', () => api.hide());
+  el?.addEventListener('click', (e) => {
+    if (e.target === el) api.hide();
+  });
+  return api;
 }

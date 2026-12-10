@@ -1,0 +1,67 @@
+{
+  "projectName": "3D Checkers",
+  "tagline": "Volumetric multi-level draughts with exploded views, X-ray sightlines, and live Web Worker AI.",
+  "repoUrl": "games.cognotik.com/games/3d-checkers/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#161820",
+    "surface": "#1e212b",
+    "brand": "#5be698",
+    "accent": "#e7b952",
+    "text": "#eaeef5",
+    "textMuted": "#b4bccb"
+  },
+  "intro": {
+    "durationSec": 3.2,
+    "eyebrow": "Cognotik Games",
+    "title": "3D Checkers",
+    "subtitle": "Volumetric draughts, X-ray sightlines, and live AI.",
+    "badges": ["8×8×8 3D Lattice", "Slice & X-Ray Views", "12 ThemeCAD Palettes"]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Play 3D Checkers",
+    "subtitle": "Play free in your browser — zero installs, open source on GitHub.",
+    "url": "games.cognotik.com/games/3d-checkers/",
+    "cta": "Play Now"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 16,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-cube-basics",
+      "label": "3D Diagonals & Opening Moves",
+      "offsetSec": 26.5,
+      "maxDurationSec": 10.4
+    },
+    {
+      "slug": "02-views-and-cameras",
+      "label": "Compact, Exploded & Gap Views",
+      "offsetSec": 12.8,
+      "maxDurationSec": 16.2
+    },
+    {
+      "slug": "03-modes-and-autoplay",
+      "label": "Live CPU vs CPU Autoplay & Step",
+      "offsetSec": 21.6,
+      "maxDurationSec": 16.5
+    },
+    {
+      "slug": "04-themes-and-style",
+      "label": "12 ThemeCAD Palettes & Studio Style",
+      "offsetSec": 14.0,
+      "maxDurationSec": 9.4
+    }
+  ]
+}

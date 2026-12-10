@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>3D Checkers</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
@@ -129,7 +129,8 @@
     <div id="hud">
       <aside id="side-panel">
         <header>
-          <span id="turn-indicator"></span>
+          <span id="turn-indicator" aria-live="polite"></span>
+          <span id="classic-badge" class="classic-badge hidden" aria-label="Classic 2D Mode">CLASSIC</span>
         </header>
 
         <section class="card" id="card-red">
@@ -151,28 +152,29 @@
         <button id="btn-live" class="hidden">Back to live position</button>
 
         <div class="buttons">
-          <button id="btn-undo" title="U">Undo</button>
+          <button id="btn-undo" title="Undo (U / Z)">Undo</button>
           <button id="btn-draw">Offer draw</button>
           <button id="btn-resign">Resign</button>
-          <button id="btn-menu" title="Esc">Menu</button>
+          <button id="btn-menu" title="Menu (Esc)">Menu</button>
+          <button id="btn-help" title="Help &amp; Shortcuts (?)">?</button>
         </div>
       </aside>
 
       <div class="hint">
-        drag: orbit · wheel: zoom · E explode · X x-ray · [ ] level · F flip · T theme · 1–5 cameras
+        drag: orbit · wheel: zoom · E explode · X x-ray · [ ] level · F flip · T theme · ? help · 1–5 cameras
       </div>
 
       <div id="view-controls">
-        <label
+        <label class="three-d-only"
           >Explode <input type="range" id="explode" min="0" max="1" step="0.01" value="1"
         /></label>
-        <div class="seg" id="view-modes">
+        <div class="seg three-d-only" id="view-modes">
           <button data-mode="compact">Compact</button>
           <button data-mode="exploded">Exploded</button>
           <button data-mode="slice">Slice</button>
           <button data-mode="xray">X-ray</button>
         </div>
-        <label
+        <label class="three-d-only"
           >Level
           <select id="level">
             <option value="-1">All</option>
@@ -187,12 +189,16 @@
           </select>
         </label>
         <div class="theme-picker" id="theme-picker"></div>
-        <div class="seg" id="camera-presets">
+        <div class="seg three-d-only" id="camera-presets">
           <button data-preset="red">Red</button>
           <button data-preset="black">Black</button>
           <button data-preset="top">Top</button>
           <button data-preset="iso">Iso</button>
           <button data-preset="side">Side</button>
+        </div>
+        <div class="seg classic-only hidden" id="classic-view-actions">
+          <button type="button" id="btn-classic-flip" title="Flip board view (F)">Flip View</button>
+          <button type="button" id="btn-classic-reset-cam" title="Reset camera">⌖ Center</button>
         </div>
         <button
           id="btn-style"
@@ -202,11 +208,25 @@
         </button>
       </div>
 
-      <div id="toast"></div>
+      <div id="toast" role="status" aria-live="polite"></div>
 
-      <div id="menu" class="modal">
-        <form id="menu-form" class="dialog">
-          <h2>New game</h2>
+      <section id="menu" class="modal" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+        <form id="menu-form" class="dialog menu-dialog">
+          <div class="menu-header">
+            <h1 id="menu-title">3D Checkers</h1>
+            <p class="menu-hook">Stack diagonal jumps across 3D layers—or switch to Classic 2D Checkers.</p>
+          </div>
+          <div class="variant-switcher" role="group" aria-label="Game variant">
+            <div class="seg variant-toggle" id="variant-toggle">
+              <button type="button" data-classic="0" class="active" aria-pressed="true">Signature 3D</button>
+              <button type="button" data-classic="1" aria-pressed="false">Classic 2D</button>
+            </div>
+            <p id="variant-desc" class="variant-desc">
+              Multi-layer 3D stack · 3D diagonal jumps · slice &amp; X-ray views
+            </p>
+            <input type="checkbox" name="classic" id="cfg-classic" class="hidden" />
+          </div>
+          <div id="menu-record" class="menu-record hidden" aria-live="polite"></div>
           <div class="row">
             <span>Mode</span>
             <span>
@@ -237,7 +257,7 @@
               <option value="skirmish">Skirmish — 32 v 32 (1 rank)</option>
             </select>
           </div>
-          <div class="row">
+          <div class="row three-d-only">
             <span>Board</span>
             <select name="size">
               <option value="4">4×4</option>
@@ -247,7 +267,7 @@
               <option value="12">12×12</option>
             </select>
           </div>
-          <div class="row">
+          <div class="row three-d-only">
             <span>Levels</span>
             <select name="levels">
               <option value="1">1 (classic 2D)</option>
@@ -267,14 +287,16 @@
           <fieldset>
             <legend>Rules &amp; options</legend>
             <label><input type="checkbox" name="forcedCapture" /> Forced capture</label><br />
-            <label
-              ><input type="checkbox" name="menSideways" /> Men may step sideways (variant)</label
-            ><br />
+            <label class="three-d-only"
+              ><input type="checkbox" name="menSideways" /> Men may step sideways (variant)<br
+            /></label>
             <label
               ><input type="checkbox" name="flipBoard" /> Flip camera between turns
               (head-to-head)</label
             ><br />
-            <label><input type="checkbox" name="xrayAuto" /> X-ray on selection</label><br />
+            <label class="three-d-only"
+              ><input type="checkbox" name="xrayAuto" /> X-ray on selection<br
+            /></label>
             <label
               >Draw after
               <input type="number" name="drawMoves" min="10" max="200" style="width: 64px" /> quiet
@@ -288,15 +310,18 @@
               <input type="text" name="blackName" size="8"
             /></span>
           </div>
-          <div class="actions">
+          <div class="actions menu-actions">
+            <button type="button" id="menu-help" title="How to play &amp; shortcuts (?)">? Help</button>
+            <button type="button" id="menu-reset">Reset</button>
+            <span class="actions-spacer"></span>
             <button type="button" id="menu-cancel">Cancel</button>
-            <button type="submit" class="primary">Start</button>
+            <button type="submit" id="menu-start" class="primary">Play</button>
           </div>
         </form>
-      </div>
-      <div id="style" class="modal hidden">
+      </section>
+      <section id="style" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="style-title">
         <form id="style-form" class="dialog style-dialog">
-          <h2>Appearance</h2>
+          <h2 id="style-title">Appearance</h2>
           <div class="row">
             <span>Theme</span>
             <select name="theme"></select>
@@ -308,20 +333,65 @@
             <button type="button" id="style-close" class="primary">Done</button>
           </div>
         </form>
-      </div>
+      </section>
 
-      <div id="gameover" class="modal hidden">
+      <section id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <div class="dialog help-dialog">
+          <h2 id="help-title">How to Play &amp; Shortcuts</h2>
+          <p class="help-intro">
+            Tap or click a piece to highlight its legal moves, then tap a highlighted target cell.
+            Multi-jump captures chain automatically—tap the next highlighted landing square when a
+            capture branches.
+          </p>
+          <div class="help-section">
+            <h3>Modes</h3>
+            <ul>
+              <li><strong>Signature 3D:</strong> Multi-layer board with 3D diagonal steps and jumps across levels, plus Explode, Slice, and X-ray views.</li>
+              <li><strong>Classic 2D:</strong> Single flat 8×8 board with locked overhead camera, standard 2D diagonal moves, forced captures, and kinging.</li>
+            </ul>
+          </div>
+          <div class="help-section">
+            <h3>Controls &amp; Keyboard Shortcuts</h3>
+            <dl class="shortcuts-grid">
+              <dt><kbd>Esc</kbd></dt><dd>Close modal / clear selection / open Menu</dd>
+              <dt><kbd>?</kbd> / <kbd>F1</kbd></dt><dd>Toggle this Help dialog</dd>
+              <dt><kbd>U</kbd> / <kbd>Z</kbd></dt><dd>Undo last move (also <kbd>Ctrl+Z</kbd>)</dd>
+              <dt><kbd>F</kbd></dt><dd>Flip board view</dd>
+              <dt><kbd>T</kbd></dt><dd>Cycle color theme</dd>
+              <dt><kbd>E</kbd></dt><dd>Toggle Exploded / Compact (3D)</dd>
+              <dt><kbd>X</kbd></dt><dd>Toggle X-ray selection (3D)</dd>
+              <dt><kbd>[</kbd> / <kbd>]</kbd></dt><dd>Focus previous / next level (3D)</dd>
+              <dt><kbd>1</kbd>–<kbd>5</kbd></dt><dd>Camera presets: Red, Black, Top, Iso, Side (3D)</dd>
+              <dt><kbd>P</kbd> / <kbd>.</kbd></dt><dd>Pause autoplay / step one move (CPU vs CPU)</dd>
+            </dl>
+          </div>
+          <div class="help-section">
+            <h3>Touch &amp; Mouse</h3>
+            <ul>
+              <li><strong>Tap / Click:</strong> Select a piece or destination square.</li>
+              <li><strong>Drag (3D):</strong> Orbit camera around the board.</li>
+              <li><strong>Pinch / Wheel:</strong> Zoom in and out.</li>
+            </ul>
+          </div>
+          <div class="actions">
+            <button type="button" id="help-close" class="primary">Got it</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="gameover" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
         <div class="dialog">
           <h2 id="gameover-title"></h2>
           <p id="gameover-text"></p>
+          <p id="gameover-record" class="menu-record hidden"></p>
           <div class="actions">
             <button id="gameover-close">Review board</button>
             <button id="gameover-new" class="primary">New game</button>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div id="confirm" class="modal hidden">
+      <section id="confirm" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-text">
         <div class="dialog">
           <p id="confirm-text"></p>
           <div class="actions">
@@ -329,7 +399,7 @@
             <button id="confirm-ok" class="primary">OK</button>
           </div>
         </div>
-      </div>
+      </section>
     </div>
 
     <script type="module" src="src/main.js"></script>

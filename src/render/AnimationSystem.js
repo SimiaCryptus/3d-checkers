@@ -29,6 +29,18 @@ export class AnimationSystem {
   async run({ move, prev, state, piece }) {
     this.active++;
     this.bus.emit('animating', true);
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      for (const cap of move.captured) this.bus.emit('pieceCaptured', { idx: cap });
+      if (move.becomesKing) this.bus.emit('pieceKinged', { idx: move.to });
+      this.pieces.setBoard(state.board, new Set());
+      this.active--;
+      if (!this.active) this.bus.emit('animating', false);
+      return;
+    }
     const speed = Math.max(0.1, this.getSpeed());
     const display = new Uint8Array(prev.board);
     display[move.from] = 0;

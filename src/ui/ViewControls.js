@@ -33,6 +33,7 @@ function ensureGapSlider() {
   const host = document.getElementById('view-controls') || explode?.closest('label')?.parentElement;
   if (!host) return null;
   const label = document.createElement('label');
+  label.className = 'three-d-only';
   label.textContent = 'Gap ';
   const input = document.createElement('input');
   input.type = 'range';
@@ -209,6 +210,10 @@ export function initViewControls({
   on(level, 'change', () => setFocusLevel(+level.value));
   on(presets, 'click', (e) => {
     if (e.target.dataset.preset) scene.setPreset(e.target.dataset.preset);
+  });
+  on(document.getElementById('btn-classic-flip'), 'click', () => scene.flip());
+  on(document.getElementById('btn-classic-reset-cam'), 'click', () => {
+    scene.setClassicCamera(true, scene.classicFacing);
   });
 
   /** Keep the level picker in step with the configured number of levels. */

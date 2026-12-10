@@ -3,7 +3,7 @@
   "slug": "02-views-and-cameras",
   "title": "Episode 2 — Exploded, Slice & X-Ray Views",
   "projectName": "3D Checkers",
-  "generatedAt": "2026-12-08T15:04:41.959Z",
+  "generatedAt": "2026-12-10T18:51:46.429Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 72.56,
+    "durationSec": 73.6,
     "cueCount": 7
   },
   "timelineRelPath": "timeline.json",
@@ -64,7 +64,7 @@
           "alt": "Side profile preset clearly shows vertical spacing between levels."
         }
       ],
-      "durationMs": 72215
+      "durationMs": 73193
     }
   ]
 }

@@ -3,8 +3,8 @@
   "slug": "02-views-and-cameras",
   "title": "Episode 2 — Exploded, Slice & X-Ray Views",
   "projectName": "3D Checkers",
-  "generatedAt": "2026-12-08T15:04:41.957Z",
-  "clockOriginEpochMs": 1796742200244,
+  "generatedAt": "2026-12-10T18:51:46.426Z",
+  "clockOriginEpochMs": 1796928622441,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 72560,
-    "rawVideoDurationMs": 72040
+    "durationMs": 73600,
+    "rawVideoDurationMs": 73080
   },
   "segments": {
     "introSplash": {
-      "startMs": 2,
-      "endMs": 2509,
-      "durationMs": 2507,
+      "startMs": 29,
+      "endMs": 2553,
+      "durationMs": 2524,
       "label": "Exploded, Slice & X-Ray Views"
     },
     "gameplay": {
-      "startMs": 2509,
-      "endMs": 68273,
-      "durationMs": 65764,
+      "startMs": 2553,
+      "endMs": 69235,
+      "durationMs": 66682,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 68273,
-      "endMs": 72147,
-      "durationMs": 3874,
+      "startMs": 69235,
+      "endMs": 73119,
+      "durationMs": 3884,
       "label": "Explore 3D Checkers · 8×8×8 Volumetric Draughts"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Compact, Exploded, Slice focus, X-ray selection, and camera presets",
         "status": "passed",
         "startMs": 0,
-        "endMs": 72148,
-        "durationMs": 72215
+        "endMs": 73120,
+        "durationMs": 73193
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Exploded, Slice & X-Ray Views",
-      "startMs": 2,
-      "endMs": 2509,
+      "startMs": 29,
+      "endMs": 2553,
       "box": {
         "x": 164.3,
         "y": 306.3,
@@ -75,13 +75,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2507
+      "durationMs": 2524
     },
     {
       "kind": "click",
       "label": "Iso",
-      "startMs": 5213,
-      "endMs": 6126,
+      "startMs": 5953,
+      "endMs": 6849,
       "point": {
         "x": 1315.4,
         "y": 918.6,
@@ -104,16 +104,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 3771
+        "glideStartMs": 4178
       },
       "id": 2,
-      "durationMs": 913
+      "durationMs": 896
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 6126,
-      "endMs": 14686,
+      "startMs": 6850,
+      "endMs": 15410,
       "durationMs": 8560,
       "data": {
         "cueIndex": 1,
@@ -126,8 +126,8 @@
     {
       "kind": "screenshot",
       "label": "iso-exploded",
-      "startMs": 15152,
-      "endMs": 15518,
+      "startMs": 15877,
+      "endMs": 16287,
       "data": {
         "slug": "iso-exploded",
         "narrative": "Isometric exploded view of an 8×8×4 board with two ranks per side.",
@@ -135,13 +135,13 @@
         "index": 1
       },
       "id": 4,
-      "durationMs": 366
+      "durationMs": 410
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 15518,
-      "endMs": 23438,
+      "startMs": 16287,
+      "endMs": 24207,
       "durationMs": 7920,
       "data": {
         "cueIndex": 2,
@@ -154,8 +154,8 @@
     {
       "kind": "click",
       "label": "Compact",
-      "startMs": 16821,
-      "endMs": 17783,
+      "startMs": 17807,
+      "endMs": 18821,
       "point": {
         "x": 1172.9,
         "y": 809.2,
@@ -178,16 +178,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 15518
+        "glideStartMs": 16287
       },
       "id": 6,
-      "durationMs": 962
+      "durationMs": 1014
     },
     {
       "kind": "screenshot",
       "label": "compact-cube",
-      "startMs": 23902,
-      "endMs": 24228,
+      "startMs": 24675,
+      "endMs": 25172,
       "data": {
         "slug": "compact-cube",
         "narrative": "Compact view collapses the levels into a solid 3D lattice.",
@@ -195,13 +195,13 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 326
+      "durationMs": 497
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 24228,
-      "endMs": 31188,
+      "startMs": 25172,
+      "endMs": 32132,
       "durationMs": 6960,
       "data": {
         "cueIndex": 3,
@@ -214,8 +214,8 @@
     {
       "kind": "click",
       "label": "Exploded",
-      "startMs": 25484,
-      "endMs": 26451,
+      "startMs": 26463,
+      "endMs": 27430,
       "point": {
         "x": 1258.8,
         "y": 809.2,
@@ -238,7 +238,7 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 24228
+        "glideStartMs": 25172
       },
       "id": 9,
       "durationMs": 967
@@ -246,8 +246,8 @@
     {
       "kind": "range",
       "label": "level-gap",
-      "startMs": 26451,
-      "endMs": 28222,
+      "startMs": 27431,
+      "endMs": 29341,
       "point": {
         "x": 1230,
         "y": 774.4,
@@ -272,13 +272,13 @@
         "value": 2.4
       },
       "id": 10,
-      "durationMs": 1771
+      "durationMs": 1910
     },
     {
       "kind": "range",
       "label": "level-gap",
-      "startMs": 28222,
-      "endMs": 29861,
+      "startMs": 29341,
+      "endMs": 31057,
       "point": {
         "x": 1230,
         "y": 774.4,
@@ -303,13 +303,13 @@
         "value": 1.6
       },
       "id": 11,
-      "durationMs": 1639
+      "durationMs": 1716
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 31648,
-      "endMs": 40128,
+      "startMs": 32591,
+      "endMs": 41071,
       "durationMs": 8480,
       "data": {
         "cueIndex": 4,
@@ -322,8 +322,8 @@
     {
       "kind": "select",
       "label": "level",
-      "startMs": 31648,
-      "endMs": 33592,
+      "startMs": 32591,
+      "endMs": 34624,
       "point": {
         "x": 1193.9,
         "y": 846.5,
@@ -349,13 +349,13 @@
         "value": "1"
       },
       "id": 13,
-      "durationMs": 1944
+      "durationMs": 2033
     },
     {
       "kind": "screenshot",
       "label": "slice-level-2",
-      "startMs": 33600,
-      "endMs": 33948,
+      "startMs": 34632,
+      "endMs": 35074,
       "data": {
         "slug": "slice-level-2",
         "narrative": "Slice mode isolates Level 2 while ghosting all other levels.",
@@ -363,24 +363,24 @@
         "index": 3
       },
       "id": 14,
-      "durationMs": 348
+      "durationMs": 442
     },
     {
       "kind": "key",
       "label": "]",
-      "startMs": 33949,
-      "endMs": 34515,
+      "startMs": 35075,
+      "endMs": 35646,
       "data": {
         "key": "]"
       },
       "id": 15,
-      "durationMs": 566
+      "durationMs": 571
     },
     {
       "kind": "select",
       "label": "level",
-      "startMs": 34516,
-      "endMs": 36263,
+      "startMs": 35646,
+      "endMs": 37488,
       "point": {
         "x": 1193.9,
         "y": 846.5,
@@ -406,13 +406,13 @@
         "value": "-1"
       },
       "id": 16,
-      "durationMs": 1747
+      "durationMs": 1842
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 40587,
-      "endMs": 48427,
+      "startMs": 41533,
+      "endMs": 49373,
       "durationMs": 7840,
       "data": {
         "cueIndex": 5,
@@ -425,8 +425,8 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 41497,
-      "endMs": 42221,
+      "startMs": 42548,
+      "endMs": 43286,
       "point": {
         "x": 857,
         "y": 762,
@@ -435,16 +435,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 40605
+        "glideStartMs": 41546
       },
       "id": 18,
-      "durationMs": 724
+      "durationMs": 738
     },
     {
       "kind": "screenshot",
       "label": "xray-selection",
-      "startMs": 48898,
-      "endMs": 49274,
+      "startMs": 49842,
+      "endMs": 50223,
       "data": {
         "slug": "xray-selection",
         "narrative": "X-ray mode fades irrelevant parts of the cube when a piece is selected.",
@@ -452,24 +452,24 @@
         "index": 4
       },
       "id": 19,
-      "durationMs": 376
+      "durationMs": 381
     },
     {
       "kind": "key",
       "label": "Escape",
-      "startMs": 49274,
-      "endMs": 49589,
+      "startMs": 50223,
+      "endMs": 50546,
       "data": {
         "key": "Escape"
       },
       "id": 20,
-      "durationMs": 315
+      "durationMs": 323
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 49589,
-      "endMs": 59669,
+      "startMs": 50546,
+      "endMs": 60626,
       "durationMs": 10080,
       "data": {
         "cueIndex": 6,
@@ -482,8 +482,8 @@
     {
       "kind": "click",
       "label": "Top",
-      "startMs": 50796,
-      "endMs": 51751,
+      "startMs": 51902,
+      "endMs": 52832,
       "point": {
         "x": 1267.5,
         "y": 918.6,
@@ -506,16 +506,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 49589
+        "glideStartMs": 50546
       },
       "id": 22,
-      "durationMs": 955
+      "durationMs": 930
     },
     {
       "kind": "screenshot",
       "label": "camera-top",
-      "startMs": 51759,
-      "endMs": 52193,
+      "startMs": 52842,
+      "endMs": 53141,
       "data": {
         "slug": "camera-top",
         "narrative": "Top-down camera preset aligns all levels vertically.",
@@ -523,13 +523,13 @@
         "index": 5
       },
       "id": 23,
-      "durationMs": 434
+      "durationMs": 299
     },
     {
       "kind": "click",
       "label": "Side",
-      "startMs": 53643,
-      "endMs": 54602,
+      "startMs": 54606,
+      "endMs": 55623,
       "point": {
         "x": 1365.3,
         "y": 918.6,
@@ -552,16 +552,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 52193
+        "glideStartMs": 53141
       },
       "id": 24,
-      "durationMs": 959
+      "durationMs": 1017
     },
     {
       "kind": "screenshot",
       "label": "camera-side",
-      "startMs": 54611,
-      "endMs": 54974,
+      "startMs": 55638,
+      "endMs": 56024,
       "data": {
         "slug": "camera-side",
         "narrative": "Side profile preset clearly shows vertical spacing between levels.",
@@ -569,13 +569,13 @@
         "index": 6
       },
       "id": 25,
-      "durationMs": 363
+      "durationMs": 386
     },
     {
       "kind": "click",
       "label": "Iso",
-      "startMs": 56214,
-      "endMs": 57063,
+      "startMs": 57422,
+      "endMs": 58249,
       "point": {
         "x": 1315.4,
         "y": 918.6,
@@ -598,16 +598,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 54974
+        "glideStartMs": 56024
       },
       "id": 26,
-      "durationMs": 849
+      "durationMs": 827
     },
     {
       "kind": "narration",
       "label": "cue-7",
-      "startMs": 60127,
-      "endMs": 67807,
+      "startMs": 61085,
+      "endMs": 68765,
       "durationMs": 7680,
       "data": {
         "cueIndex": 7,
@@ -620,8 +620,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore 3D Checkers · 8×8×8 Volumetric Draughts",
-      "startMs": 68273,
-      "endMs": 72147,
+      "startMs": 69235,
+      "endMs": 73119,
       "box": {
         "x": 168.4,
         "y": 206.6,
@@ -649,7 +649,7 @@
         }
       },
       "id": 28,
-      "durationMs": 3874
+      "durationMs": 3884
     }
   ]
 }

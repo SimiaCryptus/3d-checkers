@@ -8,7 +8,17 @@ export const PRESETS = {
   top: [0, 26, 0.01],
   iso: [14, 13, 14],
   side: [20, 5, 0],
+  classicRed: [0, 16.5, 6.5],
+  classicBlack: [0, 16.5, -6.5],
 };
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
 
 export class SceneManager {
   constructor(canvas) {
@@ -55,8 +65,22 @@ export class SceneManager {
 
     this.updaters = new Set();
     this.presetScale = 1; // camera presets are tuned for an 8-wide board
+    this.classicLocked = false;
+    this.classicFacing = 'red';
     this.last = performance.now();
     addEventListener('resize', () => this.resize());
+    if (typeof ResizeObserver !== 'undefined') {
+      this._ro = new ResizeObserver(() => this.resize());
+      this._ro.observe(canvas.parentElement || document.body);
+    }
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      this.renderer.setAnimationLoop(null);
+    });
+    canvas.addEventListener('webglcontextrestored', () => {
+      this.resize();
+      this.renderer.setAnimationLoop((now) => this.frame(now));
+    });
     this.resize();
     this.renderer.setAnimationLoop((now) => this.frame(now));
   }
@@ -75,7 +99,7 @@ export class SceneManager {
   }
 
   frame(now) {
-    const dt = (now - this.last) / 1000;
+    const dt = Math.min((now - this.last) / 1000, 0.05);
     this.last = now;
     updateTweens(now);
     this.controls.update();
@@ -112,6 +136,7 @@ export class SceneManager {
   }
 
   moveCameraTo(pos, duration = 700) {
+    const effectiveDuration = prefersReducedMotion() ? 0 : duration;
     const s0 = new THREE.Spherical().setFromVector3(this.camera.position);
     const s1 = new THREE.Spherical().setFromVector3(new THREE.Vector3(...pos));
     let dTheta = s1.theta - s0.theta;
@@ -119,7 +144,7 @@ export class SceneManager {
     const t0 = this.controls.target.clone();
     const s = new THREE.Spherical();
     return tween({
-      duration,
+      duration: effectiveDuration,
       ease: Easing.inOutQuad,
       onUpdate: (k) => {
         s.set(
@@ -134,6 +159,25 @@ export class SceneManager {
     });
   }
 
+  /** Lock or unlock orbit camera for Classic 2D overhead checkers play. */
+  setClassicCamera(locked, facing = 'red') {
+    this.classicLocked = !!locked;
+    this.classicFacing = facing === 'black' ? 'black' : 'red';
+    if (this.classicLocked) {
+      this.controls.enableRotate = false;
+      this.controls.enablePan = false;
+      this.controls.minDistance = 10;
+      this.controls.maxDistance = 36;
+      const preset = this.classicFacing === 'black' ? 'classicBlack' : 'classicRed';
+      return this.setPreset(preset);
+    }
+    this.controls.enableRotate = true;
+    this.controls.enablePan = true;
+    this.controls.minDistance = 5;
+    this.controls.maxDistance = 80;
+    return this.setPreset(facing);
+  }
+
   /** Scale the camera presets so bigger/smaller boards fill the view similarly. */
   setBoardScale(k) {
     this.presetScale = Math.max(0.3, +k || 1);
@@ -144,6 +188,10 @@ export class SceneManager {
   }
 
   flip() {
+    if (this.classicLocked) {
+      this.classicFacing = this.classicFacing === 'red' ? 'black' : 'red';
+      return this.setPreset(this.classicFacing === 'black' ? 'classicBlack' : 'classicRed');
+    }
     const p = this.camera.position;
     return this.moveCameraTo([-p.x, p.y, -p.z], 900);
   }

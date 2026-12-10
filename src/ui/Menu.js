@@ -2,17 +2,80 @@ import { SETUPS, piecesPerSide, setupRanks } from '../engine/setups.js';
 import { DIFFICULTY } from '../ai/difficulty.js';
 import { THEME_GROUPS, normalizeThemeId } from '../core/themes.js';
 
-export function initMenu({ store, getTheme = null, onStart }) {
+export function initMenu({
+  store,
+  getTheme = null,
+  getRecord = null,
+  onHelp = null,
+  onReset = null,
+  onStart,
+}) {
   const el = document.getElementById('menu');
   const form = document.getElementById('menu-form');
   const cancel = document.getElementById('menu-cancel');
+  const startBtn = document.getElementById('menu-start');
+  const helpBtn = document.getElementById('menu-help');
+  const resetBtn = document.getElementById('menu-reset');
+  const variantToggle = document.getElementById('variant-toggle');
+  const variantDesc = document.getElementById('variant-desc');
+  const recordEl = document.getElementById('menu-record');
+  const classicInput = document.getElementById('cfg-classic');
+
+  const VARIANT_DESC = {
+    signature: 'Multi-layer 3D stack · 3D diagonal jumps · slice & X-ray views',
+    classic: 'Flat 8×8×1 board · locked overhead view · standard 2D checkers',
+  };
 
   const fields = () => [...form.elements].filter((i) => i.name);
   // Fields are optional in the markup; fall back to stored settings/defaults.
   const field = (name) => form.elements[name] || null;
   const numField = (name, fallback) => +(field(name)?.value ?? store.get(name)) || fallback;
-  const levelCount = () => numField('levels', 2);
-  const boardSize = () => numField('size', 8);
+  const isClassicSelected = () => Boolean(classicInput?.checked);
+  const levelCount = () => (isClassicSelected() ? 1 : numField('levels', 2));
+  const boardSize = () => (isClassicSelected() ? 8 : numField('size', 8));
+
+  const updateRecordBanner = () => {
+    if (!recordEl || !getRecord) return;
+    const mode = field('mode')?.value ?? store.get('mode') ?? 'cpu';
+    const difficulty = field('difficulty')?.value ?? store.get('difficulty') ?? 'medium';
+    const text = getRecord({ classic: isClassicSelected(), mode, difficulty });
+    recordEl.textContent = text || '';
+    recordEl.classList.toggle('hidden', !text);
+  };
+
+  const syncVariantUi = (classic, { restoreLevels = false } = {}) => {
+    const isClassic = !!classic;
+    if (classicInput) classicInput.checked = isClassic;
+    form.classList.toggle('classic-mode', isClassic);
+    if (variantToggle) {
+      for (const btn of variantToggle.querySelectorAll('button[data-classic]')) {
+        const active = (btn.dataset.classic === '1') === isClassic;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      }
+    }
+    if (variantDesc) {
+      variantDesc.textContent = isClassic ? VARIANT_DESC.classic : VARIANT_DESC.signature;
+    }
+    const levelsEl = field('levels');
+    const sizeEl = field('size');
+    const forcedEl = field('forcedCapture');
+    const sidewaysEl = field('menSideways');
+    const xrayEl = field('xrayAuto');
+    if (isClassic) {
+      if (levelsEl && +levelsEl.value > 1) store.set('saved3dLevels', +levelsEl.value);
+      if (sizeEl) sizeEl.value = '8';
+      if (levelsEl) levelsEl.value = '1';
+      if (forcedEl) forcedEl.checked = true;
+      if (sidewaysEl) sidewaysEl.checked = false;
+      if (xrayEl) xrayEl.checked = false;
+    } else if (restoreLevels) {
+      const savedLevels = Math.max(2, +store.get('saved3dLevels') || 2);
+      if (levelsEl && +levelsEl.value <= 1) levelsEl.value = String(savedLevels);
+    }
+    updateSetupLabels();
+    updateRecordBanner();
+  };
   /** The row (label) wrapping a control — works for radio groups too. */
   const rowOf = (ctrl) => {
     const el = ctrl && (ctrl.closest ? ctrl : ctrl[0]);
@@ -105,8 +168,10 @@ export function initMenu({ store, getTheme = null, onStart }) {
       else if (input.type === 'radio') input.checked = String(v) === input.value;
       else input.value = v;
     }
+    syncVariantUi(!!store.get('classic'));
     toggleCpu();
     updateSetupLabels();
+    updateRecordBanner();
   };
   const toggleCpu = () => {
     const mode = field('mode')?.value ?? store.get('mode');
@@ -117,10 +182,18 @@ export function initMenu({ store, getTheme = null, onStart }) {
     form.querySelectorAll('.auto-only').forEach((r) => r.classList.toggle('hidden', !auto));
     rowOf(field('humanSide'))?.classList.toggle('hidden', auto);
     rowOf(field('difficulty'))?.classList.toggle('hidden', auto);
+    updateRecordBanner();
   };
   form
     .querySelectorAll('input[name=mode], select[name=mode]')
     .forEach((r) => r.addEventListener('change', toggleCpu));
+  field('difficulty')?.addEventListener('change', updateRecordBanner);
+  variantToggle?.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-classic]');
+    if (!btn) return;
+    const nextClassic = btn.dataset.classic === '1';
+    syncVariantUi(nextClassic, { restoreLevels: !nextClassic });
+  });
   for (const name of ['levels', 'size']) {
     field(name)?.addEventListener('change', updateSetupLabels);
     field(name)?.addEventListener('input', updateSetupLabels);
@@ -135,12 +208,23 @@ export function initMenu({ store, getTheme = null, onStart }) {
         if (input.checked) data[input.name] = input.value;
       } else data[input.name] = input.type === 'number' ? +input.value : input.value;
     }
+    const classic = Boolean(data.classic);
+    if (classic) {
+      data.size = 8;
+      data.levels = 1;
+      data.forcedCapture = true;
+      data.menSideways = false;
+      data.xrayAuto = false;
+    } else if (+data.levels > 1) {
+      store.set('saved3dLevels', +data.levels);
+    }
     for (const k of Object.keys(data)) {
       if (k === 'theme' && getTheme) continue;
       store.set(k, data[k]);
     }
     api.hide();
     onStart({
+      classic,
       mode: data.mode ?? store.get('mode') ?? 'cpu',
       humanSide: +(data.humanSide ?? store.get('humanSide') ?? 0),
       difficulty: data.difficulty ?? store.get('difficulty') ?? 'medium',
@@ -149,8 +233,8 @@ export function initMenu({ store, getTheme = null, onStart }) {
       blackDifficulty:
         data.blackDifficulty ?? store.get('blackDifficulty') ?? data.difficulty ?? 'medium',
       setup: data.setup ?? store.get('setup') ?? 'standard',
-      size: +(data.size ?? store.get('size')) || 8,
-      levels: +(data.levels ?? store.get('levels')) || 2,
+      size: classic ? 8 : +(data.size ?? store.get('size')) || 8,
+      levels: classic ? 1 : +(data.levels ?? store.get('levels')) || 2,
       redName: data.redName || store.get('redName') || 'Red',
       blackName: data.blackName || store.get('blackName') || 'Black',
       theme: normalizeThemeId(data.theme ?? (getTheme ? getTheme() : store.get('theme'))),
@@ -162,6 +246,7 @@ export function initMenu({ store, getTheme = null, onStart }) {
       prefill();
       el.classList.remove('hidden');
       cancel.disabled = !api.canCancel;
+      startBtn?.focus();
     },
     hide() {
       el.classList.add('hidden');
@@ -172,6 +257,14 @@ export function initMenu({ store, getTheme = null, onStart }) {
     canCancel: false,
   };
   cancel.addEventListener('click', () => api.hide());
+  helpBtn?.addEventListener('click', () => onHelp?.());
+  resetBtn?.addEventListener('click', () => {
+    onReset?.();
+    prefill();
+  });
+  el.addEventListener('click', (e) => {
+    if (e.target === el && api.canCancel) api.hide();
+  });
   prefill();
   return api;
 }
