@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Dark rounded badge -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0d1220" stroke="#3b4f78" stroke-width="2.5" />
+  <!-- Lower isometric checker plane -->
+  <polygon points="32,33 54,44 32,55 10,44" fill="#1e2c4a" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Upper isometric checker plane -->
+  <polygon points="32,14 54,25 32,36 10,25" fill="#2a3f69" stroke="#79c0ff" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Red checker disc on upper plane -->
+  <ellipse cx="32" cy="24" rx="11" ry="6" fill="#cf2a34" />
+  <ellipse cx="32" cy="21" rx="11" ry="6" fill="#ff6b6b" stroke="#ffd666" stroke-width="2" />
+  <!-- Bold golden crown dot on top of king -->
+  <circle cx="32" cy="21" r="3.2" fill="#ffd666" />
+</svg>

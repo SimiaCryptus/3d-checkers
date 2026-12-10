@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141b2e" />
+      <stop offset="100%" stop-color="#0a0d14" />
+    </linearGradient>
+    <linearGradient id="redTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff7875" />
+      <stop offset="100%" stop-color="#d9363e" />
+    </linearGradient>
+    <linearGradient id="redSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a81d26" />
+      <stop offset="50%" stop-color="#cf2a34" />
+      <stop offset="100%" stop-color="#87141d" />
+    </linearGradient>
+    <linearGradient id="darkTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#687ba1" />
+      <stop offset="100%" stop-color="#323f59" />
+    </linearGradient>
+    <linearGradient id="darkSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1b2233" />
+      <stop offset="50%" stop-color="#2e3b54" />
+      <stop offset="100%" stop-color="#141926" />
+    </linearGradient>
+    <linearGradient id="goldCrown" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff1b8" />
+      <stop offset="100%" stop-color="#f0b429" />
+    </linearGradient>
+    <linearGradient id="jumpArc" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#58a6ff" />
+      <stop offset="50%" stop-color="#56d364" />
+      <stop offset="100%" stop-color="#f0b429" />
+    </linearGradient>
+  </defs>
+
+  <!-- Self-contained rounded badge -->
+  <rect x="16" y="16" width="480" height="480" rx="104" fill="url(#bg)" stroke="#344568" stroke-width="6" />
+  <rect x="24" y="24" width="464" height="464" rx="96" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2" />
+
+  <!-- Vertical 3D Lattice Corner Struts (planes cy = 374, 266, 158; half-w = 148, half-h = 70) -->
+  <g stroke="#58a6ff" stroke-opacity="0.30" stroke-width="3.5" stroke-dasharray="7 7">
+    <line x1="256" y1="88" x2="256" y2="304" />
+    <line x1="108" y1="158" x2="108" y2="374" />
+    <line x1="404" y1="158" x2="404" y2="374" />
+    <line x1="256" y1="228" x2="256" y2="444" />
+  </g>
+
+  <!-- ==================== BOTTOM PLANE (cy = 374) ==================== -->
+  <g>
+    <polygon points="108,374 256,444 404,374 404,384 256,454 108,384" fill="#141c2e" stroke="#2c3e61" stroke-width="2" stroke-linejoin="round" />
+    <polygon points="256,304 404,374 256,444 108,374" fill="#182238" stroke="#3f5a8a" stroke-width="3" stroke-linejoin="round" />
+    <polygon points="256,304 330,339 256,374 182,339" fill="#253454" />
+    <polygon points="256,374 330,409 256,444 182,409" fill="#253454" />
+    <line x1="182" y1="339" x2="330" y2="409" stroke="#3f5a8a" stroke-width="2" stroke-opacity="0.7" />
+    <line x1="330" y1="339" x2="182" y2="409" stroke="#3f5a8a" stroke-width="2" stroke-opacity="0.7" />
+  </g>
+
+  <!-- Red Piece on Bottom-Left Cell (cx=182, cy=374) -->
+  <g>
+    <ellipse cx="182" cy="376" rx="34" ry="16" fill="#080b12" fill-opacity="0.55" />
+    <path d="M 150 360 V 373 A 32 15 0 0 0 214 373 V 360 Z" fill="url(#redSide)" />
+    <ellipse cx="182" cy="360" rx="32" ry="15" fill="url(#redTop)" stroke="#ffb3b0" stroke-width="2" />
+    <ellipse cx="182" cy="360" rx="19" ry="9" fill="none" stroke="#ffccc7" stroke-opacity="0.5" stroke-width="2" />
+  </g>
+
+  <!-- ==================== MIDDLE PLANE (cy = 266) ==================== -->
+  <g>
+    <polygon points="108,266 256,336 404,266 404,276 256,346 108,276" fill="#172136" stroke="#3b5485" stroke-width="2" stroke-linejoin="round" />
+    <polygon points="256,196 404,266 256,336 108,266" fill="#1c2842" fill-opacity="0.93" stroke="#58a6ff" stroke-opacity="0.80" stroke-width="3" stroke-linejoin="round" />
+    <polygon points="182,231 256,266 182,301 108,266" fill="#2a3c61" fill-opacity="0.93" />
+    <polygon points="330,231 404,266 330,301 256,266" fill="#2a3c61" fill-opacity="0.93" />
+    <line x1="182" y1="231" x2="330" y2="301" stroke="#58a6ff" stroke-width="2" stroke-opacity="0.45" />
+    <line x1="330" y1="231" x2="182" y2="301" stroke="#58a6ff" stroke-width="2" stroke-opacity="0.45" />
+  </g>
+
+  <!-- Dark/Steel Opponent Piece on Middle Front-Center Cell (cx=256, cy=298) — 100% unobstructed -->
+  <g>
+    <ellipse cx="256" cy="300" rx="34" ry="16" fill="#080b12" fill-opacity="0.55" />
+    <path d="M 224 284 V 297 A 32 15 0 0 0 288 297 V 284 Z" fill="url(#darkSide)" />
+    <ellipse cx="256" cy="284" rx="32" ry="15" fill="url(#darkTop)" stroke="#a8bee6" stroke-width="2.2" />
+    <ellipse cx="256" cy="284" rx="19" ry="9" fill="none" stroke="#d4e2fa" stroke-opacity="0.45" stroke-width="2" />
+  </g>
+
+  <!-- ==================== TOP PLANE (cy = 158) ==================== -->
+  <g>
+    <polygon points="108,158 256,228 404,158 404,168 256,238 108,168" fill="#1b2740" stroke="#4f74b3" stroke-width="2" stroke-linejoin="round" />
+    <polygon points="256,88 404,158 256,228 108,158" fill="#21304f" fill-opacity="0.92" stroke="#79c0ff" stroke-width="3.5" stroke-linejoin="round" />
+    <polygon points="256,88 330,123 256,158 182,123" fill="#324873" fill-opacity="0.94" />
+    <polygon points="256,158 330,193 256,228 182,193" fill="#324873" fill-opacity="0.94" />
+    <line x1="182" y1="123" x2="330" y2="193" stroke="#79c0ff" stroke-width="2" stroke-opacity="0.5" />
+    <line x1="330" y1="123" x2="182" y2="193" stroke="#79c0ff" stroke-width="2" stroke-opacity="0.5" />
+  </g>
+
+  <!-- Glowing 3D Multi-Level Capture Arc leaping from Bottom Red Piece over Middle Piece to Top King -->
+  <path
+    d="M 182 346 C 168 254, 218 178, 294 148"
+    fill="none"
+    stroke="url(#jumpArc)"
+    stroke-width="8.5"
+    stroke-linecap="round"
+    stroke-dasharray="14 10"
+  />
+  <!-- Destination landing ring on Top-Right Cell (cx=330, cy=158) -->
+  <ellipse cx="330" cy="158" rx="41" ry="19.5" fill="none" stroke="#56d364" stroke-width="4" stroke-opacity="0.88" />
+
+  <!-- Red Crowned King Piece on Top-Right Cell (cx=330, cy=158) -->
+  <g>
+    <ellipse cx="330" cy="158" rx="35" ry="16.5" fill="#080b12" fill-opacity="0.55" />
+    <!-- Double-stacked King checker discs -->
+    <path d="M 297 142 V 155 A 33 15.5 0 0 0 363 155 V 142 Z" fill="url(#redSide)" />
+    <ellipse cx="330" cy="142" rx="33" ry="15.5" fill="#cf2a34" stroke="#ff9c99" stroke-width="1.5" />
+    <path d="M 297 128 V 140 A 33 15.5 0 0 0 363 140 V 128 Z" fill="url(#redSide)" />
+    <ellipse cx="330" cy="128" rx="33" ry="15.5" fill="url(#redTop)" stroke="#ffd666" stroke-width="2.5" />
+    <!-- Crisp Golden Crown Emblem on King -->
+    <path d="M 311 132 L 315 113 L 324 123 L 330 109 L 336 123 L 345 113 L 349 132 Z" fill="url(#goldCrown)" stroke="#8c5a00" stroke-width="2" stroke-linejoin="round" />
+  </g>
+</svg>
