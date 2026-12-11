@@ -32,6 +32,8 @@ import { toNotation, parseCell, fromNotation, cellName } from '../../src/engine/
 import { getGameResult, countPieces } from '../../src/engine/status.js';
 import { think } from '../../src/ai/search.js';
 
+configureBoard(8, 8);
+
 test('parity colouring gives 256 playable cells with a bijective packed index', () => {
   let count = 0;
   const seen = new Set();
@@ -54,7 +56,7 @@ test('STEP/JUMP tables land on playable cells and are symmetric', () => {
       const s = STEP[idx * NDIRS + d];
       if (s >= 0) {
         assert.ok(isPlayable(CX[s], CY[s], CZ[s]));
-        const back = d ^ (3 === d) ? d : d < 4 ? 3 - d : d < 8 ? 11 - d : 19 - d; // opposite direction
+        const back = d < 4 ? 3 - d : d < 8 ? 11 - d : 19 - d; // opposite direction
         assert.equal(STEP[s * NDIRS + back], idx);
       }
       const j = JUMP[idx * NDIRS + d];
@@ -85,7 +87,7 @@ test('multi-jump chain weaving through two level changes is forced and complete'
   assert.equal(moves.length, 1);
   const m = moves[0];
   assert.equal(m.captured.length, 3);
-  assert.equal(toNotation(m), 'c14xc36xe55xe74');
+  assert.equal(toNotation(m), 'c14xc36xe56xe74');
   assert.equal(m.becomesKing, false);
   const next = applyMove(state, m);
   assert.equal(next.board[toIdx(4, 6, 3)], RED_MAN);

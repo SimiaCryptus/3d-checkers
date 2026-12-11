@@ -1,93 +1,83 @@
 # 3D Checkers
 
-**Leap over rival pieces, chain multi-level captures, and crown kings across a
-stack of interconnected 3D boards.**
+[![CI](https://github.com/Simiacryptus/3d-checkers/actions/workflows/ci.yml/badge.svg)](https://github.com/Simiacryptus/3d-checkers/actions/workflows/ci.yml)
+[![Play on GitHub Pages](https://img.shields.io/badge/Play-GitHub%20Pages-brightgreen)](https://Simiacryptus.github.io/3d-checkers/)
+[![Cognotik Games](https://img.shields.io/badge/Arcade-Cognotik%20Games-blue)](https://games.cognotik.com/games/3d-checkers/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-yellow.svg)](LICENSE)
 
-## What is this?
+> **Move diagonally and leap over rival pieces to capture them across a stack of 3D boards, with camera slicing, X-ray views, and an AI opponent.**
 
-3D Checkers lifts the classic board game of diagonal jumps and captures into
-three dimensions. Instead of playing on a single flat grid, two sides face off
-across stacked horizontal boards — from a familiar 1-layer setup all the way up
-to an 8×8×8 cube of 256 playable squares. You can pick board widths from 4×4 to
-12×12, choose 1 to 8 vertical layers, and select Standard, Light, or Skirmish
-starting armies depending on whether you want a quick tactical duel or a large
-multi-level match.
+![3D Checkers screenshot](demo/series/01-cube-basics/screenshots/03-piece-selected-3d.png)
 
-On your turn, click one of your pieces and pick a highlighted destination.
-Regular pieces step diagonally forward onto neighboring empty squares — either
-on the same layer or one layer up or down — and capture rival pieces by leaping
-over them into an open square beyond. Reach the far side to crown a king that
-can roam freely in up to twelve 3D directions, and chain multiple jumps in a
-single turn that dive down, climb up, and snake through the heart of the stack.
-Win by capturing all of your opponent's pieces or leaving them with no legal
-move, and click any earlier turn in the move history to replay past positions.
+## Play Online
 
-## The idea in brief
+- **Play this repo (GitHub Pages):** https://Simiacryptus.github.io/3d-checkers/
+- **Play in the arcade:** https://games.cognotik.com/games/3d-checkers/
+- **Player guide & game overview:** See [`COGNOTIK.md`](COGNOTIK.md).
 
-On a flat checkerboard, playable dark squares alternate in a neat criss-cross
-pattern so every piece moves diagonally from dark square to dark square. 3D
-Checkers extends that same alternating pattern upward through every floor of the
-stack: each playable square connects diagonally to neighbors on its own level as
-well as the levels directly above and below. One simple rule keeps the game
-instantly readable while opening up surprise attacks from overhead and
-underneath.
+## Quick Start (Local Development)
 
-Because a solid cube of pieces can be tricky to inspect on a flat screen, the
-game pairs those rules with interactive view tools. **Exploded** view spreads
-the stack apart with an adjustable gap between floors, **Slice** mode spotlights
-a single horizontal layer and dims the rest, and **X-ray** mode automatically
-fades away unrelated squares and pieces whenever you select a piece so its legal
-moves and jump paths stand out clearly.
+Requires **Node.js 20+** ([download here](https://nodejs.org/)).
 
-## Why it's interesting
+```bash
+git clone https://github.com/Simiacryptus/3d-checkers.git
+cd 3d-checkers
+./setup
+./serve
+```
 
-- **Easy to learn, deep in three dimensions.** The core moves take seconds to
-  pick up, yet adding height gives regular pieces four diagonal directions and
-  kings twelve. Jump chains that drop down a level and climb back up create
-  combos that never happen on a flat board.
-- **Built-in 3D view tools.** Smooth drag-to-orbit camera controls, five quick
-  camera presets (Red, Black, Top, Iso, Side), an explode slider, a level gap
-  control, and glowing capture arcs keep even a dense multi-level board easy to
-  read at a glance.
-- **Flexible match formats.** Challenge a computer opponent at Easy, Medium, or
-  Hard difficulty, play head-to-head on the same screen with optional automatic
-  180° camera flips between turns, or watch a computer-vs-computer match with
-  pause and single-step controls.
-- **Customizable look and feel.** Switch between built-in dark and light themes
-  from the swatch picker, or open the Appearance studio to tune piece finishes,
-  board transparency, king glow, highlight colors, depth fog, and lighting live.
+Open **http://localhost:8080** in your browser.
+_(On Windows PowerShell/CMD, run `npm run setup` and `npm run serve`.)_
 
-## Who might enjoy this
+## Fork & Make It Yours
 
-- Players who enjoy head-to-head strategy games and want to see how diagonal
-  jumps and king-making change when pieces can move up and down as well as
-  across.
-- Puzzle and spatial-thinking fans who love spotting sneaky multi-step combos
-  and experimenting with optional twists like sideways-stepping pieces or
-  relaxed forced-capture rules.
-- Anyone curious to spin, slice open, and play inside a tactile 3D board right
-  in their browser.
+This repo is designed to be forked, customized, and self-hosted for free on GitHub Pages:
 
-## Playing a game
+1. Click **Fork** at the top right of this repository.
+2. In your fork, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Push any change to `main` — your live playable version will automatically deploy to `https://<your-username>.github.io/3d-checkers/`!
 
-Click pieces and highlighted squares to move, drag anywhere on the board to
-orbit the camera, and scroll to zoom. Keyboard shortcuts keep navigation snappy:
-press `E` to toggle exploded view, `X` for X-ray mode, `[` and `]` to step
-through levels, `F` to flip the camera, `1`–`5` for camera presets, `U` to undo,
-`P` and `.` to pause or step during autoplay, `T` to cycle themes, and `Esc` to
-open the New Game menu.
+### Easy First Tweaks (5-Minute Experiments)
 
-Open **Menu** at any time to configure the game mode, your side, computer
-difficulty, board size, level count, starting setup, quiet-move draw limit, and
-rule variants. Your chosen configuration lives directly in the page URL, so any
-custom setup can be bookmarked or shared with a single link. No installs or
-accounts are needed — just open and play in your browser.
+- **Change the colors:** Edit [`theme.themecad.js`](theme.themecad.js) and run `npm run solve:theme` to regenerate `styles/tokens.css` and `styles/themes.js`.
+- **Tune AI thinking depth & timing:** Adjust `maxDepth`, `timeMs`, and `jitter` in [`src/ai/difficulty.js`](src/ai/difficulty.js) or heuristic weights in [`src/ai/evaluate.js`](src/ai/evaluate.js).
+- **Adjust 3D layer spacing:** Change `DEFAULT_LEVEL_GAP` in [`src/core/constants.js`](src/core/constants.js) to spread or compress the exploded cube view.
+- **Experiment with board setups or rules:** Explore [`src/engine/setups.js`](src/engine/setups.js) and [`src/engine/moves.js`](src/engine/moves.js), and add unit tests in [`tests/engine/engine.test.js`](tests/engine/engine.test.js).
 
-## Have an idea? Make it real on GitHub
+## Project Map
 
-3D Checkers is open source on
-[GitHub](https://github.com/Simiacryptus/3d-checkers). Whether you spotted a
-bug, want to share feedback, have a wild idea for a new rule or board shape, or
-want to fork the project and build your own twist into a playable game, you are
-warmly welcome to jump in — opening an issue with a rough idea (no coding
-required) is just as welcome as a pull request.
+```text
+├── index.html          # Main entry page & zero-FOUC theme boot
+├── src/
+│   ├── engine/         # Pure 3D board, move generation, setups & rules (unit-tested)
+│   ├── ai/             # Minimax/alpha-beta search, evaluation & Web Worker
+│   ├── render/         # Three.js lattice, piece meshes, highlights & picking
+│   ├── game/           # GameController coordinating turns, undo & AI
+│   ├── ui/             # Menus, side panel, style picker & camera controls
+│   ├── core/           # Constants, store, event bus & theme sync
+│   └── main.js         # App bootstrap
+├── styles/             # ThemeCAD tokens & UI stylesheets
+├── tests/              # Fast unit tests (run with ./test)
+├── e2e/                # Playwright browser tests & demo scripts
+├── theme.themecad.js   # ThemeCAD color palette definitions
+├── COGNOTIK.md         # Player-facing arcade description
+├── scripts/build.mjs   # Zero-dependency static bundler for dist/
+├── setup / serve / build / test / check  # Standard lifecycle scripts
+└── .github/workflows/  # CI validation & GitHub Pages auto-deploy
+```
+
+## Scripts
+
+| Command   | Windows / npm   | What it does                                            |
+| :-------- | :-------------- | :------------------------------------------------------ |
+| `./setup` | `npm run setup` | Checks Node version and installs dev dependencies       |
+| `./serve` | `npm run serve` | Starts local dev server at `http://localhost:8080`      |
+| `./test`  | `npm test`      | Runs fast unit tests (`./test --coverage` for coverage) |
+| `./build` | `npm run build` | Builds standalone static bundle in `dist/`              |
+| `./check` | `npm run check` | Runs format, lint, ThemeCAD check, tests, and build     |
+
+## Contributing & License
+
+Ideas, bug reports, AI improvements, and pull requests are all welcome! See [`CONTRIBUTING.md`](CONTRIBUTING.md) for a beginner-friendly walkthrough.
+
+Licensed under the [Apache License 2.0](LICENSE).

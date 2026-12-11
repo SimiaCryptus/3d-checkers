@@ -57,7 +57,7 @@ body {
   pointer-events: none;
 }
 
-#hud>* {
+#hud > * {
   pointer-events: auto;
 }
 
@@ -548,7 +548,11 @@ kbd {
   display: inline-block;
   padding: 1px 6px;
   border-radius: 4px;
-  font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font:
+    11px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
   background: color-mix(in oklab, var(--fg) 10%, transparent);
   border: 1px solid var(--border);
   color: var(--fg);
@@ -648,7 +652,7 @@ legend {
   cursor: default;
 }
 
-.style-dialog label.row>span:first-child {
+.style-dialog label.row > span:first-child {
   flex: 1;
 }
 

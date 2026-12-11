@@ -69,7 +69,8 @@ export function registerMultiplayer({
     }
     const mySeat = roomCtx.players.findIndex((p) => p.uid === roomCtx.myUid);
     const assignedSide = mySeat === 0 || mySeat === 1 ? seatToSide(mySeat) : -1;
-    const opponentPlayer = roomCtx.players.find((p, i) => (i === 0 || i === 1) && p.uid !== roomCtx.myUid) || null;
+    const opponentPlayer =
+      roomCtx.players.find((p, i) => (i === 0 || i === 1) && p.uid !== roomCtx.myUid) || null;
     onUiUpdate({
       ...roomCtx,
       mySeat,
@@ -83,10 +84,13 @@ export function registerMultiplayer({
     });
   }
 
-  bus.on('moveMade', ({ move, prev, state, notation, remote }) => {
+  bus.on('moveMade', ({ prev, state, notation, remote }) => {
     if (!roomCtx || game.config?.mode !== 'mp') return;
     // Clear any stale draw offer once a move is played
-    if (roomCtx.pendingDrawPly != null || roomCtx.drawOfferedByMe) {
+    if (
+      (roomCtx.pendingDrawPly !== null && roomCtx.pendingDrawPly !== undefined) ||
+      roomCtx.drawOfferedByMe
+    ) {
       roomCtx.pendingDrawPly = null;
       roomCtx.drawOfferedByMe = false;
       notifyUi();
@@ -197,7 +201,10 @@ export function registerMultiplayer({
         (mySeat === 0 || mySeat === 1)
       ) {
         game.localSide = seatToSide(mySeat);
-        scene.setClassicCamera(!!roomCtx.settings.classic, game.localSide === BLACK ? 'black' : 'red');
+        scene.setClassicCamera(
+          !!roomCtx.settings.classic,
+          game.localSide === BLACK ? 'black' : 'red'
+        );
         toast('Opponent joined — match started!');
       }
       notifyUi();
@@ -282,13 +289,19 @@ export function registerMultiplayer({
     offerDraw: () => {
       if (!roomCtx || game.status !== 'playing' || game.localSide < 0) return;
       const ply = game.state.ply;
-      mp.send('draw:offer', { round: roomCtx.round, ply }, { claimKey: `draw:${roomCtx.round}:${ply}` });
+      mp.send(
+        'draw:offer',
+        { round: roomCtx.round, ply },
+        { claimKey: `draw:${roomCtx.round}:${ply}` }
+      );
       roomCtx.drawOfferedByMe = true;
       toast('Draw offer sent');
       notifyUi();
     },
     respondDraw: (accept) => {
-      if (!roomCtx || roomCtx.pendingDrawPly == null) return;
+      if (!roomCtx || roomCtx.pendingDrawPly === null || roomCtx.pendingDrawPly === undefined) {
+        return;
+      }
       const ply = roomCtx.pendingDrawPly;
       mp.send(
         'draw:respond',

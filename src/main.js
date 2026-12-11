@@ -555,36 +555,36 @@ const themeSync = createThemeSync({
 
 stylePanel = initStylePanel({ store, themeSync, onApply: applyStyle });
 controls = initViewControls({
-   view,
-   scene,
-   setExplode,
-   setFocusLevel,
-   setXray,
-   setGap,
-   setTheme: (t) => stylePanel.setTheme(t),
-   getTheme: () => stylePanel.getTheme(),
+  view,
+  scene,
+  setExplode,
+  setFocusLevel,
+  setXray,
+  setGap,
+  setTheme: (t) => stylePanel.setTheme(t),
+  getTheme: () => stylePanel.getTheme(),
 });
 applyStyle(stylePanel.current());
 document.getElementById('btn-style')?.addEventListener('click', () => stylePanel.show());
 // Live link with styles/theme_design.html: the designer can push exported CSS
 // (colour + scene tokens) or switch themes in every open game tab.
 if (typeof BroadcastChannel !== 'undefined') {
-   const themeChannel = new BroadcastChannel('checkers3d-theme');
-   let liveCss = null;
-   themeChannel.onmessage = ({ data }) => {
-     if (data?.type === 'css') {
-       if (!liveCss) {
-         liveCss = document.createElement('style');
-         liveCss.id = 'theme-live';
-         document.head.appendChild(liveCss);
-       }
-       liveCss.textContent = data.css || '';
-       invalidateSceneStyles();
-       stylePanel.apply();
-     } else if (data?.type === 'theme' && data.name) {
-       stylePanel.setTheme(data.name, true);
-     }
-   };
+  const themeChannel = new BroadcastChannel('checkers3d-theme');
+  let liveCss = null;
+  themeChannel.onmessage = ({ data }) => {
+    if (data?.type === 'css') {
+      if (!liveCss) {
+        liveCss = document.createElement('style');
+        liveCss.id = 'theme-live';
+        document.head.appendChild(liveCss);
+      }
+      liveCss.textContent = data.css || '';
+      invalidateSceneStyles();
+      stylePanel.apply();
+    } else if (data?.type === 'theme' && data.name) {
+      stylePanel.setTheme(data.name, true);
+    }
+  };
 }
 
 const helpModal = initHelpModal();
@@ -732,7 +732,13 @@ addEventListener('keydown', (e) => {
   }
 
   // While a modal is open, don't trigger background gameplay shortcuts.
-  if (helpModal.isOpen() || isConfirmOpen() || isGameOverOpen() || stylePanel.isOpen() || menu.isOpen()) {
+  if (
+    helpModal.isOpen() ||
+    isConfirmOpen() ||
+    isGameOverOpen() ||
+    stylePanel.isOpen() ||
+    menu.isOpen()
+  ) {
     return;
   }
 

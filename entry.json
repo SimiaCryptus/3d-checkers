@@ -1,23 +1,23 @@
 {
-    "id": "3d-checkers",
-    "title": "3D Checkers",
-    "category": "game",
-    "href": "index.html",
-    "readme": "README.md",
-    "video": "demo/demo.mp4",
-    "thumbnail": "logo.svg",
-    "screenshots": [
-        "demo/series/01-cube-basics/screenshots/03-piece-selected-3d.png",
-        "demo/series/02-views-and-cameras/screenshots/01-iso-exploded.png",
-        "demo/series/02-views-and-cameras/screenshots/02-compact-cube.png",
-        "demo/series/02-views-and-cameras/screenshots/03-slice-level-2.png",
-        "demo/series/02-views-and-cameras/screenshots/04-xray-selection.png",
-        "demo/series/03-modes-and-autoplay/screenshots/02-autoplay-live.png"
-    ],
-    "display": "catalog-display.js",
-    "order": 3,
-    "section": "games",
-    "icon": "3D",
-    "launchLabel": "Open 3D Checkers",
-    "pitch": "Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or X-ray the stack to spot multi-level jump chains against a computer opponent or a friend."
+  "id": "3d-checkers",
+  "title": "3D Checkers",
+  "category": "game",
+  "href": "index.html",
+  "readme": "COGNOTIK.md",
+  "video": "demo/demo.mp4",
+  "thumbnail": "logo.svg",
+  "screenshots": [
+    "demo/series/01-cube-basics/screenshots/03-piece-selected-3d.png",
+    "demo/series/02-views-and-cameras/screenshots/01-iso-exploded.png",
+    "demo/series/02-views-and-cameras/screenshots/02-compact-cube.png",
+    "demo/series/02-views-and-cameras/screenshots/03-slice-level-2.png",
+    "demo/series/02-views-and-cameras/screenshots/04-xray-selection.png",
+    "demo/series/03-modes-and-autoplay/screenshots/02-autoplay-live.png"
+  ],
+  "display": "catalog-display.js",
+  "order": 3,
+  "section": "games",
+  "icon": "3D",
+  "launchLabel": "Open 3D Checkers",
+  "pitch": "Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or X-ray the stack to spot multi-level jump chains against a computer opponent or a friend."
 }

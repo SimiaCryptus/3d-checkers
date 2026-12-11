@@ -126,7 +126,11 @@ export function initSidePanel({
       return;
     }
 
-    if (mpState.pendingDrawPly != null && game.status === 'playing') {
+    if (
+      mpState.pendingDrawPly !== null &&
+      mpState.pendingDrawPly !== undefined &&
+      game.status === 'playing'
+    ) {
       mpBanner.classList.remove('hidden');
       mpBanner.innerHTML = `
         <div class="mp-msg">Opponent offered a draw</div>
@@ -136,7 +140,9 @@ export function initSidePanel({
         </div>
       `;
       mpBanner.querySelector('#mp-draw-accept')?.addEventListener('click', () => onAcceptDraw?.());
-      mpBanner.querySelector('#mp-draw-decline')?.addEventListener('click', () => onDeclineDraw?.());
+      mpBanner
+        .querySelector('#mp-draw-decline')
+        ?.addEventListener('click', () => onDeclineDraw?.());
       return;
     }
 

@@ -58,7 +58,8 @@ function initThemePicker({ setTheme, getTheme: getCurrentTheme }) {
   let host = document.getElementById('theme-picker');
   if (!host) {
     const level = document.getElementById('level');
-    const parent = document.getElementById('view-controls') || level?.closest('label')?.parentElement;
+    const parent =
+      document.getElementById('view-controls') || level?.closest('label')?.parentElement;
     if (!parent) return null;
     host = document.createElement('div');
     host.id = 'theme-picker';
@@ -234,9 +235,9 @@ export function initViewControls({
         b.classList.toggle(
           'active',
           (m === 'compact' && view.explode < 0.05) ||
-          (m === 'exploded' && view.explode >= 0.05) ||
-          (m === 'slice' && view.focusLevel >= 0) ||
-          (m === 'xray' && view.xrayOn)
+            (m === 'exploded' && view.explode >= 0.05) ||
+            (m === 'slice' && view.focusLevel >= 0) ||
+            (m === 'xray' && view.xrayOn)
         );
       }
     }
