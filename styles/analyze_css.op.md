@@ -254,7 +254,6 @@ them and the guide prints them in §12). Requirements:
   `:root` colours itself.
 - Keep it to a screenful. No layout framework, no images.
 
-
 ---
 
 ## 3. The harness document (`theme-doc`)
@@ -588,8 +587,21 @@ a {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>... — theme designer harness</title>
     <style>
-      html, body { margin: 0; height: 100%; background: #15181f; color: #e8ecf3; font: 14px/1.4 system-ui, sans-serif; }
-      point-cad { display: block; width: 100%; height: 100%; }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #15181f;
+        color: #e8ecf3;
+        font:
+          14px/1.4 system-ui,
+          sans-serif;
+      }
+      point-cad {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
     </style>
   </head>
   <body>
@@ -600,24 +612,24 @@ a {
     <pre id="boot-error"></pre>
 
     <script type="application/json" id="theme-doc">
-        {
-          "generator": "analyze.op",
-          "generated": "2025-01-01T00:00:00Z",
-          "pcad": "# theme_design — one colour model, two themes\nspace oklab\nunits none deg\ngamut srgb\n…",
-          "doc": {
-            "project": "My app",
-            "prefix": "color-",
-            "format": "oklch",
-            "scope": ":root",
-            "switchMode": "media,attribute",
-            "defaultTheme": "",
-            "fallback": false,
-            "preview": {
-              "html": "<h2>Sample page</h2>…",
-              "css": "body { background: var(--color-canvas, #fdfcf9); … }"
-            }
+      {
+        "generator": "analyze.op",
+        "generated": "2025-01-01T00:00:00Z",
+        "pcad": "# theme_design — one colour model, two themes\nspace oklab\nunits none deg\ngamut srgb\n…",
+        "doc": {
+          "project": "My app",
+          "prefix": "color-",
+          "format": "oklch",
+          "scope": ":root",
+          "switchMode": "media,attribute",
+          "defaultTheme": "",
+          "fallback": false,
+          "preview": {
+            "html": "<h2>Sample page</h2>…",
+            "css": "body { background: var(--color-canvas, #fdfcf9); … }"
           }
         }
+      }
     </script>
 
     <script type="module">
@@ -666,4 +678,3 @@ a {
   `loaded embedded sketch` line). Escape `"`, `\` and newlines in
   `pcad`, and `</` as `<\/`.
   those in §4; `index.html` must open with no errors in the log.
-

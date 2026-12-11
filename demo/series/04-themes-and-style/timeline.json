@@ -65,12 +65,7 @@
         "badge": "Episode 4",
         "title": "Themes & Live Studio Lighting",
         "subtitle": "Explore twelve ThemeCAD OKLCH themes and fine-tune live 3D materials, transparency, and lighting.",
-        "commands": [
-          "12 Themes (T)",
-          "Dark & Light",
-          "Style… Studio",
-          "Live Materials"
-        ],
+        "commands": ["12 Themes (T)", "Dark & Light", "Style… Studio", "Live Materials"],
         "theme": "system"
       },
       "id": 1,

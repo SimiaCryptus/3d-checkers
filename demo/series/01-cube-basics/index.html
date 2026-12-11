@@ -1,71 +1,127 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="mainMenu" data-default-theme="mainMenu">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Episode 1 — The 3D Board &amp; First Moves</title>
-  <meta name="demo-duration" content="77.1s" />
-  <meta name="demo-tts-provider" content="elevenlabs" />
-  <meta name="demo-cue-count" content="8" />
-  <meta name="demo-timeline" content="timeline.json" />
-  <link rel="stylesheet" href="../../themes.css" />
-  <link rel="stylesheet" href="../../demo.css" />
-  <script src="../../theme.js"></script>
-</head>
-<body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <div class="site-header-top">
-        <nav class="breadcrumbs"><a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a></nav>
-        <label class="theme-picker">Theme <select id="demo-theme-select" aria-label="Color theme"></select></label>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Episode 1 — The 3D Board &amp; First Moves</title>
+    <meta name="demo-duration" content="77.1s" />
+    <meta name="demo-tts-provider" content="elevenlabs" />
+    <meta name="demo-cue-count" content="8" />
+    <meta name="demo-timeline" content="timeline.json" />
+    <link rel="stylesheet" href="../../themes.css" />
+    <link rel="stylesheet" href="../../demo.css" />
+    <script src="../../theme.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="site-header-top">
+          <nav class="breadcrumbs">
+            <a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a>
+          </nav>
+          <label class="theme-picker"
+            >Theme
+            <select id="demo-theme-select" aria-label="Color theme"></select
+          ></label>
+        </div>
+        <h1>Episode 1 — The 3D Board &amp; First Moves</h1>
+        <ul class="meta-list">
+          <li><strong>Generated:</strong> 2026-12-10T18:50:22.313Z</li>
+          <li><strong>Tests:</strong> 1/1 passed</li>
+          <li><strong>Screenshots:</strong> 6</li>
+          <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
+          <li>
+            <strong>Video:</strong> <a href="video.mp4">video.mp4</a> (77.1s, 8 cues via
+            <code>elevenlabs</code>)
+          </li>
+          <li>
+            <strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a>
+          </li>
+        </ul>
       </div>
-      <h1>Episode 1 — The 3D Board &amp; First Moves</h1>
-      <ul class="meta-list">
-        <li><strong>Generated:</strong> 2026-12-10T18:50:22.313Z</li>
-        <li><strong>Tests:</strong> 1/1 passed</li>
-        <li><strong>Screenshots:</strong> 6</li>
-        <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
-        <li><strong>Video:</strong> <a href="video.mp4">video.mp4</a> (77.1s, 8 cues via <code>elevenlabs</code>)</li>
-        <li><strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a></li>
-      </ul>
-    </div>
-  </header>
-  <main>
-    <section class="video-section">
-      <h2>Narrated Video</h2>
-      <video class="video-player" controls preload="metadata" src="video.mp4">
-        <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
-      </video>
-      <p class="video-links">Download: <a href="video.mp4">video.mp4</a> · Subtitles: <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a></p>
-    </section>
-    <section class="report-section">
-      <h2>1. Episode 1: New game setup, 3D diagonal moves, CPU reply, and move history <span class="status-badge passed">PASS (77.4s)</span></h2>
+    </header>
+    <main>
+      <section class="video-section">
+        <h2>Narrated Video</h2>
+        <video class="video-player" controls preload="metadata" src="video.mp4">
+          <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
+        </video>
+        <p class="video-links">
+          Download: <a href="video.mp4">video.mp4</a> · Subtitles:
+          <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a>
+        </p>
+      </section>
+      <section class="report-section">
+        <h2>
+          1. Episode 1: New game setup, 3D diagonal moves, CPU reply, and move history
+          <span class="status-badge passed">PASS (77.4s)</span>
+        </h2>
         <figure class="screenshot-card">
-          <figcaption>The New Game modal lets you pick opponent mode, difficulty, army setup, board size, and level count.</figcaption>
-          <img src="screenshots/01-new-game-menu.png" alt="The New Game modal lets you pick opponent mode, difficulty, army setup, board size, and level count." loading="lazy" />
+          <figcaption>
+            The New Game modal lets you pick opponent mode, difficulty, army setup, board size, and
+            level count.
+          </figcaption>
+          <img
+            src="screenshots/01-new-game-menu.png"
+            alt="The New Game modal lets you pick opponent mode, difficulty, army setup, board size, and level count."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>An 8×8×4 skirmish board rendered in exploded view with Red ready to move first.</figcaption>
-          <img src="screenshots/02-opening-board.png" alt="An 8×8×4 skirmish board rendered in exploded view with Red ready to move first." loading="lazy" />
+          <figcaption>
+            An 8×8×4 skirmish board rendered in exploded view with Red ready to move first.
+          </figcaption>
+          <img
+            src="screenshots/02-opening-board.png"
+            alt="An 8×8×4 skirmish board rendered in exploded view with Red ready to move first."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>Selecting a Red piece highlights its legal 3D diagonal destinations across levels with X-ray focus.</figcaption>
-          <img src="screenshots/03-piece-selected-3d.png" alt="Selecting a Red piece highlights its legal 3D diagonal destinations across levels with X-ray focus." loading="lazy" />
+          <figcaption>
+            Selecting a Red piece highlights its legal 3D diagonal destinations across levels with
+            X-ray focus.
+          </figcaption>
+          <img
+            src="screenshots/03-piece-selected-3d.png"
+            alt="Selecting a Red piece highlights its legal 3D diagonal destinations across levels with X-ray focus."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>After Red moves and the CPU replies, both plies appear in the side-panel move list.</figcaption>
-          <img src="screenshots/04-after-cpu-reply.png" alt="After Red moves and the CPU replies, both plies appear in the side-panel move list." loading="lazy" />
+          <figcaption>
+            After Red moves and the CPU replies, both plies appear in the side-panel move list.
+          </figcaption>
+          <img
+            src="screenshots/04-after-cpu-reply.png"
+            alt="After Red moves and the CPU replies, both plies appear in the side-panel move list."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>Clicking any move in the history list previews that exact earlier board state.</figcaption>
-          <img src="screenshots/05-history-preview.png" alt="Clicking any move in the history list previews that exact earlier board state." loading="lazy" />
+          <figcaption>
+            Clicking any move in the history list previews that exact earlier board state.
+          </figcaption>
+          <img
+            src="screenshots/05-history-preview.png"
+            alt="Clicking any move in the history list previews that exact earlier board state."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>Undo rewinds both the CPU reply and your last move so you can try a different line.</figcaption>
-          <img src="screenshots/06-after-undo.png" alt="Undo rewinds both the CPU reply and your last move so you can try a different line." loading="lazy" />
+          <figcaption>
+            Undo rewinds both the CPU reply and your last move so you can try a different line.
+          </figcaption>
+          <img
+            src="screenshots/06-after-undo.png"
+            alt="Undo rewinds both the CPU reply and your last move so you can try a different line."
+            loading="lazy"
+          />
         </figure>
-    </section>
-  </main>
-  <footer class="site-footer">Generated by <code>3D Checkers</code> Playwright demo suite.</footer>
-</body>
+      </section>
+    </main>
+    <footer class="site-footer">
+      Generated by <code>3D Checkers</code> Playwright demo suite.
+    </footer>
+  </body>
 </html>

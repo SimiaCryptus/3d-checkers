@@ -65,13 +65,7 @@
         "badge": "Episode 2",
         "title": "Exploded, Slice & X-Ray Views",
         "subtitle": "Master the volumetric visualization tools and camera presets that make a 3D board effortless to read.",
-        "commands": [
-          "Compact (E)",
-          "Exploded & Gap",
-          "Slice ([ ])",
-          "X-Ray (X)",
-          "Cameras (1–5)"
-        ],
+        "commands": ["Compact (E)", "Exploded & Gap", "Slice ([ ])", "X-Ray (X)", "Cameras (1–5)"],
         "theme": "system"
       },
       "id": 1,

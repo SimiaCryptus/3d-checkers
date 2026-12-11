@@ -65,12 +65,7 @@
         "badge": "Episode 3",
         "title": "Board Scales, Variants & Autoplay",
         "subtitle": "Customize board dimensions and rules, then watch two AI engines battle in live CPU vs CPU autoplay.",
-        "commands": [
-          "6×6×3 Skirmish",
-          "Sideways Variant",
-          "CPU vs CPU",
-          "Pause & Step"
-        ],
+        "commands": ["6×6×3 Skirmish", "Sideways Variant", "CPU vs CPU", "Pause & Step"],
         "theme": "system"
       },
       "id": 1,

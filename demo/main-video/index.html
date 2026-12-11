@@ -1,41 +1,331 @@
-<!DOCTYPE html>
-<html lang="en" data-composition-variables='[{"id":"bgCanvas","type":"color","label":"Canvas","default":"#161820"},{"id":"bgSurface","type":"color","label":"Surface","default":"#1e212b"},{"id":"brandColor","type":"color","label":"Brand","default":"#5be698"},{"id":"accentColor","type":"color","label":"Accent","default":"#e7b952"},{"id":"textColor","type":"color","label":"Text","default":"#eaeef5"},{"id":"textMuted","type":"color","label":"Muted","default":"#b4bccb"}]'>
-<head>
-  <meta charset="utf-8" />
-  <title>3D Checkers — Main Demo Video</title>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-  <style>
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bgCanvas, #161820); overflow: hidden; }
-    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
-    .backdrop { position: absolute; inset: 0; background: var(--bgCanvas, #161820); z-index: 0; }
-  </style>
-</head>
-<body>
-  <div id="root" data-composition-id="main" data-start="0" data-duration="59.5" data-width="1920" data-height="1080">
-    <div class="backdrop"></div>
-    <div id="intro" class="clip" data-composition-id="intro" data-composition-src="compositions/intro.html" data-variable-values="{&quot;durationSec&quot;:3.2,&quot;eyebrow&quot;:&quot;Cognotik Games&quot;,&quot;title&quot;:&quot;3D Checkers&quot;,&quot;subtitle&quot;:&quot;Volumetric draughts, X-ray sightlines, and live AI.&quot;,&quot;badges&quot;:[&quot;8×8×8 3D Lattice&quot;,&quot;Slice &amp; X-Ray Views&quot;,&quot;12 ThemeCAD Palettes&quot;]}" data-start="0" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:20;"></div>
-    <video id="clip-1" class="clip" src="assets/clips/01-cube-basics.mp4" data-start="3.2" data-duration="10.4" data-media-start="29.06" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:10;"></video>
-    <video id="clip-2" class="clip" src="assets/clips/02-views-and-cameras.mp4" data-start="13.6" data-duration="16.2" data-media-start="15.353" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:11;"></video>
-    <video id="clip-3" class="clip" src="assets/clips/03-modes-and-autoplay.mp4" data-start="29.8" data-duration="16.5" data-media-start="24.125" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:12;"></video>
-    <video id="clip-4" class="clip" src="assets/clips/04-themes-and-style.mp4" data-start="46.3" data-duration="9.4" data-media-start="16.517" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:13;"></video>
-    <div id="banner-1" class="clip" data-composition-id="banner-1" data-composition-src="compositions/generated/banner-1.html" data-variable-values="{&quot;eyebrow&quot;:&quot;01 · 3D Checkers&quot;,&quot;title&quot;:&quot;3D Diagonals &amp; Opening Moves&quot;}" data-start="3.35" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:30;"></div>
-    <div id="banner-2" class="clip" data-composition-id="banner-2" data-composition-src="compositions/generated/banner-2.html" data-variable-values="{&quot;eyebrow&quot;:&quot;02 · 3D Checkers&quot;,&quot;title&quot;:&quot;Compact, Exploded &amp; Gap Views&quot;}" data-start="13.75" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:31;"></div>
-    <div id="banner-3" class="clip" data-composition-id="banner-3" data-composition-src="compositions/generated/banner-3.html" data-variable-values="{&quot;eyebrow&quot;:&quot;03 · 3D Checkers&quot;,&quot;title&quot;:&quot;Live CPU vs CPU Autoplay &amp; Step&quot;}" data-start="29.95" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:32;"></div>
-    <div id="banner-4" class="clip" data-composition-id="banner-4" data-composition-src="compositions/generated/banner-4.html" data-variable-values="{&quot;eyebrow&quot;:&quot;04 · 3D Checkers&quot;,&quot;title&quot;:&quot;12 ThemeCAD Palettes &amp; Studio Style&quot;}" data-start="46.45" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:33;"></div>
-    <div id="fx-1-1" class="clip" data-composition-id="fx-1-1" data-composition-src="compositions/generated/fx-1-1.html" data-variable-values="{&quot;x&quot;:1131,&quot;y&quot;:887,&quot;label&quot;:&quot;point-click&quot;}" data-start="4.825" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:50;"></div>
-    <div id="fx-1-2" class="clip" data-composition-id="fx-1-2" data-composition-src="compositions/generated/fx-1-2.html" data-variable-values="{&quot;x&quot;:1112,&quot;y&quot;:685,&quot;label&quot;:&quot;point-click&quot;}" data-start="7.618" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:51;"></div>
-    <div id="fx-2-1" class="clip" data-composition-id="fx-2-1" data-composition-src="compositions/generated/fx-2-1.html" data-variable-values="{&quot;x&quot;:1449,&quot;y&quot;:874,&quot;label&quot;:&quot;Compact&quot;}" data-start="16.054" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:52;"></div>
-    <div id="fx-2-2" class="clip" data-composition-id="fx-2-2" data-composition-src="compositions/generated/fx-2-2.html" data-variable-values="{&quot;x&quot;:1542,&quot;y&quot;:874,&quot;label&quot;:&quot;Exploded&quot;}" data-start="24.71" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:53;"></div>
-    <div id="fx-3-1" class="clip" data-composition-id="fx-3-1" data-composition-src="compositions/generated/fx-3-1.html" data-variable-values="{&quot;x&quot;:248,&quot;y&quot;:320,&quot;label&quot;:&quot;⏸ Pause&quot;}" data-start="40.735" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:54;"></div>
-    <div id="fx-3-2" class="clip" data-composition-id="fx-3-2" data-composition-src="compositions/generated/fx-3-2.html" data-variable-values="{&quot;x&quot;:321,&quot;y&quot;:327,&quot;label&quot;:&quot;⏭ Step&quot;}" data-start="42.906" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:55;"></div>
-    <div id="fx-4-1" class="clip" data-composition-id="fx-4-1" data-composition-src="compositions/generated/fx-4-1.html" data-variable-values="{&quot;x&quot;:1583,&quot;y&quot;:951,&quot;label&quot;:&quot;New Game&quot;}" data-start="48.049" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:56;"></div>
-    <div id="fx-4-2" class="clip" data-composition-id="fx-4-2" data-composition-src="compositions/generated/fx-4-2.html" data-variable-values="{&quot;x&quot;:1597,&quot;y&quot;:696,&quot;label&quot;:&quot;Synthwave&quot;}" data-start="49.89" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:57;"></div>
-    <div id="outro" class="clip" data-composition-id="outro" data-composition-src="compositions/outro.html" data-variable-values="{&quot;durationSec&quot;:3.8,&quot;heading&quot;:&quot;Play 3D Checkers&quot;,&quot;subtitle&quot;:&quot;Play free in your browser — zero installs, open source on GitHub.&quot;,&quot;url&quot;:&quot;games.cognotik.com/games/3d-checkers/&quot;,&quot;cta&quot;:&quot;Play Now&quot;}" data-start="55.7" data-duration="3.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:80;"></div>
-  </div>
-  <script>
-    window.__timelines = window.__timelines || {};
-    window.__timelines["main"] = gsap.timeline({ paused: true });
-  </script>
-</body>
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[{"id":"bgCanvas","type":"color","label":"Canvas","default":"#161820"},{"id":"bgSurface","type":"color","label":"Surface","default":"#1e212b"},{"id":"brandColor","type":"color","label":"Brand","default":"#5be698"},{"id":"accentColor","type":"color","label":"Accent","default":"#e7b952"},{"id":"textColor","type":"color","label":"Text","default":"#eaeef5"},{"id":"textMuted","type":"color","label":"Muted","default":"#b4bccb"}]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <title>3D Checkers — Main Demo Video</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bgCanvas, #161820);
+        overflow: hidden;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        background: var(--bgCanvas, #161820);
+        z-index: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="59.5"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="backdrop"></div>
+      <div
+        id="intro"
+        class="clip"
+        data-composition-id="intro"
+        data-composition-src="compositions/intro.html"
+        data-variable-values='{"durationSec":3.2,"eyebrow":"Cognotik Games","title":"3D Checkers","subtitle":"Volumetric draughts, X-ray sightlines, and live AI.","badges":["8×8×8 3D Lattice","Slice &amp; X-Ray Views","12 ThemeCAD Palettes"]}'
+        data-start="0"
+        data-duration="3.2"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 20"
+      ></div>
+      <video
+        id="clip-1"
+        class="clip"
+        src="assets/clips/01-cube-basics.mp4"
+        data-start="3.2"
+        data-duration="10.4"
+        data-media-start="29.06"
+        data-playback-rate="1"
+        data-track-index="1"
+        playsinline
+        data-has-audio="true"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+          object-fit: contain;
+          z-index: 10;
+        "
+      ></video>
+      <video
+        id="clip-2"
+        class="clip"
+        src="assets/clips/02-views-and-cameras.mp4"
+        data-start="13.6"
+        data-duration="16.2"
+        data-media-start="15.353"
+        data-playback-rate="1"
+        data-track-index="1"
+        playsinline
+        data-has-audio="true"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+          object-fit: contain;
+          z-index: 11;
+        "
+      ></video>
+      <video
+        id="clip-3"
+        class="clip"
+        src="assets/clips/03-modes-and-autoplay.mp4"
+        data-start="29.8"
+        data-duration="16.5"
+        data-media-start="24.125"
+        data-playback-rate="1"
+        data-track-index="1"
+        playsinline
+        data-has-audio="true"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+          object-fit: contain;
+          z-index: 12;
+        "
+      ></video>
+      <video
+        id="clip-4"
+        class="clip"
+        src="assets/clips/04-themes-and-style.mp4"
+        data-start="46.3"
+        data-duration="9.4"
+        data-media-start="16.517"
+        data-playback-rate="1"
+        data-track-index="1"
+        playsinline
+        data-has-audio="true"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+          object-fit: contain;
+          z-index: 13;
+        "
+      ></video>
+      <div
+        id="banner-1"
+        class="clip"
+        data-composition-id="banner-1"
+        data-composition-src="compositions/generated/banner-1.html"
+        data-variable-values='{"eyebrow":"01 · 3D Checkers","title":"3D Diagonals &amp; Opening Moves"}'
+        data-start="3.35"
+        data-duration="3"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 30"
+      ></div>
+      <div
+        id="banner-2"
+        class="clip"
+        data-composition-id="banner-2"
+        data-composition-src="compositions/generated/banner-2.html"
+        data-variable-values='{"eyebrow":"02 · 3D Checkers","title":"Compact, Exploded &amp; Gap Views"}'
+        data-start="13.75"
+        data-duration="3"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 31"
+      ></div>
+      <div
+        id="banner-3"
+        class="clip"
+        data-composition-id="banner-3"
+        data-composition-src="compositions/generated/banner-3.html"
+        data-variable-values='{"eyebrow":"03 · 3D Checkers","title":"Live CPU vs CPU Autoplay &amp; Step"}'
+        data-start="29.95"
+        data-duration="3"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 32"
+      ></div>
+      <div
+        id="banner-4"
+        class="clip"
+        data-composition-id="banner-4"
+        data-composition-src="compositions/generated/banner-4.html"
+        data-variable-values='{"eyebrow":"04 · 3D Checkers","title":"12 ThemeCAD Palettes &amp; Studio Style"}'
+        data-start="46.45"
+        data-duration="3"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 33"
+      ></div>
+      <div
+        id="fx-1-1"
+        class="clip"
+        data-composition-id="fx-1-1"
+        data-composition-src="compositions/generated/fx-1-1.html"
+        data-variable-values='{"x":1131,"y":887,"label":"point-click"}'
+        data-start="4.825"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 50"
+      ></div>
+      <div
+        id="fx-1-2"
+        class="clip"
+        data-composition-id="fx-1-2"
+        data-composition-src="compositions/generated/fx-1-2.html"
+        data-variable-values='{"x":1112,"y":685,"label":"point-click"}'
+        data-start="7.618"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 51"
+      ></div>
+      <div
+        id="fx-2-1"
+        class="clip"
+        data-composition-id="fx-2-1"
+        data-composition-src="compositions/generated/fx-2-1.html"
+        data-variable-values='{"x":1449,"y":874,"label":"Compact"}'
+        data-start="16.054"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 52"
+      ></div>
+      <div
+        id="fx-2-2"
+        class="clip"
+        data-composition-id="fx-2-2"
+        data-composition-src="compositions/generated/fx-2-2.html"
+        data-variable-values='{"x":1542,"y":874,"label":"Exploded"}'
+        data-start="24.71"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 53"
+      ></div>
+      <div
+        id="fx-3-1"
+        class="clip"
+        data-composition-id="fx-3-1"
+        data-composition-src="compositions/generated/fx-3-1.html"
+        data-variable-values='{"x":248,"y":320,"label":"⏸ Pause"}'
+        data-start="40.735"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 54"
+      ></div>
+      <div
+        id="fx-3-2"
+        class="clip"
+        data-composition-id="fx-3-2"
+        data-composition-src="compositions/generated/fx-3-2.html"
+        data-variable-values='{"x":321,"y":327,"label":"⏭ Step"}'
+        data-start="42.906"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 55"
+      ></div>
+      <div
+        id="fx-4-1"
+        class="clip"
+        data-composition-id="fx-4-1"
+        data-composition-src="compositions/generated/fx-4-1.html"
+        data-variable-values='{"x":1583,"y":951,"label":"New Game"}'
+        data-start="48.049"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 56"
+      ></div>
+      <div
+        id="fx-4-2"
+        class="clip"
+        data-composition-id="fx-4-2"
+        data-composition-src="compositions/generated/fx-4-2.html"
+        data-variable-values='{"x":1597,"y":696,"label":"Synthwave"}'
+        data-start="49.89"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 57"
+      ></div>
+      <div
+        id="outro"
+        class="clip"
+        data-composition-id="outro"
+        data-composition-src="compositions/outro.html"
+        data-variable-values='{"durationSec":3.8,"heading":"Play 3D Checkers","subtitle":"Play free in your browser — zero installs, open source on GitHub.","url":"games.cognotik.com/games/3d-checkers/","cta":"Play Now"}'
+        data-start="55.7"
+        data-duration="3.8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 80"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = gsap.timeline({ paused: true });
+    </script>
+  </body>
 </html>

@@ -65,12 +65,7 @@
         "badge": "Episode 1",
         "title": "The 3D Board & First Moves",
         "subtitle": "Configure a volumetric checkerboard, inspect 3D diagonals, and play your opening moves against the AI.",
-        "commands": [
-          "8×8×4 Lattice",
-          "3D Diagonals",
-          "CPU Reply",
-          "Move History"
-        ],
+        "commands": ["8×8×4 Lattice", "3D Diagonals", "CPU Reply", "Move History"],
         "theme": "system"
       },
       "id": 1,
