@@ -1,23 +1,40 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>3D Checkers — theme designer harness</title>
-    <style>
-      html, body { margin: 0; height: 100%; background: #15181f; color: #e8ecf3; font: 14px/1.4 system-ui, sans-serif; }
-      point-cad { display: block; width: 100%; height: 100%; }
-      #boot-error { display: none; white-space: pre-wrap; padding: 16px; color: #ffb347; }
-    </style>
-  </head>
-  <body>
-    <point-cad
-      id="cad"
-      panels="swatches,preview,handoff,variables,points,constraints,script,solve"
-    ></point-cad>
-    <pre id="boot-error"></pre>
 
-    <script type="application/json" id="theme-doc">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D Checkers — theme designer harness</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      background: #15181f;
+      color: #e8ecf3;
+      font: 14px/1.4 system-ui, sans-serif;
+    }
+
+    point-cad {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    #boot-error {
+      display: none;
+      white-space: pre-wrap;
+      padding: 16px;
+      color: #ffb347;
+    }
+  </style>
+</head>
+
+<body>
+  <point-cad id="cad" panels="swatches,preview,handoff,variables,points,constraints,script,solve"></point-cad>
+  <pre id="boot-error"></pre>
+
+  <script type="application/json" id="theme-doc">
 {
   "generator": "analyze.op",
   "generated": "2025-01-01T00:00:00Z",
@@ -49,24 +66,25 @@
 }
     </script>
 
-    <script type="module">
-      // Adjust this single constant if the Point-CAD library lives elsewhere.
-      const HARNESS_URL =
-        'https://math.cognotik.com/experiments/point-cad/extensions/theme/ui/harness.js';
-      try {
-        const { bootHarness } = await import(HARNESS_URL);
-        await bootHarness(document.getElementById('cad'));
-      } catch (err) {
-        const el = document.getElementById('boot-error');
-        el.style.display = 'block';
-        el.textContent =
-          'Could not load the theme-designer harness from "' +
-          HARNESS_URL +
-          '".\n' +
-          'Edit HARNESS_URL at the bottom of this file to point at\n' +
-          'extensions/theme/ui/harness.js, then reload.\n\n' +
-          err;
-      }
-    </script>
-  </body>
+  <script type="module">
+    // Adjust this single constant if the Point-CAD library lives elsewhere.
+    const HARNESS_URL =
+      'https://games.cognotik.com/experiments/point-cad/extensions/theme/ui/harness.js';
+    try {
+      const { bootHarness } = await import(HARNESS_URL);
+      await bootHarness(document.getElementById('cad'));
+    } catch (err) {
+      const el = document.getElementById('boot-error');
+      el.style.display = 'block';
+      el.textContent =
+        'Could not load the theme-designer harness from "' +
+        HARNESS_URL +
+        '".\n' +
+        'Edit HARNESS_URL at the bottom of this file to point at\n' +
+        'extensions/theme/ui/harness.js, then reload.\n\n' +
+        err;
+    }
+  </script>
+</body>
+
 </html>
