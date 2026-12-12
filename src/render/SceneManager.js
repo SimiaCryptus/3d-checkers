@@ -102,7 +102,7 @@ export class SceneManager {
     const dt = Math.min((now - this.last) / 1000, 0.05);
     this.last = now;
     updateTweens(now);
-    this.controls.update();
+    if (this.controls.enabled) this.controls.update();
     for (const fn of this.updaters) fn(dt);
     this.renderer.render(this.scene, this.camera);
   }
@@ -110,7 +110,9 @@ export class SceneManager {
   /** Apply the background, fog, lighting and exposure parts of a resolved style. */
   setStyle(s) {
     const bg = new THREE.Color(s.background);
-    this.scene.background.copy(bg);
+    if (this.scene.background && typeof this.scene.background.copy === 'function') {
+      this.scene.background.copy(bg);
+    }
     this.fog.color.copy(bg);
     this.scene.fog = s.fog ? this.fog : null;
 

@@ -859,3 +859,81 @@ if (hasRoomParam) {
 } else {
   menu.show();
 }
+
+// ---- WebXR (Lazy-loaded via CognotikXR) ----------------------------------------------
+let xrSession = null;
+let xrUnsubFrame = null;
+
+async function enter3DCheckersXR(ctx = {}) {
+  const { CognotikXR } = await import('cognotik-xr');
+  if (menu && typeof menu.hide === 'function') {
+    menu.canCancel = true;
+    menu.hide();
+  }
+  if (!game.state || !game.state.board) {
+    game.newGame(startConfigFromStore());
+  }
+  const contentObjects = [lattice.group, highlights.group, ...pieces.pickables];
+  xrSession = await CognotikXR.start({
+    renderer: scene.renderer,
+    scene: scene.scene,
+    camera: scene.camera,
+    controls: scene.controls,
+    contentObjects,
+    tabletopSizeMeters: 0.78,
+    simulator: Boolean(ctx.simulator),
+    onHover: (raycaster) => {
+      const idx = picker.pickRay(raycaster);
+      if (view.hover !== idx) {
+        view.hover = idx;
+        view.dirty = true;
+      }
+    },
+    onSelect: (raycaster) => {
+      const idx = picker.pickRay(raycaster);
+      if (idx < 0) game.clearSelection();
+      else game.clickCell(idx);
+    },
+    hud: {
+      controls: [
+        { id: 'undo', label: 'Undo', onClick: () => game.undo() },
+        {
+          id: 'explode',
+          label: 'Explode',
+          onClick: () => setExplode(view.explode > 0.5 ? 0 : 1),
+        },
+        {
+          id: 'xray',
+          label: 'X-Ray',
+          onClick: () => setXray(!view.xrayOn),
+        },
+        {
+          id: 'new',
+          label: 'New Game',
+          onClick: () => game.newGame(startConfigFromStore()),
+        },
+      ],
+    },
+    onSessionEnd: () => {
+      if (xrUnsubFrame) {
+        xrUnsubFrame();
+        xrUnsubFrame = null;
+      }
+      xrSession = null;
+    },
+  });
+  xrUnsubFrame = scene.onFrame((dt) => {
+    if (xrSession) xrSession.update(dt);
+  });
+  return xrSession;
+}
+
+if (window.CognotikGameBar && typeof window.CognotikGameBar.registerXR === 'function') {
+  window.CognotikGameBar.registerXR({
+    enter: enter3DCheckersXR,
+    exit: () => xrSession && xrSession.end(),
+  });
+}
+document.addEventListener('cognotik:xrrequest', (ev) => {
+  enter3DCheckersXR((ev && ev.detail) || {}).catch((err) => console.warn('[3d-checkers XR]', err));
+});

@@ -23,5 +23,18 @@
   "section": "games",
   "icon": "3D",
   "launchLabel": "Open 3D Checkers",
-  "pitch": "Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or X-ray the stack to spot multi-level jump chains against a computer opponent or a friend."
+  "pitch": "Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or X-ray the stack to spot multi-level jump chains against a computer opponent or a friend.",
+  "xr": {
+    "tier": "native-xr",
+    "modes": [
+      "immersive-ar",
+      "immersive-vr"
+    ],
+    "inputs": [
+      "hand-tracking",
+      "controllers",
+      "gaze-pinch"
+    ],
+    "comfort": "comfortable"
+  }
 }

@@ -41,7 +41,11 @@ export class Picker {
       -((e.clientY - r.top) / r.height) * 2 + 1
     );
     this.raycaster.setFromCamera(this.ndc, this.camera);
-    const hits = this.raycaster.intersectObjects(this.pickables(), false); // sorted by distance
+    return this.pickRay(this.raycaster);
+  }
+
+  pickRay(raycaster) {
+    const hits = raycaster.intersectObjects(this.pickables(), false); // sorted by distance
     for (const h of hits) {
       if (h.instanceId === undefined) continue;
       const { idx, isPiece } = this.resolve(h.object, h.instanceId);
