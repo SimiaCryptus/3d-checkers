@@ -88,14 +88,14 @@ test("Episode 3: Custom board dimensions, rule variants, and CPU vs CPU autoplay
     await demoSelect(
       page,
       page.locator('#menu-form select[name="redDifficulty"]'),
-      "easy",
+      "grade-6",
       paced,
       250,
     );
     await demoSelect(
       page,
       page.locator('#menu-form select[name="blackDifficulty"]'),
-      "easy",
+      "grade-6",
       paced,
       250,
     );

@@ -94,7 +94,14 @@ function searchRoot(state, moves, depth, ctx, prevBest) {
 
 /**
  * Choose a move for `state.turn`.
- * @param cfg {{ random?: boolean, maxDepth?: number, timeMs?: number, jitter?: number }}
+ * @param cfg {{
+ *   random?: boolean,
+ *   blunderChance?: number,
+ *   maxDepth?: number,
+ *   timeMs?: number,
+ *   jitter?: number,
+ *   maxPly?: number,
+ * }}
  */
 export function think(state, cfg, rules, onProgress) {
   const moves = getLegalMoves(state, state.turn, rules);
@@ -102,12 +109,16 @@ export function think(state, cfg, rules, onProgress) {
   if (moves.length === 1) return { move: moves[0], stats: { depth: 0, nodes: 0, score: 0 } };
   if (cfg.random)
     return { move: pickEasy(moves), stats: { depth: 0, nodes: moves.length, score: 0 } };
+  if (cfg.blunderChance > 0 && Math.random() < cfg.blunderChance) {
+    const move = moves[Math.floor(Math.random() * moves.length)];
+    return { move, stats: { depth: 0, nodes: moves.length, score: 0 } };
+  }
 
   const ctx = {
     rules,
     tt: new Map(),
     nodes: 0,
-    maxPly: 48,
+    maxPly: cfg.maxPly ?? 48,
     jitter: cfg.jitter ?? 0,
     deadline: now() + (cfg.timeMs ?? Infinity),
   };

@@ -1,5 +1,5 @@
 import { think } from './search.js';
-import { DIFFICULTY } from './difficulty.js';
+import { getDifficultyConfig } from '../difficultyConfig.js';
 import { configureBoard, N, LEVELS } from '../engine/geometry.js';
 
 self.onmessage = (e) => {
@@ -16,7 +16,7 @@ self.onmessage = (e) => {
     hash: s.hash,
     reps: {},
   };
-  const cfg = DIFFICULTY[msg.difficulty] ?? DIFFICULTY.medium;
+  const cfg = getDifficultyConfig(msg.difficulty);
   const result = think(state, cfg, msg.rules, (p) =>
     self.postMessage({ type: 'progress', id: msg.id, ...p })
   );

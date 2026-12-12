@@ -86,6 +86,9 @@ export function initSidePanel({
         : 'Game over';
     if (undoBtn) {
       undoBtn.classList.toggle('hidden', isMp);
+      const undoAllowed = typeof game.isUndoAllowed === 'function' ? game.isUndoAllowed() : true;
+      undoBtn.disabled = !undoAllowed;
+      undoBtn.title = undoAllowed ? 'Undo (U / Z)' : 'Undo is disabled on Insane difficulty';
     }
     if (autoBtn) {
       autoBtn.classList.toggle('hidden', !auto);

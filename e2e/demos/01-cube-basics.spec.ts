@@ -92,7 +92,7 @@ test("Episode 1: New game setup, 3D diagonal moves, CPU reply, and move history"
     await demoSelect(
       page,
       page.locator('#menu-form select[name="difficulty"]'),
-      "easy",
+      "grade-6",
       paced,
       300,
     );

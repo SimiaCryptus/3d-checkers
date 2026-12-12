@@ -31,6 +31,7 @@ import { createSetup, piecesPerSide } from '../../src/engine/setups.js';
 import { toNotation, parseCell, fromNotation, cellName } from '../../src/engine/notation.js';
 import { getGameResult, countPieces } from '../../src/engine/status.js';
 import { think } from '../../src/ai/search.js';
+import { DIFFICULTY_LEVELS, getDifficultyConfig } from '../../src/difficultyConfig.js';
 
 configureBoard(8, 8);
 
@@ -204,5 +205,53 @@ test('board size and level count are configurable (6×6×2, 8×8×1) and tables 
     assert.equal(getLegalMoves(flat, RED).length, 7);
   } finally {
     configureBoard(8, 8);
+  }
+});
+
+test('11-level difficulty calibration is valid, monotonic, and anchored at grade-10', () => {
+  assert.equal(DIFFICULTY_LEVELS.length, 11);
+  const configs = DIFFICULTY_LEVELS.map((lvl) => getDifficultyConfig(lvl.id));
+
+  for (let i = 0; i < configs.length; i++) {
+    const c = configs[i];
+    assert.equal(c.id, DIFFICULTY_LEVELS[i].id);
+    for (const key of ['maxDepth', 'timeMs', 'jitter', 'blunderChance', 'maxPly']) {
+      assert.equal(typeof c[key], 'number', `${c.id}.${key} should be a number`);
+      assert.ok(Number.isFinite(c[key]), `${c.id}.${key} should be finite`);
+    }
+    assert.equal(typeof c.allowUndo, 'boolean');
+    if (i > 0) {
+      const prev = configs[i - 1];
+      assert.ok(c.maxDepth >= prev.maxDepth, `maxDepth monotonic at ${c.id}`);
+      assert.ok(c.timeMs > prev.timeMs, `timeMs strictly increasing at ${c.id}`);
+      assert.ok(c.jitter <= prev.jitter, `jitter monotonic at ${c.id}`);
+      assert.ok(c.blunderChance <= prev.blunderChance, `blunderChance monotonic at ${c.id}`);
+      assert.ok(c.maxPly > prev.maxPly, `maxPly strictly increasing at ${c.id}`);
+      assert.ok(Number(c.allowUndo) <= Number(prev.allowUndo), `allowUndo monotonic at ${c.id}`);
+    }
+  }
+
+  // grade-10 preserves original Normal (medium) baseline
+  const normal = getDifficultyConfig('grade-10');
+  assert.equal(normal.maxDepth, 3);
+  assert.equal(normal.timeMs, 1500);
+  assert.equal(normal.jitter, 12);
+  assert.equal(normal.blunderChance, 0);
+  assert.equal(normal.maxPly, 48);
+  assert.equal(normal.allowUndo, true);
+
+  // Legacy aliases map cleanly
+  assert.equal(getDifficultyConfig('easy').id, 'grade-6');
+  assert.equal(getDifficultyConfig('medium').id, 'grade-10');
+  assert.equal(getDifficultyConfig('hard').id, 'hard');
+  assert.equal(getDifficultyConfig('insane').allowUndo, false);
+
+  // AI returns a legal move under both low-grade and high-tier configs
+  const open = createState(createSetup('skirmish'));
+  const legal = getLegalMoves(open);
+  for (const id of ['grade-3', 'grade-6', 'grade-10', 'insane']) {
+    const cfg = { ...getDifficultyConfig(id), timeMs: 60 };
+    const r = think(open, cfg, DEFAULT_RULES);
+    assert.ok(r && legal.some((m) => toNotation(m) === toNotation(r.move)), `legal move for ${id}`);
   }
 });

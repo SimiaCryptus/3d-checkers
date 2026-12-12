@@ -31,13 +31,21 @@ import { createThemeSync } from './core/themeSync.js';
 import { invalidateSceneStyles } from './core/cssTheme.js';
 import { createUrlSettings, parsers } from './urlSettings.js';
 import { registerMultiplayer } from './multiplayer.js';
+import {
+  DEFAULT_DIFFICULTY,
+  DIFFICULTY_STORAGE_KEY,
+  createDifficultySync,
+  describeDifficulty,
+  normalizeDifficulty,
+} from './difficultySync.js';
+import { getDifficultyConfig } from './difficultyConfig.js';
 
 const DEFAULTS = {
   classic: false,
   saved3dLevels: 2,
   mode: 'cpu',
   humanSide: 0,
-  difficulty: 'medium',
+  difficulty: DEFAULT_DIFFICULTY,
   setup: 'standard',
   forcedCapture: true,
   menSideways: false,
@@ -52,8 +60,8 @@ const DEFAULTS = {
   redName: 'Red',
   blackName: 'Black',
   // 0-player (CPU vs CPU) autoplay
-  redDifficulty: 'medium',
-  blackDifficulty: 'medium',
+  redDifficulty: DEFAULT_DIFFICULTY,
+  blackDifficulty: DEFAULT_DIFFICULTY,
   autoDelay: 500,
   // appearance: per-setting overrides (preset theme is managed by themeSync)
   style: {},
@@ -75,7 +83,7 @@ function saveStats(stats) {
   }
 }
 function statsBucketKey(classic, difficulty) {
-  return `${classic ? 'classic' : 'signature'}:${difficulty || 'medium'}`;
+  return `${classic ? 'classic' : 'signature'}:${normalizeDifficulty(difficulty)}`;
 }
 function recordCpuResult({ classic, difficulty, outcome, moves }) {
   const stats = readStats();
@@ -98,15 +106,16 @@ function recordCpuResult({ classic, difficulty, outcome, moves }) {
 function formatRecord({ classic, mode, difficulty }) {
   if (mode !== 'cpu') return '';
   const stats = readStats();
-  const cur = stats[statsBucketKey(classic, difficulty)];
+  const id = normalizeDifficulty(difficulty);
+  const cur = stats[statsBucketKey(classic, id)];
   if (!cur) return '';
-  const label = `${classic ? 'Classic 2D' : 'Signature 3D'} (${difficulty || 'medium'})`;
+  const info = describeDifficulty(id);
+  const label = `${classic ? 'Classic 2D' : 'Signature 3D'} (${info.label})`;
   const best = cur.bestMoves ? ` · Best win: ${cur.bestMoves} moves` : '';
   return `${label}: ${cur.wins}W · ${cur.losses}L · ${cur.draws}D${best}`;
 }
 
 const VALID_SIZES = [4, 6, 8, 10, 12];
-const VALID_DIFFS = ['easy', 'medium', 'hard'];
 const urlSettings = createUrlSettings({
   schema: {
     classic: {
@@ -121,19 +130,18 @@ const urlSettings = createUrlSettings({
       parse: parsers.int(0, 1, DEFAULTS.humanSide),
     },
     difficulty: {
-      key: 'diff',
       default: DEFAULTS.difficulty,
-      parse: parsers.enumOf(VALID_DIFFS, DEFAULTS.difficulty),
+      parse: (raw) => normalizeDifficulty(raw),
     },
     redDifficulty: {
       key: 'redDiff',
       default: DEFAULTS.redDifficulty,
-      parse: parsers.enumOf(VALID_DIFFS, DEFAULTS.redDifficulty),
+      parse: (raw) => normalizeDifficulty(raw),
     },
     blackDifficulty: {
       key: 'blackDiff',
       default: DEFAULTS.blackDifficulty,
-      parse: parsers.enumOf(VALID_DIFFS, DEFAULTS.blackDifficulty),
+      parse: (raw) => normalizeDifficulty(raw),
     },
     setup: {
       default: DEFAULTS.setup,
@@ -187,12 +195,39 @@ const urlSettings = createUrlSettings({
 
 const bus = new EventBus();
 const store = new Store('checkers3d.settings', DEFAULTS);
+
+// Migrate any legacy difficulty strings stored in checkers3d.settings without deleting the JSON store.
+{
+  const storedDiff = store.get('difficulty');
+  if (storedDiff !== undefined) {
+    const norm = normalizeDifficulty(storedDiff);
+    if (norm !== storedDiff) store.set('difficulty', norm);
+    try {
+      if (!localStorage.getItem(DIFFICULTY_STORAGE_KEY) && norm !== DEFAULT_DIFFICULTY) {
+        localStorage.setItem(DIFFICULTY_STORAGE_KEY, norm);
+      }
+    } catch {
+      /* storage unavailable */
+    }
+  }
+  for (const key of ['redDifficulty', 'blackDifficulty']) {
+    const val = store.get(key);
+    if (val !== undefined) {
+      const norm = normalizeDifficulty(val);
+      if (norm !== val) store.set(key, norm);
+    }
+  }
+}
+
 const bootParams = new URLSearchParams(window.location.search);
 if (urlSettings.hasAny()) {
   const fromUrl = urlSettings.read();
   for (const [k, v] of Object.entries(fromUrl)) {
     store.set(k, v);
   }
+}
+if (bootParams.has('diff') && !bootParams.has('difficulty')) {
+  store.set('difficulty', normalizeDifficulty(bootParams.get('diff')));
 }
 if (bootParams.get('mode') === 'classic') {
   store.set('classic', true);
@@ -213,15 +248,14 @@ function syncUrlFromStore() {
     mode,
     humanSide:
       mode === 'cpu' ? +(store.get('humanSide') ?? DEFAULTS.humanSide) : DEFAULTS.humanSide,
-    difficulty:
-      mode === 'cpu' ? (store.get('difficulty') ?? DEFAULTS.difficulty) : DEFAULTS.difficulty,
+    difficulty: normalizeDifficulty(store.get('difficulty') ?? DEFAULTS.difficulty),
     redDifficulty:
       mode === 'auto'
-        ? (store.get('redDifficulty') ?? DEFAULTS.redDifficulty)
+        ? normalizeDifficulty(store.get('redDifficulty') ?? DEFAULTS.redDifficulty)
         : DEFAULTS.redDifficulty,
     blackDifficulty:
       mode === 'auto'
-        ? (store.get('blackDifficulty') ?? DEFAULTS.blackDifficulty)
+        ? normalizeDifficulty(store.get('blackDifficulty') ?? DEFAULTS.blackDifficulty)
         : DEFAULTS.blackDifficulty,
     setup: store.get('setup') ?? DEFAULTS.setup,
     size: classic ? DEFAULTS.size : +store.get('size') || DEFAULTS.size,
@@ -387,6 +421,7 @@ const ILLEGAL = {
   notYours: "That's not your piece.",
   continueChain: 'Continue jumping — pick a highlighted cell.',
   badTarget: 'Pick a highlighted destination (for branching chains, click the next jump).',
+  undoDisabled: 'Undo is disabled on Insane difficulty.',
 };
 bus.on('illegal', ({ reason }) => toast(ILLEGAL[reason] ?? 'Illegal move'));
 bus.on('pieceSelected', ({ from, candidates, chain }) => {
@@ -537,6 +572,27 @@ const picker = new Picker(canvas, scene.camera, {
 // ---- UI ------------------------------------------------------------------------------
 let stylePanel = null;
 let controls = null;
+let menu = null;
+let sidePanel = null;
+
+const difficultySync = createDifficultySync({
+  onApply: (info, { source }) => {
+    const cfg = getDifficultyConfig(info.id);
+    store.set('difficulty', cfg.id);
+    if (game.config) {
+      game.config.difficulty = cfg.id;
+    }
+    menu?.syncDifficulty(cfg.id);
+    sidePanel?.update();
+    if (source !== 'boot') {
+      syncUrlFromStore();
+    }
+    if (source === 'bar' || source === 'storage') {
+      toast(`Difficulty: ${info.label}`);
+    }
+  },
+});
+
 const themeSync = createThemeSync({
   gameId: '3d-checkers',
   themes: THEME_LIST,
@@ -608,8 +664,9 @@ function startConfigFromStore() {
   };
 }
 
-const menu = initMenu({
+menu = initMenu({
   store,
+  difficultySync,
   getTheme: () => themeSync.getTheme(),
   getRecord: formatRecord,
   onHelp: () => helpModal.show(),
@@ -618,6 +675,7 @@ const menu = initMenu({
       if (k === 'style') continue;
       store.set(k, v);
     }
+    difficultySync.set(DEFAULT_DIFFICULTY);
     syncUrlFromStore();
     toast('Settings reset to defaults');
   },
@@ -632,7 +690,7 @@ const menu = initMenu({
 });
 
 let mpCtrl = null;
-const sidePanel = initSidePanel({
+sidePanel = initSidePanel({
   bus,
   game,
   store,
@@ -820,6 +878,9 @@ urlSettings.onNavigate((fromUrl) => {
   for (const [k, v] of Object.entries(fromUrl)) {
     store.set(k, v);
   }
+  if (fromUrl.difficulty && fromUrl.difficulty !== difficultySync.get()) {
+    difficultySync.set(fromUrl.difficulty);
+  }
   const classic = !!store.get('classic');
   applyClassicUi(classic);
   view.explode = classic ? 0 : +store.get('explode');
@@ -837,6 +898,7 @@ window.__checkers3d = {
   highlights,
   stylePanel,
   themeSync,
+  difficultySync,
   urlSettings,
   controls,
   menu,

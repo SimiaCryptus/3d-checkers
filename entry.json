@@ -1,10 +1,7 @@
 {
   "id": "3d-checkers",
   "title": "3D Checkers",
-  "tags": [
-    "3D & Voxel",
-    "Strategy"
-  ],
+  "tags": ["3D & Voxel", "Strategy"],
   "category": "game",
   "href": "index.html",
   "readme": "COGNOTIK.md",
@@ -26,15 +23,8 @@
   "pitch": "Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or X-ray the stack to spot multi-level jump chains against a computer opponent or a friend.",
   "xr": {
     "tier": "native-xr",
-    "modes": [
-      "immersive-ar",
-      "immersive-vr"
-    ],
-    "inputs": [
-      "hand-tracking",
-      "controllers",
-      "gaze-pinch"
-    ],
+    "modes": ["immersive-ar", "immersive-vr"],
+    "inputs": ["hand-tracking", "controllers", "gaze-pinch"],
     "comfort": "comfortable"
   }
 }

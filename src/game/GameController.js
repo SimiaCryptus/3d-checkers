@@ -4,6 +4,8 @@ import { getGameResult, countPieces } from '../engine/status.js';
 import { createSetup, piecesPerSide } from '../engine/setups.js';
 import { toNotation, fromNotation } from '../engine/notation.js';
 import { configureBoard, LEVELS, N } from '../engine/geometry.js';
+import { DEFAULT_DIFFICULTY, normalizeDifficulty } from '../difficultySync.js';
+import { getDifficultyConfig } from '../difficultyConfig.js';
 
 const MIN_THINK_MS = 600;
 
@@ -81,8 +83,19 @@ export class GameController {
   /** Difficulty for the side about to move (0-player games may differ per side). */
   difficultyFor(turn) {
     const c = this.config ?? {};
-    if (!this.isAuto) return c.difficulty;
-    return (turn === RED ? c.redDifficulty : c.blackDifficulty) || c.difficulty || 'medium';
+    if (!this.isAuto) return normalizeDifficulty(c.difficulty ?? DEFAULT_DIFFICULTY);
+    return normalizeDifficulty(
+      (turn === RED ? c.redDifficulty : c.blackDifficulty) || c.difficulty || DEFAULT_DIFFICULTY
+    );
+  }
+
+  /** Whether undo is currently permitted under the active mode and difficulty. */
+  isUndoAllowed() {
+    if (this.isMp) return false;
+    if (this.config?.mode === 'cpu') {
+      return getDifficultyConfig(this.config.difficulty ?? DEFAULT_DIFFICULTY).allowUndo !== false;
+    }
+    return true;
   }
 
   setAutoplay(on) {
@@ -213,6 +226,10 @@ export class GameController {
 
   undo() {
     if (this.isMp || !this.history.length || this.previewing) return;
+    if (!this.isUndoAllowed()) {
+      this.bus.emit('illegal', { reason: 'undoDisabled' });
+      return;
+    }
     this.cancelThinking();
     // Taking a move back implies the operator wants to look around: stop autoplay.
     if (this.isAuto && this.autoPlay) {

@@ -1,9 +1,10 @@
 import { SETUPS, piecesPerSide, setupRanks } from '../engine/setups.js';
-import { DIFFICULTY } from '../ai/difficulty.js';
 import { THEME_GROUPS, normalizeThemeId } from '../core/themes.js';
+import { DEFAULT_DIFFICULTY, DIFFICULTY_LEVELS, normalizeDifficulty } from '../difficultySync.js';
 
 export function initMenu({
   store,
+  difficultySync = null,
   getTheme = null,
   getRecord = null,
   onHelp = null,
@@ -37,7 +38,9 @@ export function initMenu({
   const updateRecordBanner = () => {
     if (!recordEl || !getRecord) return;
     const mode = field('mode')?.value ?? store.get('mode') ?? 'cpu';
-    const difficulty = field('difficulty')?.value ?? store.get('difficulty') ?? 'medium';
+    const difficulty = normalizeDifficulty(
+      field('difficulty')?.value ?? store.get('difficulty') ?? DEFAULT_DIFFICULTY
+    );
     const text = getRecord({ classic: isClassicSelected(), mode, difficulty });
     recordEl.textContent = text || '';
     recordEl.classList.toggle('hidden', !text);
@@ -103,16 +106,41 @@ export function initMenu({
     (template?.parentElement ?? form).insertBefore(wrap, template ? template.nextSibling : null);
     input.addEventListener('change', toggleCpu);
   };
-  const diffOptions = () => {
+  const populateDifficultySelect = (sel, currentVal) => {
+    if (!sel) return;
+    if (difficultySync?.populateSelect) {
+      difficultySync.populateSelect(sel);
+    } else {
+      sel.innerHTML = '';
+      const gradeGroup = document.createElement('optgroup');
+      gradeGroup.label = 'US Grade Levels (3–10)';
+      const challengeGroup = document.createElement('optgroup');
+      challengeGroup.label = 'Challenge Levels';
+      for (const lvl of DIFFICULTY_LEVELS) {
+        const opt = new Option(lvl.label, lvl.id);
+        if (lvl.tier === 'grade') gradeGroup.appendChild(opt);
+        else challengeGroup.appendChild(opt);
+      }
+      sel.append(gradeGroup, challengeGroup);
+    }
+    sel.value = normalizeDifficulty(currentVal ?? DEFAULT_DIFFICULTY);
+  };
+  let difficultyPopulated = false;
+  const ensureDifficultyOptions = () => {
+    if (difficultyPopulated) return;
     const sel = field('difficulty');
-    if (sel?.options?.length) return [...sel.options].map((o) => [o.value, o.textContent]);
-    return Object.entries(DIFFICULTY).map(([k, v]) => [k, v.label]);
+    if (sel) {
+      populateDifficultySelect(
+        sel,
+        difficultySync ? difficultySync.get() : (store.get('difficulty') ?? DEFAULT_DIFFICULTY)
+      );
+    }
+    difficultyPopulated = true;
   };
   /** Per-side engine strength pickers, used only by the 0-player mode. */
   const ensureAutoFields = () => {
     if (form.querySelector('.auto-only')) return;
     const anchor = rowOf(field('difficulty')) ?? rowOf(field('setup'));
-    const opts = diffOptions();
     const host = anchor?.parentElement ?? form;
     let after = anchor;
     for (const [name, label] of [
@@ -124,8 +152,10 @@ export function initMenu({
       row.textContent = `${label} `;
       const sel = document.createElement('select');
       sel.name = name;
-      for (const [value, text] of opts) sel.add(new Option(text, value));
-      sel.value = store.get(name) ?? store.get('difficulty') ?? 'medium';
+      populateDifficultySelect(
+        sel,
+        store.get(name) ?? store.get('difficulty') ?? DEFAULT_DIFFICULTY
+      );
       row.appendChild(sel);
       host.insertBefore(row, after ? after.nextSibling : null);
       after = row;
@@ -158,12 +188,25 @@ export function initMenu({
   };
   const prefill = () => {
     ensureAutoMode();
+    ensureDifficultyOptions();
     ensureAutoFields();
     ensureThemeOptions();
     for (const input of fields()) {
-      const raw = input.name === 'theme' && getTheme ? getTheme() : store.get(input.name);
+      const raw =
+        input.name === 'theme' && getTheme
+          ? getTheme()
+          : input.name === 'difficulty' && difficultySync
+            ? difficultySync.get()
+            : store.get(input.name);
       if (raw === undefined) continue;
-      const v = input.name === 'theme' ? normalizeThemeId(raw) : raw;
+      const v =
+        input.name === 'theme'
+          ? normalizeThemeId(raw)
+          : input.name === 'difficulty' ||
+              input.name === 'redDifficulty' ||
+              input.name === 'blackDifficulty'
+            ? normalizeDifficulty(raw)
+            : raw;
       if (input.type === 'checkbox') input.checked = !!v;
       else if (input.type === 'radio') input.checked = String(v) === input.value;
       else input.value = v;
@@ -187,7 +230,11 @@ export function initMenu({
   form
     .querySelectorAll('input[name=mode], select[name=mode]')
     .forEach((r) => r.addEventListener('change', toggleCpu));
-  field('difficulty')?.addEventListener('change', updateRecordBanner);
+  field('difficulty')?.addEventListener('change', (e) => {
+    const nextId = normalizeDifficulty(e.target.value);
+    if (difficultySync) difficultySync.set(nextId);
+    updateRecordBanner();
+  });
   variantToggle?.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-classic]');
     if (!btn) return;
@@ -218,20 +265,35 @@ export function initMenu({
     } else if (+data.levels > 1) {
       store.set('saved3dLevels', +data.levels);
     }
+    const nextDifficulty = normalizeDifficulty(
+      data.difficulty ?? store.get('difficulty') ?? DEFAULT_DIFFICULTY
+    );
+    data.difficulty = nextDifficulty;
+    if (data.redDifficulty !== undefined) {
+      data.redDifficulty = normalizeDifficulty(data.redDifficulty);
+    }
+    if (data.blackDifficulty !== undefined) {
+      data.blackDifficulty = normalizeDifficulty(data.blackDifficulty);
+    }
     for (const k of Object.keys(data)) {
       if (k === 'theme' && getTheme) continue;
       store.set(k, data[k]);
+    }
+    if (difficultySync && difficultySync.get() !== nextDifficulty) {
+      difficultySync.set(nextDifficulty);
     }
     api.hide();
     onStart({
       classic,
       mode: data.mode ?? store.get('mode') ?? 'cpu',
       humanSide: +(data.humanSide ?? store.get('humanSide') ?? 0),
-      difficulty: data.difficulty ?? store.get('difficulty') ?? 'medium',
-      redDifficulty:
-        data.redDifficulty ?? store.get('redDifficulty') ?? data.difficulty ?? 'medium',
-      blackDifficulty:
-        data.blackDifficulty ?? store.get('blackDifficulty') ?? data.difficulty ?? 'medium',
+      difficulty: nextDifficulty,
+      redDifficulty: normalizeDifficulty(
+        data.redDifficulty ?? store.get('redDifficulty') ?? nextDifficulty
+      ),
+      blackDifficulty: normalizeDifficulty(
+        data.blackDifficulty ?? store.get('blackDifficulty') ?? nextDifficulty
+      ),
       setup: data.setup ?? store.get('setup') ?? 'standard',
       size: classic ? 8 : +(data.size ?? store.get('size')) || 8,
       levels: classic ? 1 : +(data.levels ?? store.get('levels')) || 2,
@@ -253,6 +315,11 @@ export function initMenu({
     },
     isOpen() {
       return !el.classList.contains('hidden');
+    },
+    syncDifficulty(id) {
+      const sel = field('difficulty');
+      if (sel) sel.value = normalizeDifficulty(id);
+      updateRecordBanner();
     },
     canCancel: false,
   };
