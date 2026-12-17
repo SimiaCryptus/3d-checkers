@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "projectName": "3D Checkers",
-  "generatedAt": "2026-12-10T18:54:19.169Z",
+  "generatedAt": "2026-12-17T12:50:43.121Z",
   "episodes": [
     {
       "slug": "01-cube-basics",
       "title": "Episode 1 — The 3D Board & First Moves",
-      "duration": "77.1s",
-      "durationSec": 77.12,
+      "duration": "77.2s",
+      "durationSec": 77.2,
       "provider": "elevenlabs",
       "cueCount": 8,
       "hasVideo": true,
@@ -20,8 +20,8 @@
     {
       "slug": "02-views-and-cameras",
       "title": "Episode 2 — Exploded, Slice & X-Ray Views",
-      "duration": "73.6s",
-      "durationSec": 73.6,
+      "duration": "72.7s",
+      "durationSec": 72.72,
       "provider": "elevenlabs",
       "cueCount": 7,
       "hasVideo": true,
@@ -34,8 +34,8 @@
     {
       "slug": "03-modes-and-autoplay",
       "title": "Episode 3 — Board Scales, Variants & CPU Autoplay",
-      "duration": "63.2s",
-      "durationSec": 63.24,
+      "duration": "63.0s",
+      "durationSec": 63,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,
@@ -48,8 +48,8 @@
     {
       "slug": "04-themes-and-style",
       "title": "Episode 4 — Themes & Live Studio Lighting",
-      "duration": "68.8s",
-      "durationSec": 68.76,
+      "duration": "68.7s",
+      "durationSec": 68.72,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,

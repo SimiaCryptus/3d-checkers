@@ -3,36 +3,45 @@
   "slug": "03-modes-and-autoplay",
   "title": "Episode 3 — Board Scales, Variants & CPU Autoplay",
   "projectName": "3D Checkers",
-  "generatedAt": "2026-12-17T02:41:59.094Z",
-  "clockOriginEpochMs": 1797474987821,
+  "generatedAt": "2026-12-17T12:49:24.506Z",
+  "clockOriginEpochMs": 1797511695147,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 331273
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 63000,
+    "rawVideoDurationMs": 62480
   },
   "segments": {
     "introSplash": {
-      "startMs": 9,
-      "endMs": 2529,
-      "durationMs": 2520,
+      "startMs": 2,
+      "endMs": 2495,
+      "durationMs": 2493,
       "label": "Board Scales, Variants & Autoplay"
     },
     "gameplay": {
-      "startMs": 2529,
-      "endMs": 331273,
-      "durationMs": 328744,
+      "startMs": 2495,
+      "endMs": 58726,
+      "durationMs": 56231,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 58726,
+      "endMs": 62617,
+      "durationMs": 3891,
+      "label": "Explore 3D Checkers · 8×8×8 Volumetric Draughts"
+    },
     "sections": [
       {
         "title": "Episode 3: Custom board dimensions, rule variants, and CPU vs CPU autoplay controls",
-        "status": "failed",
+        "status": "passed",
         "startMs": 0,
-        "endMs": 299919,
-        "durationMs": 300029
+        "endMs": 62618,
+        "durationMs": 65684
       }
     ]
   },
@@ -40,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Board Scales, Variants & Autoplay",
-      "startMs": 9,
-      "endMs": 2529,
+      "startMs": 2,
+      "endMs": 2495,
       "box": {
-        "x": 168.4,
-        "y": 316.7,
-        "width": 1103.2,
-        "height": 402.6,
-        "normX": 0.1169,
-        "normY": 0.3167,
-        "normWidth": 0.7661,
-        "normHeight": 0.4026
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
       },
       "data": {
         "badge": "Episode 3",
@@ -65,7 +74,566 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2520
+      "durationMs": 2493
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3208,
+      "endMs": 12888,
+      "durationMs": 9680,
+      "data": {
+        "cueIndex": 1,
+        "text": "3D Checkers adapts to any session length, from a single-level classic 2D board up to a full eight-by-eight-by-eight cube with ninety-six pieces per side.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13352,
+      "endMs": 23832,
+      "durationMs": 10480,
+      "data": {
+        "cueIndex": 2,
+        "text": "Let's pick CPU versus CPU autoplay on a compact six-by-six, three-level skirmish board and enable the sideways-step variant so action starts right away.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "click",
+      "label": "CPU vs CPU (autoplay)",
+      "startMs": 14314,
+      "endMs": 14824,
+      "point": {
+        "x": 711.2,
+        "y": 339.3,
+        "normX": 0.4939,
+        "normY": 0.3393
+      },
+      "box": {
+        "x": 566.7,
+        "y": 320,
+        "width": 289.1,
+        "height": 38.6,
+        "normX": 0.3935,
+        "normY": 0.32,
+        "normWidth": 0.2007,
+        "normHeight": 0.0386
+      },
+      "target": {
+        "tag": "label",
+        "text": "CPU vs CPU (autoplay)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 13352
+      },
+      "id": 4,
+      "durationMs": 510
+    },
+    {
+      "kind": "select",
+      "label": "select",
+      "startMs": 14824,
+      "endMs": 16073,
+      "point": {
+        "x": 841,
+        "y": 381.7,
+        "normX": 0.584,
+        "normY": 0.3817
+      },
+      "box": {
+        "x": 759,
+        "y": 367.2,
+        "width": 164,
+        "height": 29,
+        "normX": 0.5271,
+        "normY": 0.3672,
+        "normWidth": 0.1139,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "select",
+        "text": "Grade 3 Grade 4 Grade 5 Grade 6 Grade 7 Grade 8 Grade 9 Grade 10 (Normal) Hard V"
+      },
+      "data": {
+        "value": "grade-6"
+      },
+      "id": 5,
+      "durationMs": 1249
+    },
+    {
+      "kind": "select",
+      "label": "select",
+      "startMs": 16073,
+      "endMs": 17322,
+      "point": {
+        "x": 841,
+        "y": 418.7,
+        "normX": 0.584,
+        "normY": 0.4187
+      },
+      "box": {
+        "x": 759,
+        "y": 404.2,
+        "width": 164,
+        "height": 29,
+        "normX": 0.5271,
+        "normY": 0.4042,
+        "normWidth": 0.1139,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "select",
+        "text": "Grade 3 Grade 4 Grade 5 Grade 6 Grade 7 Grade 8 Grade 9 Grade 10 (Normal) Hard V"
+      },
+      "data": {
+        "value": "grade-6"
+      },
+      "id": 6,
+      "durationMs": 1249
+    },
+    {
+      "kind": "select",
+      "label": "select",
+      "startMs": 17322,
+      "endMs": 18569,
+      "point": {
+        "x": 816.5,
+        "y": 455.7,
+        "normX": 0.567,
+        "normY": 0.4557
+      },
+      "box": {
+        "x": 710,
+        "y": 441.2,
+        "width": 213,
+        "height": 29,
+        "normX": 0.4931,
+        "normY": 0.4412,
+        "normWidth": 0.1479,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "select",
+        "text": "Standard — 24 v 24 (3 ranks) Light — 16 v 16 (2 ranks) Skirmish — 8 v 8 (1 rank)"
+      },
+      "data": {
+        "value": "skirmish"
+      },
+      "id": 7,
+      "durationMs": 1247
+    },
+    {
+      "kind": "select",
+      "label": "select",
+      "startMs": 18569,
+      "endMs": 19805,
+      "point": {
+        "x": 885,
+        "y": 492.7,
+        "normX": 0.6146,
+        "normY": 0.4927
+      },
+      "box": {
+        "x": 847,
+        "y": 478.2,
+        "width": 76,
+        "height": 29,
+        "normX": 0.5882,
+        "normY": 0.4782,
+        "normWidth": 0.0528,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "select",
+        "text": "4×4 6×6 8×8 10×10 12×12"
+      },
+      "data": {
+        "value": "6"
+      },
+      "id": 8,
+      "durationMs": 1236
+    },
+    {
+      "kind": "select",
+      "label": "select",
+      "startMs": 19805,
+      "endMs": 21020,
+      "point": {
+        "x": 863.5,
+        "y": 529.7,
+        "normX": 0.5997,
+        "normY": 0.5297
+      },
+      "box": {
+        "x": 804,
+        "y": 515.2,
+        "width": 119,
+        "height": 29,
+        "normX": 0.5583,
+        "normY": 0.5152,
+        "normWidth": 0.0826,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "select",
+        "text": "1 (classic 2D) 2 3 4 5 6 7 8 (full cube)"
+      },
+      "data": {
+        "value": "3"
+      },
+      "id": 9,
+      "durationMs": 1215
+    },
+    {
+      "kind": "click",
+      "label": "Men may step sideways (variant)",
+      "startMs": 21976,
+      "endMs": 22427,
+      "point": {
+        "x": 648.7,
+        "y": 654.5,
+        "normX": 0.4505,
+        "normY": 0.6545
+      },
+      "box": {
+        "x": 530,
+        "y": 645,
+        "width": 237.4,
+        "height": 19,
+        "normX": 0.3681,
+        "normY": 0.645,
+        "normWidth": 0.1648,
+        "normHeight": 0.019
+      },
+      "target": {
+        "tag": "label",
+        "className": "three-d-only",
+        "text": "Men may step sideways (variant)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 21020
+      },
+      "id": 10,
+      "durationMs": 451
+    },
+    {
+      "kind": "screenshot",
+      "label": "autoplay-config",
+      "startMs": 22437,
+      "endMs": 22682,
+      "data": {
+        "slug": "autoplay-config",
+        "narrative": "New Game dialog configured for CPU vs CPU autoplay on a 6×6×3 board with the sideways-step variant.",
+        "imageRelPath": "screenshots/01-autoplay-config.png",
+        "index": 1
+      },
+      "id": 11,
+      "durationMs": 245
+    },
+    {
+      "kind": "click",
+      "label": "menu-start",
+      "startMs": 23670,
+      "endMs": 24299,
+      "point": {
+        "x": 898.5,
+        "y": 819.3,
+        "normX": 0.6239,
+        "normY": 0.8193
+      },
+      "box": {
+        "x": 873.9,
+        "y": 802.5,
+        "width": 49.1,
+        "height": 33.6,
+        "normX": 0.6069,
+        "normY": 0.8025,
+        "normWidth": 0.0341,
+        "normHeight": 0.0336
+      },
+      "target": {
+        "tag": "button",
+        "id": "menu-start",
+        "className": "primary",
+        "text": "Play"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 22683
+      },
+      "id": 12,
+      "durationMs": 629
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 24315,
+      "endMs": 32235,
+      "durationMs": 7920,
+      "data": {
+        "cueIndex": 3,
+        "text": "Both engines now play each other live in a Web Worker, showing search depth and evaluated nodes while pieces arc across the lattice.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 13
+    },
+    {
+      "kind": "screenshot",
+      "label": "autoplay-live",
+      "startMs": 32700,
+      "endMs": 32981,
+      "data": {
+        "slug": "autoplay-live",
+        "narrative": "CPU vs CPU autoplay running live with animated 3D moves and move notation.",
+        "imageRelPath": "screenshots/02-autoplay-live.png",
+        "index": 2
+      },
+      "id": 14,
+      "durationMs": 281
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 32981,
+      "endMs": 40421,
+      "durationMs": 7440,
+      "data": {
+        "cueIndex": 4,
+        "text": "At any moment you can click Pause to freeze autoplay, then use Step to advance the match one engine move at a time.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 15
+    },
+    {
+      "kind": "click",
+      "label": "btn-auto",
+      "startMs": 34006,
+      "endMs": 34642,
+      "point": {
+        "x": 61.1,
+        "y": 356.4,
+        "normX": 0.0424,
+        "normY": 0.3564
+      },
+      "box": {
+        "x": 25,
+        "y": 339.6,
+        "width": 72.2,
+        "height": 33.6,
+        "normX": 0.0174,
+        "normY": 0.3396,
+        "normWidth": 0.0502,
+        "normHeight": 0.0336
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-auto",
+        "text": "⏸ Pause"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 32981
+      },
+      "id": 16,
+      "durationMs": 636
+    },
+    {
+      "kind": "screenshot",
+      "label": "autoplay-paused",
+      "startMs": 34663,
+      "endMs": 34885,
+      "data": {
+        "slug": "autoplay-paused",
+        "narrative": "Pausing autoplay reveals the Step button for single-ply inspection.",
+        "imageRelPath": "screenshots/03-autoplay-paused.png",
+        "index": 3
+      },
+      "id": 17,
+      "durationMs": 222
+    },
+    {
+      "kind": "click",
+      "label": "btn-step",
+      "startMs": 35905,
+      "endMs": 36643,
+      "point": {
+        "x": 128.2,
+        "y": 335.5,
+        "normX": 0.0891,
+        "normY": 0.3355
+      },
+      "box": {
+        "x": 94.5,
+        "y": 318.7,
+        "width": 67.5,
+        "height": 33.6,
+        "normX": 0.0656,
+        "normY": 0.3187,
+        "normWidth": 0.0469,
+        "normHeight": 0.0336
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-step",
+        "text": "⏭ Step"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34897
+      },
+      "id": 18,
+      "durationMs": 738
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 40882,
+      "endMs": 47522,
+      "durationMs": 6640,
+      "data": {
+        "cueIndex": 5,
+        "text": "Even during an autoplay exhibition, you can orbit the board or click any recorded ply to study tactical jumps.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 19
+    },
+    {
+      "kind": "click",
+      "label": "b11-b22",
+      "startMs": 46191,
+      "endMs": 46924,
+      "point": {
+        "x": 110,
+        "y": 222.4,
+        "normX": 0.0764,
+        "normY": 0.2224
+      },
+      "box": {
+        "x": 55,
+        "y": 212.8,
+        "width": 110,
+        "height": 19.2,
+        "normX": 0.0382,
+        "normY": 0.2128,
+        "normWidth": 0.0764,
+        "normHeight": 0.0192
+      },
+      "target": {
+        "tag": "span",
+        "text": "b11-b22"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 45103
+      },
+      "id": 20,
+      "durationMs": 733
+    },
+    {
+      "kind": "click",
+      "label": "btn-live",
+      "startMs": 47991,
+      "endMs": 48571,
+      "point": {
+        "x": 157,
+        "y": 335.5,
+        "normX": 0.109,
+        "normY": 0.3355
+      },
+      "box": {
+        "x": 25,
+        "y": 318.7,
+        "width": 264,
+        "height": 33.6,
+        "normX": 0.0174,
+        "normY": 0.3187,
+        "normWidth": 0.1833,
+        "normHeight": 0.0336
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-live",
+        "text": "Back to live position"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 46924
+      },
+      "id": 21,
+      "durationMs": 580
+    },
+    {
+      "kind": "screenshot",
+      "label": "autoplay-stepped",
+      "startMs": 48583,
+      "endMs": 48887,
+      "data": {
+        "slug": "autoplay-stepped",
+        "narrative": "Board after single-stepping the AI and returning to the live position.",
+        "imageRelPath": "screenshots/04-autoplay-stepped.png",
+        "index": 4
+      },
+      "id": 22,
+      "durationMs": 304
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 48887,
+      "endMs": 58247,
+      "durationMs": 9360,
+      "data": {
+        "cueIndex": 6,
+        "text": "Switch between vs CPU, Head-to-head with automatic camera flip, or CPU autoplay whenever you want to play or spectate.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 23
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore 3D Checkers · 8×8×8 Volumetric Draughts",
+      "startMs": 58726,
+      "endMs": 62617,
+      "box": {
+        "x": 168.4,
+        "y": 206.6,
+        "width": 1103.2,
+        "height": 622.7,
+        "normX": 0.1169,
+        "normY": 0.2066,
+        "normWidth": 0.7661,
+        "normHeight": 0.6227
+      },
+      "data": {
+        "heading": "Explore 3D Checkers · 8×8×8 Volumetric Draughts",
+        "repoUrl": "https://games.cognotik.com/games/3d-checkers/index.html",
+        "installCmd": "npm start",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 24,
+      "durationMs": 3891
     }
   ]
 }

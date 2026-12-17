@@ -3,36 +3,45 @@
   "slug": "04-themes-and-style",
   "title": "Episode 4 — Themes & Live Studio Lighting",
   "projectName": "3D Checkers",
-  "generatedAt": "2026-12-17T02:47:32.252Z",
-  "clockOriginEpochMs": 1797475320924,
+  "generatedAt": "2026-12-17T12:50:42.873Z",
+  "clockOriginEpochMs": 1797511764619,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 331328
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 68720,
+    "rawVideoDurationMs": 68200
   },
   "segments": {
     "introSplash": {
-      "startMs": 9,
-      "endMs": 2527,
-      "durationMs": 2518,
+      "startMs": 1,
+      "endMs": 2494,
+      "durationMs": 2493,
       "label": "Themes & Live Studio Lighting"
     },
     "gameplay": {
-      "startMs": 2527,
-      "endMs": 331328,
-      "durationMs": 328801,
+      "startMs": 2494,
+      "endMs": 64483,
+      "durationMs": 61989,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 64483,
+      "endMs": 68378,
+      "durationMs": 3895,
+      "label": "Explore 3D Checkers · 8×8×8 Volumetric Draughts"
+    },
     "sections": [
       {
         "title": "Episode 4: Theme picker, dark & light presets, and live Appearance studio controls",
-        "status": "failed",
+        "status": "passed",
         "startMs": 0,
-        "endMs": 299918,
-        "durationMs": 300031
+        "endMs": 68380,
+        "durationMs": 68444
       }
     ]
   },
@@ -40,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Themes & Live Studio Lighting",
-      "startMs": 9,
-      "endMs": 2527,
+      "startMs": 1,
+      "endMs": 2494,
       "box": {
-        "x": 168.4,
-        "y": 316.7,
-        "width": 1103.2,
-        "height": 402.6,
-        "normX": 0.1169,
-        "normY": 0.3167,
-        "normWidth": 0.7661,
-        "normHeight": 0.4026
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
       },
       "data": {
         "badge": "Episode 4",
@@ -65,7 +74,660 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2518
+      "durationMs": 2493
+    },
+    {
+      "kind": "click",
+      "label": "Iso",
+      "startMs": 5220,
+      "endMs": 6082,
+      "point": {
+        "x": 1315.4,
+        "y": 918.6,
+        "normX": 0.9135,
+        "normY": 0.9186
+      },
+      "box": {
+        "x": 1294.5,
+        "y": 901.8,
+        "width": 41.9,
+        "height": 33.6,
+        "normX": 0.8989,
+        "normY": 0.9018,
+        "normWidth": 0.0291,
+        "normHeight": 0.0336
+      },
+      "target": {
+        "tag": "button",
+        "text": "Iso"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 3880
+      },
+      "id": 2,
+      "durationMs": 862
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 6082,
+      "endMs": 16162,
+      "durationMs": 10080,
+      "data": {
+        "cueIndex": 1,
+        "text": "3D Checkers ships with twelve constraint-solved themes that repaint the entire interface, fog, lattice glass, pieces, and three-point lighting in one click.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-midnight",
+      "startMs": 16636,
+      "endMs": 17008,
+      "data": {
+        "slug": "theme-midnight",
+        "narrative": "Default Midnight theme with cool slate lattice and emerald move highlights.",
+        "imageRelPath": "screenshots/01-theme-midnight.png",
+        "index": 1
+      },
+      "id": 4,
+      "durationMs": 372
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 17008,
+      "endMs": 25888,
+      "durationMs": 8880,
+      "data": {
+        "cueIndex": 2,
+        "text": "Open the swatch-chip Theme picker in the view bar to switch between dark palettes like Neon and Blueprint, or press T to cycle themes on the fly.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 5
+    },
+    {
+      "kind": "click",
+      "label": "New Game",
+      "startMs": 18256,
+      "endMs": 18761,
+      "point": {
+        "x": 1297.2,
+        "y": 880.4,
+        "normX": 0.9009,
+        "normY": 0.8804
+      },
+      "box": {
+        "x": 1179.5,
+        "y": 867,
+        "width": 235.5,
+        "height": 26.8,
+        "normX": 0.8191,
+        "normY": 0.867,
+        "normWidth": 0.1636,
+        "normHeight": 0.0268
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-trigger",
+        "text": "New Game"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 17008
+      },
+      "id": 6,
+      "durationMs": 505
+    },
+    {
+      "kind": "click",
+      "label": "Synthwave",
+      "startMs": 19989,
+      "endMs": 20802,
+      "point": {
+        "x": 1310,
+        "y": 644,
+        "normX": 0.9097,
+        "normY": 0.644
+      },
+      "box": {
+        "x": 1212,
+        "y": 629.6,
+        "width": 196,
+        "height": 28.8,
+        "normX": 0.8417,
+        "normY": 0.6296,
+        "normWidth": 0.1361,
+        "normHeight": 0.0288
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "role": "option",
+        "text": "Synthwave"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 18761
+      },
+      "id": 7,
+      "durationMs": 813
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-neon",
+      "startMs": 20815,
+      "endMs": 21154,
+      "data": {
+        "slug": "theme-neon",
+        "narrative": "Neon theme with high-chroma magenta framing and electric highlights.",
+        "imageRelPath": "screenshots/02-theme-neon.png",
+        "index": 2
+      },
+      "id": 8,
+      "durationMs": 339
+    },
+    {
+      "kind": "click",
+      "label": "Synthwave",
+      "startMs": 22209,
+      "endMs": 22669,
+      "point": {
+        "x": 1297.2,
+        "y": 880.4,
+        "normX": 0.9009,
+        "normY": 0.8804
+      },
+      "box": {
+        "x": 1179.5,
+        "y": 867,
+        "width": 235.5,
+        "height": 26.8,
+        "normX": 0.8191,
+        "normY": 0.867,
+        "normWidth": 0.1636,
+        "normHeight": 0.0268
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-trigger",
+        "text": "Synthwave"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 21154
+      },
+      "id": 9,
+      "durationMs": 460
+    },
+    {
+      "kind": "click",
+      "label": "Hydro Zone",
+      "startMs": 23774,
+      "endMs": 24628,
+      "point": {
+        "x": 1310,
+        "y": 674.8,
+        "normX": 0.9097,
+        "normY": 0.6748
+      },
+      "box": {
+        "x": 1212,
+        "y": 660.4,
+        "width": 196,
+        "height": 28.8,
+        "normX": 0.8417,
+        "normY": 0.6604,
+        "normWidth": 0.1361,
+        "normHeight": 0.0288
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "role": "option",
+        "text": "Hydro Zone"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 22669
+      },
+      "id": 10,
+      "durationMs": 854
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-blueprint",
+      "startMs": 24641,
+      "endMs": 25091,
+      "data": {
+        "slug": "theme-blueprint",
+        "narrative": "Blueprint technical theme with cyan lines on deep architectural blue.",
+        "imageRelPath": "screenshots/03-theme-blueprint.png",
+        "index": 3
+      },
+      "id": 11,
+      "durationMs": 450
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 26349,
+      "endMs": 34109,
+      "durationMs": 7760,
+      "data": {
+        "cueIndex": 3,
+        "text": "Light themes such as Frosted Glass, Terracotta, and Matcha transform the cube into a bright daylight studio scene.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "click",
+      "label": "Hydro Zone",
+      "startMs": 27479,
+      "endMs": 27954,
+      "point": {
+        "x": 1297.2,
+        "y": 880.4,
+        "normX": 0.9009,
+        "normY": 0.8804
+      },
+      "box": {
+        "x": 1179.5,
+        "y": 867,
+        "width": 235.5,
+        "height": 26.8,
+        "normX": 0.8191,
+        "normY": 0.867,
+        "normWidth": 0.1636,
+        "normHeight": 0.0268
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-trigger",
+        "text": "Hydro Zone"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 26350
+      },
+      "id": 13,
+      "durationMs": 475
+    },
+    {
+      "kind": "click",
+      "label": "Quest Log",
+      "startMs": 29212,
+      "endMs": 30112,
+      "point": {
+        "x": 1310,
+        "y": 808.4,
+        "normX": 0.9097,
+        "normY": 0.8084
+      },
+      "box": {
+        "x": 1212,
+        "y": 900,
+        "width": 196,
+        "height": 28.8,
+        "normX": 0.8417,
+        "normY": 0.9,
+        "normWidth": 0.1361,
+        "normHeight": 0.0288
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "role": "option",
+        "text": "Quest Log"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 27954
+      },
+      "id": 14,
+      "durationMs": 900
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-terracotta",
+      "startMs": 30126,
+      "endMs": 30519,
+      "data": {
+        "slug": "theme-terracotta",
+        "narrative": "Terracotta light theme with warm clay studio tones.",
+        "imageRelPath": "screenshots/04-theme-terracotta.png",
+        "index": 4
+      },
+      "id": 15,
+      "durationMs": 393
+    },
+    {
+      "kind": "key",
+      "label": "t",
+      "startMs": 30519,
+      "endMs": 31201,
+      "data": {
+        "key": "t"
+      },
+      "id": 16,
+      "durationMs": 682
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-matcha",
+      "startMs": 31212,
+      "endMs": 31532,
+      "data": {
+        "slug": "theme-matcha",
+        "narrative": "Pressing T cycles directly to the next theme — Matcha.",
+        "imageRelPath": "screenshots/05-theme-matcha.png",
+        "index": 5
+      },
+      "id": 17,
+      "durationMs": 320
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 34576,
+      "endMs": 43536,
+      "durationMs": 8960,
+      "data": {
+        "cueIndex": 4,
+        "text": "Click Style to open the Appearance dialog, where every colour, cell opacity, piece roughness, metalness, and lighting slider updates live.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 18
+    },
+    {
+      "kind": "click",
+      "label": "btn-style",
+      "startMs": 35765,
+      "endMs": 36529,
+      "point": {
+        "x": 1273.8,
+        "y": 960.2,
+        "normX": 0.8846,
+        "normY": 0.9602
+      },
+      "box": {
+        "x": 1132.6,
+        "y": 943.4,
+        "width": 282.4,
+        "height": 33.6,
+        "normX": 0.7865,
+        "normY": 0.9434,
+        "normWidth": 0.1961,
+        "normHeight": 0.0336
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-style",
+        "text": "Style…"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34576
+      },
+      "id": 19,
+      "durationMs": 764
+    },
+    {
+      "kind": "click",
+      "label": "Rosewood",
+      "startMs": 37891,
+      "endMs": 38838,
+      "point": {
+        "x": 596,
+        "y": 235.4,
+        "normX": 0.4139,
+        "normY": 0.2354
+      },
+      "box": {
+        "x": 537,
+        "y": 214.2,
+        "width": 118,
+        "height": 42.4,
+        "normX": 0.3729,
+        "normY": 0.2142,
+        "normWidth": 0.0819,
+        "normHeight": 0.0424
+      },
+      "target": {
+        "tag": "button",
+        "className": "style-theme-card",
+        "text": "Rosewood"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 36546
+      },
+      "id": 20,
+      "durationMs": 947
+    },
+    {
+      "kind": "screenshot",
+      "label": "style-dialog-rosewood",
+      "startMs": 44013,
+      "endMs": 44437,
+      "data": {
+        "slug": "style-dialog-rosewood",
+        "narrative": "The Appearance studio dialog with live theme swatch cards and material/lighting controls.",
+        "imageRelPath": "screenshots/06-style-dialog-rosewood.png",
+        "index": 6
+      },
+      "id": 21,
+      "durationMs": 424
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 44437,
+      "endMs": 52117,
+      "durationMs": 7680,
+      "data": {
+        "cueIndex": 5,
+        "text": "Adjust lattice opacity and piece metalness to craft your own look, and click Reset to theme whenever you want to restore the preset.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 22
+    },
+    {
+      "kind": "range",
+      "label": "range",
+      "startMs": 44437,
+      "endMs": 46210,
+      "point": {
+        "x": 765,
+        "y": 432.8,
+        "normX": 0.5313,
+        "normY": 0.4328
+      },
+      "box": {
+        "x": 690,
+        "y": 424.8,
+        "width": 150,
+        "height": 16,
+        "normX": 0.4792,
+        "normY": 0.4248,
+        "normWidth": 0.1042,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input"
+      },
+      "data": {
+        "value": 0.55
+      },
+      "id": 23,
+      "durationMs": 1773
+    },
+    {
+      "kind": "range",
+      "label": "range",
+      "startMs": 46210,
+      "endMs": 47937,
+      "point": {
+        "x": 765,
+        "y": 682.5,
+        "normX": 0.5313,
+        "normY": 0.6825
+      },
+      "box": {
+        "x": 690,
+        "y": 674.5,
+        "width": 150,
+        "height": 16,
+        "normX": 0.4792,
+        "normY": 0.6745,
+        "normWidth": 0.1042,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input"
+      },
+      "data": {
+        "value": 0.75
+      },
+      "id": 24,
+      "durationMs": 1727
+    },
+    {
+      "kind": "click",
+      "label": "style-reset",
+      "startMs": 49164,
+      "endMs": 49820,
+      "point": {
+        "x": 776.9,
+        "y": 939.9,
+        "normX": 0.5395,
+        "normY": 0.9399
+      },
+      "box": {
+        "x": 716.1,
+        "y": 1250.1,
+        "width": 121.7,
+        "height": 33.6,
+        "normX": 0.4973,
+        "normY": 1.2501,
+        "normWidth": 0.0845,
+        "normHeight": 0.0336
+      },
+      "target": {
+        "tag": "button",
+        "id": "style-reset",
+        "text": "Reset to theme"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 47937
+      },
+      "id": 25,
+      "durationMs": 656
+    },
+    {
+      "kind": "click",
+      "label": "style-close",
+      "startMs": 51098,
+      "endMs": 51715,
+      "point": {
+        "x": 874.4,
+        "y": 939.9,
+        "normX": 0.6072,
+        "normY": 0.9399
+      },
+      "box": {
+        "x": 845.8,
+        "y": 923.1,
+        "width": 57.3,
+        "height": 33.6,
+        "normX": 0.5873,
+        "normY": 0.9231,
+        "normWidth": 0.0398,
+        "normHeight": 0.0336
+      },
+      "target": {
+        "tag": "button",
+        "id": "style-close",
+        "className": "primary",
+        "text": "Done"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 49820
+      },
+      "id": 26,
+      "durationMs": 617
+    },
+    {
+      "kind": "screenshot",
+      "label": "rosewood-final",
+      "startMs": 55680,
+      "endMs": 56088,
+      "data": {
+        "slug": "rosewood-final",
+        "narrative": "Rosewood theme restored cleanly after live material experiments.",
+        "imageRelPath": "screenshots/07-rosewood-final.png",
+        "index": 7
+      },
+      "id": 27,
+      "durationMs": 408
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 56088,
+      "endMs": 64008,
+      "durationMs": 7920,
+      "data": {
+        "cueIndex": 6,
+        "text": "All theme choices and custom studio tweaks save automatically between sessions. Thanks for watching the 3D Checkers demo series.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 28
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore 3D Checkers · 8×8×8 Volumetric Draughts",
+      "startMs": 64483,
+      "endMs": 68378,
+      "box": {
+        "x": 168.4,
+        "y": 206.6,
+        "width": 1103.2,
+        "height": 622.7,
+        "normX": 0.1169,
+        "normY": 0.2066,
+        "normWidth": 0.7661,
+        "normHeight": 0.6227
+      },
+      "data": {
+        "heading": "Explore 3D Checkers · 8×8×8 Volumetric Draughts",
+        "repoUrl": "https://games.cognotik.com/games/3d-checkers/index.html",
+        "installCmd": "npm start",
+        "theme": "rosewood",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 29,
+      "durationMs": 3895
     }
   ]
 }

@@ -3,36 +3,45 @@
   "slug": "02-views-and-cameras",
   "title": "Episode 2 — Exploded, Slice & X-Ray Views",
   "projectName": "3D Checkers",
-  "generatedAt": "2026-12-17T02:36:25.965Z",
-  "clockOriginEpochMs": 1797474654654,
+  "generatedAt": "2026-12-17T12:48:12.010Z",
+  "clockOriginEpochMs": 1797511609794,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 331311
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 72720,
+    "rawVideoDurationMs": 72200
   },
   "segments": {
     "introSplash": {
-      "startMs": 11,
-      "endMs": 2531,
-      "durationMs": 2520,
+      "startMs": 2,
+      "endMs": 2498,
+      "durationMs": 2496,
       "label": "Exploded, Slice & X-Ray Views"
     },
     "gameplay": {
-      "startMs": 2531,
-      "endMs": 331311,
-      "durationMs": 328780,
+      "startMs": 2498,
+      "endMs": 68451,
+      "durationMs": 65953,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 68451,
+      "endMs": 72339,
+      "durationMs": 3888,
+      "label": "Explore 3D Checkers · 8×8×8 Volumetric Draughts"
+    },
     "sections": [
       {
         "title": "Episode 2: Compact, Exploded, Slice focus, X-ray selection, and camera presets",
-        "status": "failed",
+        "status": "passed",
         "startMs": 0,
-        "endMs": 299924,
-        "durationMs": 300031
+        "endMs": 72341,
+        "durationMs": 72407
       }
     ]
   },
@@ -40,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Exploded, Slice & X-Ray Views",
-      "startMs": 11,
-      "endMs": 2531,
+      "startMs": 2,
+      "endMs": 2498,
       "box": {
-        "x": 168.4,
-        "y": 316.7,
-        "width": 1103.2,
-        "height": 402.6,
-        "normX": 0.1169,
-        "normY": 0.3167,
-        "normWidth": 0.7661,
-        "normHeight": 0.4026
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
       },
       "data": {
         "badge": "Episode 2",
@@ -66,7 +75,581 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2520
+      "durationMs": 2496
+    },
+    {
+      "kind": "click",
+      "label": "Iso",
+      "startMs": 5433,
+      "endMs": 6376,
+      "point": {
+        "x": 1315.4,
+        "y": 918.6,
+        "normX": 0.9135,
+        "normY": 0.9186
+      },
+      "box": {
+        "x": 1294.5,
+        "y": 901.8,
+        "width": 41.9,
+        "height": 33.6,
+        "normX": 0.8989,
+        "normY": 0.9018,
+        "normWidth": 0.0291,
+        "normHeight": 0.0336
+      },
+      "target": {
+        "tag": "button",
+        "text": "Iso"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 3860
+      },
+      "id": 2,
+      "durationMs": 943
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 6376,
+      "endMs": 14936,
+      "durationMs": 8560,
+      "data": {
+        "cueIndex": 1,
+        "text": "Seeing inside a solid three-dimensional cube is the biggest design challenge of 3D Checkers. The view bar gives you four ways to open it up.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "screenshot",
+      "label": "iso-exploded",
+      "startMs": 15407,
+      "endMs": 15776,
+      "data": {
+        "slug": "iso-exploded",
+        "narrative": "Isometric exploded view of an 8×8×4 board with two ranks per side.",
+        "imageRelPath": "screenshots/01-iso-exploded.png",
+        "index": 1
+      },
+      "id": 4,
+      "durationMs": 369
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 15776,
+      "endMs": 23696,
+      "durationMs": 7920,
+      "data": {
+        "cueIndex": 2,
+        "text": "Click Compact, or press E, to collapse the lattice into a true solid cube so you can appreciate the volumetric geometry.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 5
+    },
+    {
+      "kind": "click",
+      "label": "Compact",
+      "startMs": 17153,
+      "endMs": 18200,
+      "point": {
+        "x": 1172.9,
+        "y": 809.2,
+        "normX": 0.8145,
+        "normY": 0.8092
+      },
+      "box": {
+        "x": 1132.6,
+        "y": 792.4,
+        "width": 80.7,
+        "height": 33.6,
+        "normX": 0.7865,
+        "normY": 0.7924,
+        "normWidth": 0.056,
+        "normHeight": 0.0336
+      },
+      "target": {
+        "tag": "button",
+        "text": "Compact"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 15776
+      },
+      "id": 6,
+      "durationMs": 1047
+    },
+    {
+      "kind": "screenshot",
+      "label": "compact-cube",
+      "startMs": 24168,
+      "endMs": 24479,
+      "data": {
+        "slug": "compact-cube",
+        "narrative": "Compact view collapses the levels into a solid 3D lattice.",
+        "imageRelPath": "screenshots/02-compact-cube.png",
+        "index": 2
+      },
+      "id": 7,
+      "durationMs": 311
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 24479,
+      "endMs": 31439,
+      "durationMs": 6960,
+      "data": {
+        "cueIndex": 3,
+        "text": "Switch back to Exploded view and adjust the Gap slider to spread the horizontal checkerboards apart for clear sightlines.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 8
+    },
+    {
+      "kind": "click",
+      "label": "Exploded",
+      "startMs": 25775,
+      "endMs": 26733,
+      "point": {
+        "x": 1258.8,
+        "y": 809.2,
+        "normX": 0.8741,
+        "normY": 0.8092
+      },
+      "box": {
+        "x": 1217.3,
+        "y": 792.4,
+        "width": 83,
+        "height": 33.6,
+        "normX": 0.8453,
+        "normY": 0.7924,
+        "normWidth": 0.0576,
+        "normHeight": 0.0336
+      },
+      "target": {
+        "tag": "button",
+        "text": "Exploded"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 24479
+      },
+      "id": 9,
+      "durationMs": 958
+    },
+    {
+      "kind": "range",
+      "label": "level-gap",
+      "startMs": 26733,
+      "endMs": 28472,
+      "point": {
+        "x": 1230,
+        "y": 774.4,
+        "normX": 0.8541,
+        "normY": 0.7744
+      },
+      "box": {
+        "x": 1165.5,
+        "y": 766.4,
+        "width": 129,
+        "height": 16,
+        "normX": 0.8093,
+        "normY": 0.7664,
+        "normWidth": 0.0896,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "level-gap"
+      },
+      "data": {
+        "value": 2.4
+      },
+      "id": 10,
+      "durationMs": 1739
+    },
+    {
+      "kind": "range",
+      "label": "level-gap",
+      "startMs": 28472,
+      "endMs": 30121,
+      "point": {
+        "x": 1230,
+        "y": 774.4,
+        "normX": 0.8541,
+        "normY": 0.7744
+      },
+      "box": {
+        "x": 1165.5,
+        "y": 766.4,
+        "width": 129,
+        "height": 16,
+        "normX": 0.8093,
+        "normY": 0.7664,
+        "normWidth": 0.0896,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "level-gap"
+      },
+      "data": {
+        "value": 1.6
+      },
+      "id": 11,
+      "durationMs": 1649
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 31898,
+      "endMs": 40378,
+      "durationMs": 8480,
+      "data": {
+        "cueIndex": 4,
+        "text": "Need to concentrate on a single plane? Choose a level from the Level picker or tap the bracket keys to isolate one slice and ghost the rest.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "select",
+      "label": "level",
+      "startMs": 31899,
+      "endMs": 33826,
+      "point": {
+        "x": 1193.9,
+        "y": 846.5,
+        "normX": 0.8291,
+        "normY": 0.8465
+      },
+      "box": {
+        "x": 1169.4,
+        "y": 834,
+        "width": 49,
+        "height": 25,
+        "normX": 0.8121,
+        "normY": 0.834,
+        "normWidth": 0.034,
+        "normHeight": 0.025
+      },
+      "target": {
+        "tag": "select",
+        "id": "level",
+        "text": "All 1 2 3 4"
+      },
+      "data": {
+        "value": "1"
+      },
+      "id": 13,
+      "durationMs": 1927
+    },
+    {
+      "kind": "screenshot",
+      "label": "slice-level-2",
+      "startMs": 33835,
+      "endMs": 34210,
+      "data": {
+        "slug": "slice-level-2",
+        "narrative": "Slice mode isolates Level 2 while ghosting all other levels.",
+        "imageRelPath": "screenshots/03-slice-level-2.png",
+        "index": 3
+      },
+      "id": 14,
+      "durationMs": 375
+    },
+    {
+      "kind": "key",
+      "label": "]",
+      "startMs": 34210,
+      "endMs": 34784,
+      "data": {
+        "key": "]"
+      },
+      "id": 15,
+      "durationMs": 574
+    },
+    {
+      "kind": "select",
+      "label": "level",
+      "startMs": 34784,
+      "endMs": 36462,
+      "point": {
+        "x": 1193.9,
+        "y": 846.5,
+        "normX": 0.8291,
+        "normY": 0.8465
+      },
+      "box": {
+        "x": 1169.4,
+        "y": 834,
+        "width": 49,
+        "height": 25,
+        "normX": 0.8121,
+        "normY": 0.834,
+        "normWidth": 0.034,
+        "normHeight": 0.025
+      },
+      "target": {
+        "tag": "select",
+        "id": "level",
+        "text": "All 1 2 3 4"
+      },
+      "data": {
+        "value": "-1"
+      },
+      "id": 16,
+      "durationMs": 1678
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 40840,
+      "endMs": 48680,
+      "durationMs": 7840,
+      "data": {
+        "cueIndex": 5,
+        "text": "With X-ray active, selecting any piece fades unrelated pieces and cells so only legal moves and threats stand out.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 17
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 41748,
+      "endMs": 42479,
+      "point": {
+        "x": 857,
+        "y": 762,
+        "normX": 0.5951,
+        "normY": 0.762
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 40865
+      },
+      "id": 18,
+      "durationMs": 731
+    },
+    {
+      "kind": "screenshot",
+      "label": "xray-selection",
+      "startMs": 49156,
+      "endMs": 49436,
+      "data": {
+        "slug": "xray-selection",
+        "narrative": "X-ray mode fades irrelevant parts of the cube when a piece is selected.",
+        "imageRelPath": "screenshots/04-xray-selection.png",
+        "index": 4
+      },
+      "id": 19,
+      "durationMs": 280
+    },
+    {
+      "kind": "key",
+      "label": "Escape",
+      "startMs": 49436,
+      "endMs": 49757,
+      "data": {
+        "key": "Escape"
+      },
+      "id": 20,
+      "durationMs": 321
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 49757,
+      "endMs": 59837,
+      "durationMs": 10080,
+      "data": {
+        "cueIndex": 6,
+        "text": "Five instant camera presets — Red, Black, Top, Isometric, and Side — plus F to flip the board let you inspect any angle in one click.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 21
+    },
+    {
+      "kind": "click",
+      "label": "Top",
+      "startMs": 50995,
+      "endMs": 51981,
+      "point": {
+        "x": 1267.5,
+        "y": 918.6,
+        "normX": 0.8802,
+        "normY": 0.9186
+      },
+      "box": {
+        "x": 1244.6,
+        "y": 901.8,
+        "width": 45.9,
+        "height": 33.6,
+        "normX": 0.8643,
+        "normY": 0.9018,
+        "normWidth": 0.0319,
+        "normHeight": 0.0336
+      },
+      "target": {
+        "tag": "button",
+        "text": "Top"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 49757
+      },
+      "id": 22,
+      "durationMs": 986
+    },
+    {
+      "kind": "screenshot",
+      "label": "camera-top",
+      "startMs": 51994,
+      "endMs": 52357,
+      "data": {
+        "slug": "camera-top",
+        "narrative": "Top-down camera preset aligns all levels vertically.",
+        "imageRelPath": "screenshots/05-camera-top.png",
+        "index": 5
+      },
+      "id": 23,
+      "durationMs": 363
+    },
+    {
+      "kind": "click",
+      "label": "Side",
+      "startMs": 53767,
+      "endMs": 54737,
+      "point": {
+        "x": 1365.3,
+        "y": 918.6,
+        "normX": 0.9481,
+        "normY": 0.9186
+      },
+      "box": {
+        "x": 1340.4,
+        "y": 901.8,
+        "width": 49.8,
+        "height": 33.6,
+        "normX": 0.9308,
+        "normY": 0.9018,
+        "normWidth": 0.0346,
+        "normHeight": 0.0336
+      },
+      "target": {
+        "tag": "button",
+        "text": "Side"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 52357
+      },
+      "id": 24,
+      "durationMs": 970
+    },
+    {
+      "kind": "screenshot",
+      "label": "camera-side",
+      "startMs": 54749,
+      "endMs": 55145,
+      "data": {
+        "slug": "camera-side",
+        "narrative": "Side profile preset clearly shows vertical spacing between levels.",
+        "imageRelPath": "screenshots/06-camera-side.png",
+        "index": 6
+      },
+      "id": 25,
+      "durationMs": 396
+    },
+    {
+      "kind": "click",
+      "label": "Iso",
+      "startMs": 56381,
+      "endMs": 57230,
+      "point": {
+        "x": 1315.4,
+        "y": 918.6,
+        "normX": 0.9135,
+        "normY": 0.9186
+      },
+      "box": {
+        "x": 1294.5,
+        "y": 901.8,
+        "width": 41.9,
+        "height": 33.6,
+        "normX": 0.8989,
+        "normY": 0.9018,
+        "normWidth": 0.0291,
+        "normHeight": 0.0336
+      },
+      "target": {
+        "tag": "button",
+        "text": "Iso"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 55146
+      },
+      "id": 26,
+      "durationMs": 849
+    },
+    {
+      "kind": "narration",
+      "label": "cue-7",
+      "startMs": 60298,
+      "endMs": 67978,
+      "durationMs": 7680,
+      "data": {
+        "cueIndex": 7,
+        "text": "Combine exploded spacing, slice focus, and X-ray selection to read even the densest eight-level cube at a glance.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 27
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore 3D Checkers · 8×8×8 Volumetric Draughts",
+      "startMs": 68451,
+      "endMs": 72339,
+      "box": {
+        "x": 168.4,
+        "y": 206.6,
+        "width": 1103.2,
+        "height": 622.7,
+        "normX": 0.1169,
+        "normY": 0.2066,
+        "normWidth": 0.7661,
+        "normHeight": 0.6227
+      },
+      "data": {
+        "heading": "Explore 3D Checkers · 8×8×8 Volumetric Draughts",
+        "repoUrl": "https://games.cognotik.com/games/3d-checkers/index.html",
+        "installCmd": "npm start",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 28,
+      "durationMs": 3888
     }
   ]
 }
