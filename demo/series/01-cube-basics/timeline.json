@@ -3,8 +3,8 @@
   "slug": "01-cube-basics",
   "title": "Episode 1 — The 3D Board & First Moves",
   "projectName": "3D Checkers",
-  "generatedAt": "2026-12-10T18:50:22.311Z",
-  "clockOriginEpochMs": 1796928533731,
+  "generatedAt": "2026-12-17T10:25:47.075Z",
+  "clockOriginEpochMs": 1797502947222,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 77120,
-    "rawVideoDurationMs": 76600
+    "durationMs": 145325,
+    "rawVideoDurationMs": 142520
   },
   "segments": {
     "introSplash": {
-      "startMs": 12,
-      "endMs": 2560,
-      "durationMs": 2548,
+      "startMs": 10,
+      "endMs": 2533,
+      "durationMs": 2523,
       "label": "The 3D Board & First Moves"
     },
     "gameplay": {
-      "startMs": 2560,
-      "endMs": 73366,
-      "durationMs": 70806,
+      "startMs": 2533,
+      "endMs": 145354,
+      "durationMs": 142821,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 73366,
-      "endMs": 77264,
-      "durationMs": 3898,
+      "startMs": 145354,
+      "endMs": 149384,
+      "durationMs": 4030,
       "label": "Explore 3D Checkers · 8×8×8 Volumetric Draughts"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: New game setup, 3D diagonal moves, CPU reply, and move history",
         "status": "passed",
         "startMs": 0,
-        "endMs": 77266,
-        "durationMs": 77390
+        "endMs": 149386,
+        "durationMs": 149432
       }
     ]
   },
@@ -49,33 +49,38 @@
     {
       "kind": "splash_intro",
       "label": "The 3D Board & First Moves",
-      "startMs": 12,
-      "endMs": 2560,
+      "startMs": 10,
+      "endMs": 2533,
       "box": {
-        "x": 168.4,
-        "y": 316.7,
-        "width": 1103.2,
-        "height": 402.6,
-        "normX": 0.1169,
-        "normY": 0.3167,
-        "normWidth": 0.7661,
-        "normHeight": 0.4026
+        "x": 164.3,
+        "y": 306.3,
+        "width": 1111.5,
+        "height": 405.6,
+        "normX": 0.1141,
+        "normY": 0.3063,
+        "normWidth": 0.7718,
+        "normHeight": 0.4056
       },
       "data": {
         "badge": "Episode 1",
         "title": "The 3D Board & First Moves",
         "subtitle": "Configure a volumetric checkerboard, inspect 3D diagonals, and play your opening moves against the AI.",
-        "commands": ["8×8×4 Lattice", "3D Diagonals", "CPU Reply", "Move History"],
+        "commands": [
+          "8×8×4 Lattice",
+          "3D Diagonals",
+          "CPU Reply",
+          "Move History"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2548
+      "durationMs": 2523
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3977,
-      "endMs": 11577,
+      "startMs": 3160,
+      "endMs": 10760,
       "durationMs": 7600,
       "data": {
         "cueIndex": 1,
@@ -88,8 +93,8 @@
     {
       "kind": "screenshot",
       "label": "new-game-menu",
-      "startMs": 12053,
-      "endMs": 12311,
+      "startMs": 11280,
+      "endMs": 13921,
       "data": {
         "slug": "new-game-menu",
         "narrative": "The New Game modal lets you pick opponent mode, difficulty, army setup, board size, and level count.",
@@ -97,13 +102,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 258
+      "durationMs": 2641
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12311,
-      "endMs": 19991,
+      "startMs": 13921,
+      "endMs": 21601,
       "durationMs": 7680,
       "data": {
         "cueIndex": 2,
@@ -116,52 +121,52 @@
     {
       "kind": "select",
       "label": "select",
-      "startMs": 12312,
-      "endMs": 13783,
+      "startMs": 13921,
+      "endMs": 16152,
       "point": {
-        "x": 880,
-        "y": 361.8,
-        "normX": 0.6111,
-        "normY": 0.3618
+        "x": 841,
+        "y": 418.7,
+        "normX": 0.584,
+        "normY": 0.4187
       },
       "box": {
-        "x": 837,
-        "y": 347.3,
-        "width": 86,
+        "x": 759,
+        "y": 404.2,
+        "width": 164,
         "height": 29,
-        "normX": 0.5813,
-        "normY": 0.3473,
-        "normWidth": 0.0597,
+        "normX": 0.5271,
+        "normY": 0.4042,
+        "normWidth": 0.1139,
         "normHeight": 0.029
       },
       "target": {
         "tag": "select",
-        "text": "Easy Medium Hard"
+        "text": "Grade 3 Grade 4 Grade 5 Grade 6 Grade 7 Grade 8 Grade 9 Grade 10 (Normal) Hard V"
       },
       "data": {
-        "value": "easy"
+        "value": "grade-6"
       },
       "id": 5,
-      "durationMs": 1471
+      "durationMs": 2231
     },
     {
       "kind": "select",
       "label": "select",
-      "startMs": 13783,
-      "endMs": 15155,
+      "startMs": 16152,
+      "endMs": 18627,
       "point": {
         "x": 816.5,
-        "y": 398.8,
+        "y": 455.7,
         "normX": 0.567,
-        "normY": 0.3988
+        "normY": 0.4557
       },
       "box": {
         "x": 710,
-        "y": 384.3,
+        "y": 441.2,
         "width": 213,
         "height": 29,
         "normX": 0.4931,
-        "normY": 0.3843,
+        "normY": 0.4412,
         "normWidth": 0.1479,
         "normHeight": 0.029
       },
@@ -173,26 +178,26 @@
         "value": "skirmish"
       },
       "id": 6,
-      "durationMs": 1372
+      "durationMs": 2475
     },
     {
       "kind": "select",
       "label": "select",
-      "startMs": 15155,
-      "endMs": 16468,
+      "startMs": 18627,
+      "endMs": 21003,
       "point": {
         "x": 885,
-        "y": 435.8,
+        "y": 492.7,
         "normX": 0.6146,
-        "normY": 0.4358
+        "normY": 0.4927
       },
       "box": {
         "x": 847,
-        "y": 421.3,
+        "y": 478.2,
         "width": 76,
         "height": 29,
         "normX": 0.5882,
-        "normY": 0.4213,
+        "normY": 0.4782,
         "normWidth": 0.0528,
         "normHeight": 0.029
       },
@@ -204,26 +209,26 @@
         "value": "8"
       },
       "id": 7,
-      "durationMs": 1313
+      "durationMs": 2376
     },
     {
       "kind": "select",
       "label": "select",
-      "startMs": 16468,
-      "endMs": 17820,
+      "startMs": 21003,
+      "endMs": 23456,
       "point": {
         "x": 863.5,
-        "y": 472.8,
+        "y": 529.7,
         "normX": 0.5997,
-        "normY": 0.4728
+        "normY": 0.5297
       },
       "box": {
         "x": 804,
-        "y": 458.3,
+        "y": 515.2,
         "width": 119,
         "height": 29,
         "normX": 0.5583,
-        "normY": 0.4583,
+        "normY": 0.5152,
         "normWidth": 0.0826,
         "normHeight": 0.029
       },
@@ -235,46 +240,47 @@
         "value": "4"
       },
       "id": 8,
-      "durationMs": 1352
+      "durationMs": 2453
     },
     {
       "kind": "click",
-      "label": "Start",
-      "startMs": 18855,
-      "endMs": 19686,
+      "label": "menu-start",
+      "startMs": 26117,
+      "endMs": 27391,
       "point": {
-        "x": 896.3,
-        "y": 762.5,
-        "normX": 0.6224,
-        "normY": 0.7625
+        "x": 898.5,
+        "y": 819.3,
+        "normX": 0.6239,
+        "normY": 0.8193
       },
       "box": {
-        "x": 869.6,
-        "y": 745.7,
-        "width": 53.4,
+        "x": 873.9,
+        "y": 802.5,
+        "width": 49.1,
         "height": 33.6,
-        "normX": 0.6039,
-        "normY": 0.7457,
-        "normWidth": 0.0371,
+        "normX": 0.6069,
+        "normY": 0.8025,
+        "normWidth": 0.0341,
         "normHeight": 0.0336
       },
       "target": {
         "tag": "button",
+        "id": "menu-start",
         "className": "primary",
-        "text": "Start"
+        "text": "Play"
       },
       "data": {
         "button": "left",
-        "glideStartMs": 17820
+        "glideStartMs": 23456
       },
       "id": 9,
-      "durationMs": 831
+      "durationMs": 1274
     },
     {
       "kind": "screenshot",
       "label": "opening-board",
-      "startMs": 20575,
-      "endMs": 20879,
+      "startMs": 27639,
+      "endMs": 32764,
       "data": {
         "slug": "opening-board",
         "narrative": "An 8×8×4 skirmish board rendered in exploded view with Red ready to move first.",
@@ -282,13 +288,13 @@
         "index": 2
       },
       "id": 10,
-      "durationMs": 304
+      "durationMs": 5125
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 20879,
-      "endMs": 28959,
+      "startMs": 32774,
+      "endMs": 40854,
       "durationMs": 8080,
       "data": {
         "cueIndex": 3,
@@ -301,8 +307,8 @@
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 29417,
-      "endMs": 39177,
+      "startMs": 51478,
+      "endMs": 61238,
       "durationMs": 9760,
       "data": {
         "cueIndex": 4,
@@ -315,26 +321,26 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 30685,
-      "endMs": 31430,
+      "startMs": 56044,
+      "endMs": 56569,
       "point": {
-        "x": 878,
-        "y": 821,
-        "normX": 0.6097,
-        "normY": 0.821
+        "x": 891,
+        "y": 814,
+        "normX": 0.6188,
+        "normY": 0.814
       },
       "data": {
         "button": "left",
-        "glideStartMs": 29764
+        "glideStartMs": 53000
       },
       "id": 13,
-      "durationMs": 745
+      "durationMs": 525
     },
     {
       "kind": "screenshot",
       "label": "piece-selected-3d",
-      "startMs": 31567,
-      "endMs": 31907,
+      "startMs": 57759,
+      "endMs": 67027,
       "data": {
         "slug": "piece-selected-3d",
         "narrative": "Selecting a Red piece highlights its legal 3D diagonal destinations across levels with X-ray focus.",
@@ -342,13 +348,13 @@
         "index": 3
       },
       "id": 14,
-      "durationMs": 340
+      "durationMs": 9268
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 33478,
-      "endMs": 34063,
+      "startMs": 70617,
+      "endMs": 71336,
       "point": {
         "x": 861,
         "y": 634,
@@ -357,16 +363,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32591
+        "glideStartMs": 67815
       },
       "id": 15,
-      "durationMs": 585
+      "durationMs": 719
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 39646,
-      "endMs": 47806,
+      "startMs": 71441,
+      "endMs": 79601,
       "durationMs": 8160,
       "data": {
         "cueIndex": 5,
@@ -379,8 +385,8 @@
     {
       "kind": "screenshot",
       "label": "after-cpu-reply",
-      "startMs": 48279,
-      "endMs": 48682,
+      "startMs": 80126,
+      "endMs": 88713,
       "data": {
         "slug": "after-cpu-reply",
         "narrative": "After Red moves and the CPU replies, both plies appear in the side-panel move list.",
@@ -388,13 +394,13 @@
         "index": 4
       },
       "id": 17,
-      "durationMs": 403
+      "durationMs": 8587
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 48682,
-      "endMs": 54362,
+      "startMs": 88715,
+      "endMs": 94395,
       "durationMs": 5680,
       "data": {
         "cueIndex": 6,
@@ -407,8 +413,8 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 49828,
-      "endMs": 50299,
+      "startMs": 93221,
+      "endMs": 93832,
       "point": {
         "x": 747,
         "y": 842,
@@ -417,16 +423,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 48896
+        "glideStartMs": 89707
       },
       "id": 19,
-      "durationMs": 471
+      "durationMs": 611
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 51371,
-      "endMs": 51950,
+      "startMs": 98142,
+      "endMs": 98775,
       "point": {
         "x": 730,
         "y": 650,
@@ -435,16 +441,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 50466
+        "glideStartMs": 94311
       },
       "id": 20,
-      "durationMs": 579
+      "durationMs": 633
     },
     {
       "kind": "narration",
       "label": "cue-7",
-      "startMs": 54824,
-      "endMs": 62984,
+      "startMs": 102542,
+      "endMs": 110702,
       "durationMs": 8160,
       "data": {
         "cueIndex": 7,
@@ -457,21 +463,21 @@
     {
       "kind": "click",
       "label": "f11-f22",
-      "startMs": 56166,
-      "endMs": 56973,
+      "startMs": 107005,
+      "endMs": 108743,
       "point": {
         "x": 110,
-        "y": 189.4,
+        "y": 222.4,
         "normX": 0.0764,
-        "normY": 0.1894
+        "normY": 0.2224
       },
       "box": {
         "x": 55,
-        "y": 179.8,
+        "y": 212.8,
         "width": 110,
         "height": 19.2,
         "normX": 0.0382,
-        "normY": 0.1798,
+        "normY": 0.2128,
         "normWidth": 0.0764,
         "normHeight": 0.0192
       },
@@ -481,16 +487,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 54825
+        "glideStartMs": 102543
       },
       "id": 22,
-      "durationMs": 807
+      "durationMs": 1738
     },
     {
       "kind": "screenshot",
       "label": "history-preview",
-      "startMs": 56994,
-      "endMs": 57364,
+      "startMs": 108804,
+      "endMs": 116043,
       "data": {
         "slug": "history-preview",
         "narrative": "Clicking any move in the history list previews that exact earlier board state.",
@@ -498,26 +504,26 @@
         "index": 5
       },
       "id": 23,
-      "durationMs": 370
+      "durationMs": 7239
     },
     {
       "kind": "click",
       "label": "btn-live",
-      "startMs": 58709,
-      "endMs": 59378,
+      "startMs": 120231,
+      "endMs": 122263,
       "point": {
         "x": 157,
-        "y": 296.6,
+        "y": 329.6,
         "normX": 0.109,
-        "normY": 0.2966
+        "normY": 0.3296
       },
       "box": {
         "x": 25,
-        "y": 279.8,
+        "y": 312.8,
         "width": 264,
         "height": 33.6,
         "normX": 0.0174,
-        "normY": 0.2798,
+        "normY": 0.3128,
         "normWidth": 0.1833,
         "normHeight": 0.0336
       },
@@ -528,29 +534,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 57365
+        "glideStartMs": 116043
       },
       "id": 24,
-      "durationMs": 669
+      "durationMs": 2032
     },
     {
       "kind": "click",
       "label": "btn-undo",
-      "startMs": 60643,
-      "endMs": 61345,
+      "startMs": 126777,
+      "endMs": 128440,
       "point": {
         "x": 54,
-        "y": 296.6,
+        "y": 329.6,
         "normX": 0.0375,
-        "normY": 0.2966
+        "normY": 0.3296
       },
       "box": {
         "x": 25,
-        "y": 279.8,
+        "y": 312.8,
         "width": 58,
         "height": 33.6,
         "normX": 0.0174,
-        "normY": 0.2798,
+        "normY": 0.3128,
         "normWidth": 0.0403,
         "normHeight": 0.0336
       },
@@ -561,16 +567,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 59378
+        "glideStartMs": 122263
       },
       "id": 25,
-      "durationMs": 702
+      "durationMs": 1663
     },
     {
       "kind": "screenshot",
       "label": "after-undo",
-      "startMs": 63605,
-      "endMs": 64010,
+      "startMs": 129106,
+      "endMs": 135939,
       "data": {
         "slug": "after-undo",
         "narrative": "Undo rewinds both the CPU reply and your last move so you can try a different line.",
@@ -578,13 +584,13 @@
         "index": 6
       },
       "id": 26,
-      "durationMs": 405
+      "durationMs": 6833
     },
     {
       "kind": "narration",
       "label": "cue-8",
-      "startMs": 64010,
-      "endMs": 72890,
+      "startMs": 135945,
+      "endMs": 144825,
       "durationMs": 8880,
       "data": {
         "cueIndex": 8,
@@ -597,8 +603,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore 3D Checkers · 8×8×8 Volumetric Draughts",
-      "startMs": 73366,
-      "endMs": 77264,
+      "startMs": 145354,
+      "endMs": 149384,
       "box": {
         "x": 168.4,
         "y": 206.6,
@@ -626,7 +632,7 @@
         }
       },
       "id": 28,
-      "durationMs": 3898
+      "durationMs": 4030
     }
   ]
 }
