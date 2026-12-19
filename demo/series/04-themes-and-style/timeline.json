@@ -130,7 +130,7 @@
       "data": {
         "slug": "theme-midnight",
         "narrative": "Default Midnight theme with cool slate lattice and emerald move highlights.",
-        "imageRelPath": "screenshots/01-theme-midnight.png",
+        "imageRelPath": "screenshots/01-theme-midnight.webp",
         "index": 1
       },
       "id": 4,
@@ -225,7 +225,7 @@
       "data": {
         "slug": "theme-neon",
         "narrative": "Neon theme with high-chroma magenta framing and electric highlights.",
-        "imageRelPath": "screenshots/02-theme-neon.png",
+        "imageRelPath": "screenshots/02-theme-neon.webp",
         "index": 2
       },
       "id": 8,
@@ -306,7 +306,7 @@
       "data": {
         "slug": "theme-blueprint",
         "narrative": "Blueprint technical theme with cyan lines on deep architectural blue.",
-        "imageRelPath": "screenshots/03-theme-blueprint.png",
+        "imageRelPath": "screenshots/03-theme-blueprint.webp",
         "index": 3
       },
       "id": 11,
@@ -401,7 +401,7 @@
       "data": {
         "slug": "theme-terracotta",
         "narrative": "Terracotta light theme with warm clay studio tones.",
-        "imageRelPath": "screenshots/04-theme-terracotta.png",
+        "imageRelPath": "screenshots/04-theme-terracotta.webp",
         "index": 4
       },
       "id": 15,
@@ -426,7 +426,7 @@
       "data": {
         "slug": "theme-matcha",
         "narrative": "Pressing T cycles directly to the next theme — Matcha.",
-        "imageRelPath": "screenshots/05-theme-matcha.png",
+        "imageRelPath": "screenshots/05-theme-matcha.webp",
         "index": 5
       },
       "id": 17,
@@ -520,7 +520,7 @@
       "data": {
         "slug": "style-dialog-rosewood",
         "narrative": "The Appearance studio dialog with live theme swatch cards and material/lighting controls.",
-        "imageRelPath": "screenshots/06-style-dialog-rosewood.png",
+        "imageRelPath": "screenshots/06-style-dialog-rosewood.webp",
         "index": 6
       },
       "id": 21,
@@ -675,7 +675,7 @@
       "data": {
         "slug": "rosewood-final",
         "narrative": "Rosewood theme restored cleanly after live material experiments.",
-        "imageRelPath": "screenshots/07-rosewood-final.png",
+        "imageRelPath": "screenshots/07-rosewood-final.webp",
         "index": 7
       },
       "id": 27,

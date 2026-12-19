@@ -7,7 +7,7 @@
 
 > **Move diagonally and leap over rival pieces to capture them across a stack of 3D boards, with camera slicing, X-ray views, and an AI opponent.**
 
-![3D Checkers screenshot](demo/series/01-cube-basics/screenshots/03-piece-selected-3d.png)
+![3D Checkers screenshot](demo/series/01-cube-basics/screenshots/03-piece-selected-3d.webp)
 
 ## Play Online
 

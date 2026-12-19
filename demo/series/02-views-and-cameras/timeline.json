@@ -131,7 +131,7 @@
       "data": {
         "slug": "iso-exploded",
         "narrative": "Isometric exploded view of an 8×8×4 board with two ranks per side.",
-        "imageRelPath": "screenshots/01-iso-exploded.png",
+        "imageRelPath": "screenshots/01-iso-exploded.webp",
         "index": 1
       },
       "id": 4,
@@ -191,7 +191,7 @@
       "data": {
         "slug": "compact-cube",
         "narrative": "Compact view collapses the levels into a solid 3D lattice.",
-        "imageRelPath": "screenshots/02-compact-cube.png",
+        "imageRelPath": "screenshots/02-compact-cube.webp",
         "index": 2
       },
       "id": 7,
@@ -359,7 +359,7 @@
       "data": {
         "slug": "slice-level-2",
         "narrative": "Slice mode isolates Level 2 while ghosting all other levels.",
-        "imageRelPath": "screenshots/03-slice-level-2.png",
+        "imageRelPath": "screenshots/03-slice-level-2.webp",
         "index": 3
       },
       "id": 14,
@@ -448,7 +448,7 @@
       "data": {
         "slug": "xray-selection",
         "narrative": "X-ray mode fades irrelevant parts of the cube when a piece is selected.",
-        "imageRelPath": "screenshots/04-xray-selection.png",
+        "imageRelPath": "screenshots/04-xray-selection.webp",
         "index": 4
       },
       "id": 19,
@@ -519,7 +519,7 @@
       "data": {
         "slug": "camera-top",
         "narrative": "Top-down camera preset aligns all levels vertically.",
-        "imageRelPath": "screenshots/05-camera-top.png",
+        "imageRelPath": "screenshots/05-camera-top.webp",
         "index": 5
       },
       "id": 23,
@@ -565,7 +565,7 @@
       "data": {
         "slug": "camera-side",
         "narrative": "Side profile preset clearly shows vertical spacing between levels.",
-        "imageRelPath": "screenshots/06-camera-side.png",
+        "imageRelPath": "screenshots/06-camera-side.webp",
         "index": 6
       },
       "id": 25,

@@ -332,7 +332,7 @@
       "data": {
         "slug": "autoplay-config",
         "narrative": "New Game dialog configured for CPU vs CPU autoplay on a 6×6×3 board with the sideways-step variant.",
-        "imageRelPath": "screenshots/01-autoplay-config.png",
+        "imageRelPath": "screenshots/01-autoplay-config.webp",
         "index": 1
       },
       "id": 11,
@@ -394,7 +394,7 @@
       "data": {
         "slug": "autoplay-live",
         "narrative": "CPU vs CPU autoplay running live with animated 3D moves and move notation.",
-        "imageRelPath": "screenshots/02-autoplay-live.png",
+        "imageRelPath": "screenshots/02-autoplay-live.webp",
         "index": 2
       },
       "id": 14,
@@ -455,7 +455,7 @@
       "data": {
         "slug": "autoplay-paused",
         "narrative": "Pausing autoplay reveals the Step button for single-ply inspection.",
-        "imageRelPath": "screenshots/03-autoplay-paused.png",
+        "imageRelPath": "screenshots/03-autoplay-paused.webp",
         "index": 3
       },
       "id": 17,
@@ -581,7 +581,7 @@
       "data": {
         "slug": "autoplay-stepped",
         "narrative": "Board after single-stepping the AI and returning to the live position.",
-        "imageRelPath": "screenshots/04-autoplay-stepped.png",
+        "imageRelPath": "screenshots/04-autoplay-stepped.webp",
         "index": 4
       },
       "id": 22,

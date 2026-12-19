@@ -30,37 +30,37 @@
         {
           "kind": "screenshot",
           "text": "Isometric exploded view of an 8×8×4 board with two ranks per side.",
-          "imageRelPath": "screenshots/01-iso-exploded.png",
+          "imageRelPath": "screenshots/01-iso-exploded.webp",
           "alt": "Isometric exploded view of an 8×8×4 board with two ranks per side."
         },
         {
           "kind": "screenshot",
           "text": "Compact view collapses the levels into a solid 3D lattice.",
-          "imageRelPath": "screenshots/02-compact-cube.png",
+          "imageRelPath": "screenshots/02-compact-cube.webp",
           "alt": "Compact view collapses the levels into a solid 3D lattice."
         },
         {
           "kind": "screenshot",
           "text": "Slice mode isolates Level 2 while ghosting all other levels.",
-          "imageRelPath": "screenshots/03-slice-level-2.png",
+          "imageRelPath": "screenshots/03-slice-level-2.webp",
           "alt": "Slice mode isolates Level 2 while ghosting all other levels."
         },
         {
           "kind": "screenshot",
           "text": "X-ray mode fades irrelevant parts of the cube when a piece is selected.",
-          "imageRelPath": "screenshots/04-xray-selection.png",
+          "imageRelPath": "screenshots/04-xray-selection.webp",
           "alt": "X-ray mode fades irrelevant parts of the cube when a piece is selected."
         },
         {
           "kind": "screenshot",
           "text": "Top-down camera preset aligns all levels vertically.",
-          "imageRelPath": "screenshots/05-camera-top.png",
+          "imageRelPath": "screenshots/05-camera-top.webp",
           "alt": "Top-down camera preset aligns all levels vertically."
         },
         {
           "kind": "screenshot",
           "text": "Side profile preset clearly shows vertical spacing between levels.",
-          "imageRelPath": "screenshots/06-camera-side.png",
+          "imageRelPath": "screenshots/06-camera-side.webp",
           "alt": "Side profile preset clearly shows vertical spacing between levels."
         }
       ],

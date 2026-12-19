@@ -30,43 +30,43 @@
         {
           "kind": "screenshot",
           "text": "Default Midnight theme with cool slate lattice and emerald move highlights.",
-          "imageRelPath": "screenshots/01-theme-midnight.png",
+          "imageRelPath": "screenshots/01-theme-midnight.webp",
           "alt": "Default Midnight theme with cool slate lattice and emerald move highlights."
         },
         {
           "kind": "screenshot",
           "text": "Neon theme with high-chroma magenta framing and electric highlights.",
-          "imageRelPath": "screenshots/02-theme-neon.png",
+          "imageRelPath": "screenshots/02-theme-neon.webp",
           "alt": "Neon theme with high-chroma magenta framing and electric highlights."
         },
         {
           "kind": "screenshot",
           "text": "Blueprint technical theme with cyan lines on deep architectural blue.",
-          "imageRelPath": "screenshots/03-theme-blueprint.png",
+          "imageRelPath": "screenshots/03-theme-blueprint.webp",
           "alt": "Blueprint technical theme with cyan lines on deep architectural blue."
         },
         {
           "kind": "screenshot",
           "text": "Terracotta light theme with warm clay studio tones.",
-          "imageRelPath": "screenshots/04-theme-terracotta.png",
+          "imageRelPath": "screenshots/04-theme-terracotta.webp",
           "alt": "Terracotta light theme with warm clay studio tones."
         },
         {
           "kind": "screenshot",
           "text": "Pressing T cycles directly to the next theme — Matcha.",
-          "imageRelPath": "screenshots/05-theme-matcha.png",
+          "imageRelPath": "screenshots/05-theme-matcha.webp",
           "alt": "Pressing T cycles directly to the next theme — Matcha."
         },
         {
           "kind": "screenshot",
           "text": "The Appearance studio dialog with live theme swatch cards and material/lighting controls.",
-          "imageRelPath": "screenshots/06-style-dialog-rosewood.png",
+          "imageRelPath": "screenshots/06-style-dialog-rosewood.webp",
           "alt": "The Appearance studio dialog with live theme swatch cards and material/lighting controls."
         },
         {
           "kind": "screenshot",
           "text": "Rosewood theme restored cleanly after live material experiments.",
-          "imageRelPath": "screenshots/07-rosewood-final.png",
+          "imageRelPath": "screenshots/07-rosewood-final.webp",
           "alt": "Rosewood theme restored cleanly after live material experiments."
         }
       ],

@@ -30,37 +30,37 @@
         {
           "kind": "screenshot",
           "text": "The New Game modal lets you pick opponent mode, difficulty, army setup, board size, and level count.",
-          "imageRelPath": "screenshots/01-new-game-menu.png",
+          "imageRelPath": "screenshots/01-new-game-menu.webp",
           "alt": "The New Game modal lets you pick opponent mode, difficulty, army setup, board size, and level count."
         },
         {
           "kind": "screenshot",
           "text": "An 8×8×4 skirmish board rendered in exploded view with Red ready to move first.",
-          "imageRelPath": "screenshots/02-opening-board.png",
+          "imageRelPath": "screenshots/02-opening-board.webp",
           "alt": "An 8×8×4 skirmish board rendered in exploded view with Red ready to move first."
         },
         {
           "kind": "screenshot",
           "text": "Selecting a Red piece highlights its legal 3D diagonal destinations across levels with X-ray focus.",
-          "imageRelPath": "screenshots/03-piece-selected-3d.png",
+          "imageRelPath": "screenshots/03-piece-selected-3d.webp",
           "alt": "Selecting a Red piece highlights its legal 3D diagonal destinations across levels with X-ray focus."
         },
         {
           "kind": "screenshot",
           "text": "After Red moves and the CPU replies, both plies appear in the side-panel move list.",
-          "imageRelPath": "screenshots/04-after-cpu-reply.png",
+          "imageRelPath": "screenshots/04-after-cpu-reply.webp",
           "alt": "After Red moves and the CPU replies, both plies appear in the side-panel move list."
         },
         {
           "kind": "screenshot",
           "text": "Clicking any move in the history list previews that exact earlier board state.",
-          "imageRelPath": "screenshots/05-history-preview.png",
+          "imageRelPath": "screenshots/05-history-preview.webp",
           "alt": "Clicking any move in the history list previews that exact earlier board state."
         },
         {
           "kind": "screenshot",
           "text": "Undo rewinds both the CPU reply and your last move so you can try a different line.",
-          "imageRelPath": "screenshots/06-after-undo.png",
+          "imageRelPath": "screenshots/06-after-undo.webp",
           "alt": "Undo rewinds both the CPU reply and your last move so you can try a different line."
         }
       ],
