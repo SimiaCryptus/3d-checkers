@@ -1,24 +1,24 @@
 1
-00:00:03,208 --> 00:00:12,888
+00:00:03,307 --> 00:00:12,987
 3D Checkers adapts to any session length, from a single-level classic 2D board up to a full eight-by-eight-by-eight cube with ninety-six pieces per side.
 
 2
-00:00:13,352 --> 00:00:23,832
+00:00:13,448 --> 00:00:23,928
 Let's pick CPU versus CPU autoplay on a compact six-by-six, three-level skirmish board and enable the sideways-step variant so action starts right away.
 
 3
-00:00:24,315 --> 00:00:32,235
+00:00:24,522 --> 00:00:32,442
 Both engines now play each other live in a Web Worker, showing search depth and evaluated nodes while pieces arc across the lattice.
 
 4
-00:00:32,981 --> 00:00:40,421
+00:00:33,607 --> 00:00:41,047
 At any moment you can click Pause to freeze autoplay, then use Step to advance the match one engine move at a time.
 
 5
-00:00:40,882 --> 00:00:47,522
+00:00:41,507 --> 00:00:48,147
 Even during an autoplay exhibition, you can orbit the board or click any recorded ply to study tactical jumps.
 
 6
-00:00:48,887 --> 00:00:58,247
+00:00:49,405 --> 00:00:58,765
 Switch between vs CPU, Head-to-head with automatic camera flip, or CPU autoplay whenever you want to play or spectate.
 
