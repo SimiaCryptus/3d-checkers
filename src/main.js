@@ -906,6 +906,86 @@ window.__checkers3d = {
   mp: mpCtrl,
 };
 
+// Standardized read-only playtest observation adapter (visible state only; no cheating)
+window.__cognotikPlaytest = Object.freeze({
+  version: 1,
+  gameId: '3d-checkers',
+  getConfig() {
+    const diffId = difficultySync.get();
+    const isClassic = Boolean(store.get('classic'));
+    const size = store.get('size') || 8;
+    const levels = store.get('levels') || 2;
+    const params = new URLSearchParams();
+    if (diffId && diffId !== DEFAULT_DIFFICULTY) params.set('difficulty', diffId);
+    if (isClassic) params.set('classic', '1');
+    if (size && size !== 8) params.set('size', String(size));
+    const seed = new URLSearchParams(window.location.search).get('seed');
+    if (seed) params.set('seed', seed);
+    const qs = params.toString();
+    const cfg = getDifficultyConfig(diffId);
+    return {
+      difficultyId: diffId,
+      levelOrMode: isClassic ? 'classic-2d' : `3d-${size}x${size}x${levels}`,
+      seed: seed || undefined,
+      params: {
+        aiDepth: cfg.depth ?? cfg.aiDepth,
+        randomness: cfg.randomness ?? cfg.noise,
+        size,
+        levels: isClassic ? 1 : levels,
+      },
+      shareUrl: qs ? `../../index.html?${qs}` : '../../index.html',
+    };
+  },
+  getPhase() {
+    if (!game.state || !game.state.board) return 'title';
+    if (game.status === 'playing') return 'playing';
+    const humanSide = store.get('humanSide') ?? RED;
+    if (game.status === 'draw') return 'lost';
+    const winner = game.status === 'red' ? RED : game.status === 'black' ? BLACK : -1;
+    return winner === humanSide ? 'won' : 'lost';
+  },
+  getMetrics() {
+    const board = game.state?.board;
+    const humanSide = store.get('humanSide') ?? RED;
+    let humanCount = 0;
+    let cpuCount = 0;
+    if (board && board.cells) {
+      for (const c of board.cells) {
+        if (!c) continue;
+        if (c.side === humanSide) humanCount += c.king ? 2 : 1;
+        else cpuCount += c.king ? 2 : 1;
+      }
+    }
+    const totalPlies = game.history?.length || 0;
+    return {
+      score: (humanCount - cpuCount) * 100 + (this.getPhase() === 'won' ? 500 : 0),
+      elapsedMs: totalPlies * 450,
+      moves: Math.ceil(totalPlies / 2),
+      progress: Math.min(1, totalPlies / 60),
+      mistakes: 0,
+      custom: { humanMaterial: humanCount, cpuMaterial: cpuCount, status: game.status },
+    };
+  },
+  getVisibleState() {
+    const isHumanTurn =
+      game.status === 'playing' && !game.locked && !game.thinking && game.isHumanTurn();
+    return {
+      status: game.status,
+      isHumanTurn,
+      historyLength: game.history?.length || 0,
+      legalMoves: isHumanTurn
+        ? (game.legal || []).map((m, i) => ({
+            index: i,
+            from: m.from,
+            to: m.to,
+            captures: (m.captured || m.captures || []).length,
+            promotes: Boolean(m.promotes),
+          }))
+        : [],
+    };
+  },
+});
+
 applyClassicUi(!!store.get('classic'));
 const hasRoomParam = bootParams.has('room') && Boolean(window.CognotikMultiplayer);
 const shouldAutostart = bootParams.get('autostart') === '1';

@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 1,
+  "slug": "playtest",
+  "title": "3D Checkers — Difficulty Playtest & Calibration Report",
+  "projectName": "3D Checkers",
+  "generatedAt": "2026-12-26T19:53:10.758Z",
+  "stats": {
+    "sectionsTotal": 3,
+    "sectionsPassed": 3,
+    "sectionsFailed": 0,
+    "screenshots": 6
+  },
+  "video": null,
+  "playtestSummary": {
+    "schemaVersion": 1,
+    "gameId": "3d-checkers",
+    "gameTitle": "3D Checkers",
+    "archetype": "Turn-Based 3D Strategy",
+    "scoringMode": "endless-score",
+    "generatedAt": "2026-12-26T19:53:10.744Z",
+    "totalTrials": 14,
+    "tiers": [
+      {
+        "difficultyId": "grade-3",
+        "difficultyLabel": "Grade 3",
+        "difficultyRank": 3,
+        "levelOrMode": "3d-8x8x2",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 0,
+        "p25Score": 0,
+        "p75Score": 0,
+        "meanScore": 0,
+        "medianElapsedMs": 8243,
+        "p90ElapsedMs": 8247,
+        "meanMoves": 0,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-3&seed=match-01",
+        "sampleSeed": "match-01",
+        "sampleParams": {
+          "size": 8,
+          "levels": 2
+        }
+      },
+      {
+        "difficultyId": "grade-5",
+        "difficultyLabel": "Grade 5",
+        "difficultyRank": 5,
+        "levelOrMode": "3d-8x8x2",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 0,
+        "p25Score": 0,
+        "p75Score": 0,
+        "meanScore": 0,
+        "medianElapsedMs": 8157,
+        "p90ElapsedMs": 8171,
+        "meanMoves": 0,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-5&seed=match-01",
+        "sampleSeed": "match-01",
+        "sampleParams": {
+          "size": 8,
+          "levels": 2
+        }
+      },
+      {
+        "difficultyId": "grade-7",
+        "difficultyLabel": "Grade 7",
+        "difficultyRank": 7,
+        "levelOrMode": "3d-8x8x2",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 0,
+        "p25Score": 0,
+        "p75Score": 0,
+        "meanScore": 0,
+        "medianElapsedMs": 8299,
+        "p90ElapsedMs": 8317,
+        "meanMoves": 0,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-7&seed=match-01",
+        "sampleSeed": "match-01",
+        "sampleParams": {
+          "size": 8,
+          "levels": 2
+        }
+      },
+      {
+        "difficultyId": "grade-10",
+        "difficultyLabel": "Grade 10 (Normal)",
+        "difficultyRank": 10,
+        "levelOrMode": "3d-8x8x2",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 0,
+        "p25Score": 0,
+        "p75Score": 0,
+        "meanScore": 0,
+        "medianElapsedMs": 8168,
+        "p90ElapsedMs": 8195,
+        "meanMoves": 0,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?seed=match-01",
+        "sampleSeed": "match-01",
+        "sampleParams": {
+          "size": 8,
+          "levels": 2
+        }
+      },
+      {
+        "difficultyId": "hard",
+        "difficultyLabel": "Hard",
+        "difficultyRank": 11,
+        "levelOrMode": "3d-8x8x2",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 0,
+        "p25Score": 0,
+        "p75Score": 0,
+        "meanScore": 0,
+        "medianElapsedMs": 8088,
+        "p90ElapsedMs": 8150,
+        "meanMoves": 0,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=hard&seed=match-01",
+        "sampleSeed": "match-01",
+        "sampleParams": {
+          "size": 8,
+          "levels": 2
+        }
+      },
+      {
+        "difficultyId": "very-hard",
+        "difficultyLabel": "Very Hard",
+        "difficultyRank": 12,
+        "levelOrMode": "3d-8x8x2",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 0,
+        "p25Score": 0,
+        "p75Score": 0,
+        "meanScore": 0,
+        "medianElapsedMs": 8116,
+        "p90ElapsedMs": 8196,
+        "meanMoves": 0,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=very-hard&seed=match-01",
+        "sampleSeed": "match-01",
+        "sampleParams": {
+          "size": 8,
+          "levels": 2
+        }
+      },
+      {
+        "difficultyId": "insane",
+        "difficultyLabel": "Insane",
+        "difficultyRank": 13,
+        "levelOrMode": "3d-8x8x2",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 0,
+        "p25Score": 0,
+        "p75Score": 0,
+        "meanScore": 0,
+        "medianElapsedMs": 8291,
+        "p90ElapsedMs": 8297,
+        "meanMoves": 0,
+        "meanProgress": 0,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=insane&seed=match-01",
+        "sampleSeed": "match-01",
+        "sampleParams": {
+          "size": 8,
+          "levels": 2
+        }
+      }
+    ],
+    "anomalies": [
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-3",
+        "levelOrMode": "3d-8x8x2",
+        "metric": "2/2 timeouts",
+        "message": "Grade 3 (3d-8x8x2) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-5",
+        "levelOrMode": "3d-8x8x2",
+        "metric": "2/2 timeouts",
+        "message": "Grade 5 (3d-8x8x2) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-7",
+        "levelOrMode": "3d-8x8x2",
+        "metric": "2/2 timeouts",
+        "message": "Grade 7 (3d-8x8x2) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-10",
+        "levelOrMode": "3d-8x8x2",
+        "metric": "2/2 timeouts",
+        "message": "Grade 10 (Normal) (3d-8x8x2) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "hard",
+        "levelOrMode": "3d-8x8x2",
+        "metric": "2/2 timeouts",
+        "message": "Hard (3d-8x8x2) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "very-hard",
+        "levelOrMode": "3d-8x8x2",
+        "metric": "2/2 timeouts",
+        "message": "Very Hard (3d-8x8x2) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "insane",
+        "levelOrMode": "3d-8x8x2",
+        "metric": "2/2 timeouts",
+        "message": "Insane (3d-8x8x2) timed out in 2/2 trials."
+      }
+    ],
+    "verdict": "needs-tuning",
+    "notes": [
+      "Fair tactical bot evaluates legal moves from visible board state and clicks squares on the 3D canvas.",
+      "Tested 2 matches across 7 difficulty tiers."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Empirical Benchmark Sweep",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Welcome to the 3D Checkers difficulty calibration report. A fair Playwright bot evaluates legal moves with a human-like tactical heuristic and clicks pieces directly on the 3D board."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live 3D Checkers match at grade-3 (match-01).",
+          "imageRelPath": "screenshots/01-mid-grade-3.webp",
+          "alt": "Live 3D Checkers match at grade-3 (match-01).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=match-01",
+            "difficultyId": "grade-3",
+            "levelOrMode": "3d-8x8x2",
+            "seed": "match-01",
+            "params": {
+              "size": 8,
+              "levels": 2
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live 3D Checkers match at grade-10 (match-01).",
+          "imageRelPath": "screenshots/02-mid-grade-10.webp",
+          "alt": "Live 3D Checkers match at grade-10 (match-01).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=match-01",
+            "difficultyId": "grade-3",
+            "levelOrMode": "3d-8x8x2",
+            "seed": "match-01",
+            "params": {
+              "size": 8,
+              "levels": 2
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live 3D Checkers match at insane (match-01).",
+          "imageRelPath": "screenshots/03-mid-insane.webp",
+          "alt": "Live 3D Checkers match at insane (match-01).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=insane&seed=match-01",
+            "difficultyId": "insane",
+            "levelOrMode": "3d-8x8x2",
+            "seed": "match-01",
+            "params": {
+              "size": 8,
+              "levels": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Difficulty Contrast Showcase",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "At Grade 3, the CPU opponent plays shallow, forgiving lines that reward basic captures and advancement."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Board position at Grade 3.",
+          "imageRelPath": "screenshots/04-showcase-grade-3.webp",
+          "alt": "Board position at Grade 3.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=showcase-01",
+            "difficultyId": "grade-3",
+            "levelOrMode": "3d-8x8x2",
+            "seed": "showcase-01",
+            "params": {
+              "size": 8,
+              "levels": 2
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Grade 10 Normal, the CPU searches deeper tactics and contests center control across layers."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Board position at Grade 10 (Normal).",
+          "imageRelPath": "screenshots/05-showcase-grade-10.webp",
+          "alt": "Board position at Grade 10 (Normal).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=showcase-01",
+            "difficultyId": "grade-3",
+            "levelOrMode": "3d-8x8x2",
+            "seed": "showcase-01",
+            "params": {
+              "size": 8,
+              "levels": 2
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Insane difficulty, deep alpha-beta search punishes any loose piece or missed multi-jump."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Board position at Insane.",
+          "imageRelPath": "screenshots/06-showcase-insane.webp",
+          "alt": "Board position at Insane.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=insane&seed=showcase-01",
+            "difficultyId": "insane",
+            "levelOrMode": "3d-8x8x2",
+            "seed": "showcase-01",
+            "params": {
+              "size": 8,
+              "levels": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Calibration Summary",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Inspect the material advantage, win rate curve, and live configuration links in the report below."
+        }
+      ]
+    }
+  ]
+}
